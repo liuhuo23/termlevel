@@ -17,6 +17,7 @@ import type { Workspace } from "../workspace/state";
 import { daemonGroupId, groupHostId, isRemoteGroup } from "../workspace/state/daemon-sync";
 import { SshAuthDialog } from "./SshAuthDialog";
 import { WorkspaceSearch } from "./WorkspaceSearch";
+import { tr } from "../shared/i18n";
 
 export type NameEditor = { title: string; value: string; save: (value: string) => void };
 
@@ -86,7 +87,7 @@ export function WorkspaceDialogs(props: {
     <AppDialog testID="name-dialog" open={props.editor() !== null} label={props.editor()?.title ?? "Edit name"} title={props.editor()?.title}
       frame="w-[320px]" dismiss={() => props.editor.set(null)}>
       <Input testID="name-input" value={props.draft()} onChange={({ value }) => props.draft.set(value)}
-        onSubmit={props.saveEditor} autoFocus placeholder="Name" maxLength={80}
+        onSubmit={props.saveEditor} autoFocus placeholder={tr("Name")} maxLength={80}
         class={fieldClass} />
       <DialogActions>
         <Action onPress={() => props.editor.set(null)}>Cancel</Action>
@@ -97,7 +98,7 @@ export function WorkspaceDialogs(props: {
     <AppDialog testID="search-dialog" open={props.searching()} label="Find a terminal" title="Find a terminal"
       frame="w-[380px]" dismiss={() => props.searching.set(false)}>
       <Input testID="terminal-search" value={props.query()} onChange={({ value }) => props.query.set(value)}
-        autoFocus placeholder="Name or group" onSubmit={() => {
+        autoFocus placeholder={tr("Name or group")} onSubmit={() => {
           const tab = searchResults()[0];
           if (tab) { store.select(tab.id); props.searching.set(false); }
         }} class={fieldClass} />
@@ -110,7 +111,7 @@ export function WorkspaceDialogs(props: {
             <Text class="text-(length:--text-caption) text-muted-foreground">{store.groupTitle(tab().groupId)}</Text>
           </Button>
         }</Each>
-        <If when={searchResults().length === 0}><Text class="px-2 py-3 text-(length:--text-body) text-muted-foreground">No matching terminals.</Text></If>
+        <If when={searchResults().length === 0}><Text class="px-2 py-3 text-(length:--text-body) text-muted-foreground">{tr("No matching terminals.")}</Text></If>
       </Scroll>
     </AppDialog>
 

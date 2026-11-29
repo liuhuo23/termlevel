@@ -18,7 +18,8 @@ Ownership is defined at the directory level. The code tree is the authoritative 
 | `ui/settings/` | Settings UI. |
 | `ui/notifications/` | Notification-history subscription, macOS system banners, panel and rows. |
 | `ui/terminal/` | Native terminal display and find bar. |
-| `ui/shared/` | Stateless controls, icons, fonts, text roles and theme mapping. |
+| `ui/shared/` | Stateless controls, icons, fonts, text roles, theme mapping and the `i18n` helper. |
+| `locales/` | Translation catalog, one `_version: 2` file per area, keys being the English interface text. |
 | `src/` | Rust application crate (`termlevel-native`): native NSH exports, `CoreClient` daemon transport, terminal presentation and local desktop platform integration. |
 | `src/core_client/` | Multi-host async `tokio` + `tonic` gRPC client (`HostRegistry` mapping `"local"` and configured SSH hosts to independent `CoreClient` instances over local Unix sockets or `ssh <dest> termleveld proxy` stdio pipes, host-qualified session IDs, `WatchViewport` delta stream, `StreamInput`, `WatchSessions`, `WatchNotifications`, reverse `HostBridgeService` clipboard bridge, `WorkspaceLifecycleService` attach stream, bidirectional `WatchDirs`/`WatchFiles`, unary Files/Git/GitOps/GitDiscovery/FileSearch RPCs, remote media `preview_cache`, image cache, `SessionHandle`). |
 | `src/files.rs` | NSH `Files` module forwarding host-side listings, reads, saves, remote bounded media byte fetches (`ReadBytes` → local temp cache) and watches to the target host's `termleveld`, while keeping local macOS desktop actions (Finder, default app, open dialog, Trash) local-only. |
@@ -56,6 +57,7 @@ TSX:
 - `terminal` may consume workspace state contracts, but it does not create application windows or take over process lifecycle.
 - `search` receives the group root, terminal hits and a transport as props; it does not import workspace state.
 - `shared` does not import any business module.
+- Interface text is translated where it shows, through `ui/shared/i18n`; `locales/` holds the text and never imports code. Architecture is in [architecture/i18n.md](architecture/i18n.md).
 - Workspace state uses NSH signals and native services; it is not a pure functional domain layer. Tiling tree transforms and snapshot parsing keep separate entry points.
 
 Rust:

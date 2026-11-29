@@ -6,6 +6,7 @@ import { STANDALONE_EDITOR_SCOPE } from "../state";
 import type { Workspace } from "../workspace/state";
 import type { FilesTransport } from "./types";
 import { startOpenFileWatch } from "./watch";
+import { tr } from "../shared/i18n";
 import {
   createBufferStore,
   createEditorFind,
@@ -131,7 +132,7 @@ export function StandaloneEditor(props: {
       find={find}
       testPrefix="standalone"
       editorTestID="standalone-editor"
-      emptyText="No file open."
+      emptyText={tr("No file open.")}
       trailingActions={() => <>
         <If when={!!props.files.pickFile}>
           <IconButton icon="plus" label="Open file…" testID="standalone-open-file" onPress={pickAdditionalFile} />

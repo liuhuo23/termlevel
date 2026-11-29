@@ -20,6 +20,7 @@ import type { Workspace } from "./state";
 import { isRemoteSession } from "./state/daemon-sync";
 import type { HostStatusMonitor } from "./Sidebar/host-status";
 import type { Divider, Direction, Rect } from "./tiling";
+import { tr } from "../shared/i18n";
 
 export function TilingCanvas(props: {
   workspace: Workspace;
@@ -56,39 +57,39 @@ export function TilingCanvas(props: {
       .filter(tab => (tab.groupId ?? "") === store.workspaceKey())
       .map(tab => ({ label: tab.title, onSelect: () => store.splitTerminal(direction, tab.id) }));
     void Menu.popup([
-      { label: "Split right", shortcut: "mod+d", disabled: !store.canSplit("right"), onSelect: () => store.splitTerminal("right") },
-      { label: "Split down", shortcut: "mod+shift+d", disabled: !store.canSplit("down"), onSelect: () => store.splitTerminal("down") },
-      { label: "Show terminal on the right", disabled: !store.canSplit("right"), submenu: existing("right") },
-      { label: "Show terminal below", disabled: !store.canSplit("down"), submenu: existing("down") },
+      { label: tr("Split right"), shortcut: "mod+d", disabled: !store.canSplit("right"), onSelect: () => store.splitTerminal("right") },
+      { label: tr("Split down"), shortcut: "mod+shift+d", disabled: !store.canSplit("down"), onSelect: () => store.splitTerminal("down") },
+      { label: tr("Show terminal on the right"), disabled: !store.canSplit("right"), submenu: existing("right") },
+      { label: tr("Show terminal below"), disabled: !store.canSplit("down"), submenu: existing("down") },
       { type: "separator" },
-      { label: "Focus pane", disabled: store.paneList().length < 2, submenu: (["left", "right", "up", "down"] as const).map(direction => ({
+      { label: tr("Focus pane"), disabled: store.paneList().length < 2, submenu: (["left", "right", "up", "down"] as const).map(direction => ({
         label: direction[0].toUpperCase() + direction.slice(1), shortcut: `mod+alt+${direction}`, onSelect: () => store.focusDirection(direction),
       })) },
-      { label: "Swap with pane", disabled: store.paneList().length < 2, submenu: (["left", "right", "up", "down"] as const).map(direction => ({
+      { label: tr("Swap with pane"), disabled: store.paneList().length < 2, submenu: (["left", "right", "up", "down"] as const).map(direction => ({
         label: direction[0].toUpperCase() + direction.slice(1), shortcut: `mod+alt+shift+${direction}`, onSelect: () => store.focusDirection(direction, true),
       })) },
-      { label: "Swap with terminal", disabled: store.paneList().length < 2 || store.tabs().every(tab => store.paneForSession(tab.id)),
+      { label: tr("Swap with terminal"), disabled: store.paneList().length < 2 || store.tabs().every(tab => store.paneForSession(tab.id)),
         submenu: store.tabs().filter(tab => !store.paneForSession(tab.id)).map(tab => ({
           label: `${tab.title} · ${store.groupTitle(tab.groupId)}`,
           onSelect: () => store.swapTerminal(id, tab.id),
         })),
       },
       { label: store.tiling().zoomed ? "Restore layout" : "Maximize pane", disabled: store.paneList().length < 2, onSelect: store.toggleZoom },
-      { label: "Equalize layout", disabled: store.paneList().length < 2, onSelect: store.equalizeLayout },
-      { label: "Resize with arrow keys", disabled: store.paneList().length < 2 || store.constrained() || store.tiling().zoomed, onSelect: () => store.resizing.set(true) },
-      { label: "Hide pane", disabled: store.paneList().length < 2, onSelect: () => store.hidePane() },
+      { label: tr("Equalize layout"), disabled: store.paneList().length < 2, onSelect: store.equalizeLayout },
+      { label: tr("Resize with arrow keys"), disabled: store.paneList().length < 2 || store.constrained() || store.tiling().zoomed, onSelect: () => store.resizing.set(true) },
+      { label: tr("Hide pane"), disabled: store.paneList().length < 2, onSelect: () => store.hidePane() },
       { type: "separator" },
-      { label: "Find in terminal…", shortcut: "mod+f", onSelect: () => props.finding.set(true) },
-      { label: "Rename terminal…", onSelect: () => props.rename(id) },
+      { label: tr("Find in terminal…"), shortcut: "mod+f", onSelect: () => props.finding.set(true) },
+      { label: tr("Rename terminal…"), onSelect: () => props.rename(id) },
       { label: store.inSplit(id) ? "Move split to group" : "Move to group", submenu: [
-        { label: "No group", disabled: store.inSplit(id) && !store.tab(id)?.groupId, onSelect: () => store.moveTab(id, null) },
+        { label: tr("No group"), disabled: store.inSplit(id) && !store.tab(id)?.groupId, onSelect: () => store.moveTab(id, null) },
         ...store.groups().map(g => ({
           label: store.groupTitle(g.id), disabled: store.inSplit(id) && store.tab(id)?.groupId === g.id,
           onSelect: () => store.moveTab(id, g.id),
         })),
       ] },
-      ...(remote ? [{ label: "Detach terminal", onSelect: () => store.detachTab(id) }] : []),
-      { label: "Close terminal", onSelect: () => store.closeTab(id) },
+      ...(remote ? [{ label: tr("Detach terminal"), onSelect: () => store.detachTab(id) }] : []),
+      { label: tr("Close terminal"), onSelect: () => store.closeTab(id) },
     ]);
   }
   function SessionPane(row: { id: string }) {
@@ -154,7 +155,7 @@ export function TilingCanvas(props: {
           <If when={rt().state === "exited" || rt().state === "error" || rt().state === "missing"}>
             <Type testID={`session-state-${id}`} role="caption" class="px-1">
               {rt().state === "exited"
-                ? `Exited · ${rt().exitCode ?? "unknown"}`
+                ? tr("Exited · %{code}", { code: rt().exitCode ?? tr("unknown") })
                 : rt().state === "missing"
                   ? "Ended on host"
                   : "Error"}
@@ -215,10 +216,10 @@ export function TilingCanvas(props: {
       const d = initial.divider, extent = (d.axis === "row" ? d.parent.width : d.parent.height) - token("gap-pane");
       store.resizeSplit(d.id, initial.ratio + (d.axis === "row" ? e.pageX - initial.x : e.pageY - initial.y) / extent);
     };
-    return <View testID={`divider-${props.id}`} accessibilityLabel="Resize terminal panes" role="adjustable"
+    return <View testID={`divider-${props.id}`} accessibilityLabel={tr("Resize terminal panes")} role="adjustable"
       class="absolute group items-center justify-center"
       accessibilityValue={{ min: 0, max: 100, now: Math.round((divider().axis === "row" ? divider().rect.x - divider().parent.x : divider().rect.y - divider().parent.y) / ((divider().axis === "row" ? divider().parent.width : divider().parent.height) - token("gap-pane")) * 100) }}
-      accessibilityActions={[{ name: "increment", label: "Grow first pane" }, { name: "decrement", label: "Shrink first pane" }]}
+      accessibilityActions={[{ name: "increment", label: tr("Grow first pane") }, { name: "decrement", label: tr("Shrink first pane") }]}
       onAccessibilityAction={({ actionName }) => {
         const d = divider(), extent = (d.axis === "row" ? d.parent.width : d.parent.height) - token("gap-pane");
         const ratio = (d.axis === "row" ? d.rect.x - d.parent.x : d.rect.y - d.parent.y) / extent;

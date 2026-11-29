@@ -1,0 +1,361 @@
+_version: 2
+
+"1 session":
+  en: "1 session"
+  zh: "1 个会话"
+
+"Attach":
+  en: "Attach"
+  zh: "挂载"
+
+"Authenticate":
+  en: "Authenticate"
+  zh: "认证"
+
+"Authentication response":
+  en: "Authentication response"
+  zh: "身份验证响应"
+
+"Branch name":
+  en: "Branch name"
+  zh: "分支名称"
+
+"Cancel new branch":
+  en: "Cancel new branch"
+  zh: "取消新建分支"
+
+"Cancel new group":
+  en: "Cancel new group"
+  zh: "取消新建分组"
+
+"Cancel new worktree":
+  en: "Cancel new worktree"
+  zh: "取消新建工作树"
+
+"Cancel":
+  en: "Cancel"
+  zh: "取消"
+
+"Checkout after creating":
+  en: "Checkout after creating"
+  zh: "创建后检出"
+
+"Checkout the new branch":
+  en: "Checkout the new branch"
+  zh: "检出这个新分支"
+
+"Choose another folder…":
+  en: "Choose another folder…"
+  zh: "选择其他文件夹…"
+
+"Choose the folder this group starts in. A terminal opens there after you choose.":
+  en: "Choose the folder this group starts in. A terminal opens there after you choose."
+  zh: "选择此分组的起始文件夹。选择后将在此打开一个终端。"
+
+"Confirm":
+  en: "Confirm"
+  zh: "确认"
+
+"Continue":
+  en: "Continue"
+  zh: "继续"
+
+"Could not open folder dialog":
+  en: "Could not open folder dialog"
+  zh: "无法打开文件夹对话框"
+
+"Could not open folder":
+  en: "Could not open folder"
+  zh: "无法打开文件夹"
+
+"Could not open the folder dialog.":
+  en: "Could not open the folder dialog."
+  zh: "无法打开文件夹对话框。"
+
+"Could not query host groups.":
+  en: "Could not query host groups."
+  zh: "无法查询主机的分组。"
+
+"Create branch":
+  en: "Create branch"
+  zh: "创建分支"
+
+"Create worktree":
+  en: "Create worktree"
+  zh: "创建工作树"
+
+"Create":
+  en: "Create"
+  zh: "创建"
+
+"Creating…":
+  en: "Creating…"
+  zh: "正在创建…"
+
+"Delete branch":
+  en: "Delete branch"
+  zh: "删除分支"
+
+"Delete group…":
+  en: "Delete group…"
+  zh: "删除分组…"
+
+"Delete group":
+  en: "Delete group"
+  zh: "删除分组"
+
+"Delete this file permanently?":
+  en: "Delete this file permanently?"
+  zh: "永久删除此文件？"
+
+"Delete this folder permanently?":
+  en: "Delete this folder permanently?"
+  zh: "永久删除此文件夹？"
+
+"Delete":
+  en: "Delete"
+  zh: "删除"
+
+"Deleted":
+  en: "Deleted"
+  zh: "已删除"
+
+"Deleting…":
+  en: "Deleting…"
+  zh: "正在删除…"
+
+"Detach group":
+  en: "Detach group"
+  zh: "分离分组"
+
+"Detached on This Mac":
+  en: "Detached on This Mac"
+  zh: "已分离于本机"
+
+"Discard all":
+  en: "Discard all"
+  zh: "全部丢弃"
+
+"Edit name":
+  en: "Edit name"
+  zh: "编辑名称"
+
+"Edit tab group":
+  en: "Edit tab group"
+  zh: "编辑标签分组"
+
+"Enter the remote folder path on this SSH host. A remote terminal, Files, Git, and Search open there.":
+  en: "Enter the remote folder path on this SSH host. A remote terminal, Files, Git, and Search open there."
+  zh: "输入此 SSH 主机上的远程文件夹路径。远程终端、Files、Git 和搜索都会在该路径打开。"
+
+"Enter":
+  en: "Enter"
+  zh: "回车"
+
+"Example: Project":
+  en: "Example: Project"
+  zh: "例如：Project"
+
+"Find a terminal":
+  en: "Find a terminal"
+  zh: "查找终端"
+
+"Folder":
+  en: "Folder"
+  zh: "文件夹"
+
+"Git refuses a branch that is not merged. The remote branch is not deleted.":
+  en: "Git refuses a branch that is not merged. The remote branch is not deleted."
+  zh: "Git 不会删除未合并的分支。远程分支不会被删除。"
+
+"Git refuses when the worktree has uncommitted changes. Its folder is removed, not the branch. Close any group using this folder first.":
+  en: "Git refuses when the worktree has uncommitted changes. Its folder is removed, not the branch. Close any group using this folder first."
+  zh: "工作树有未提交的修改时 Git 会拒绝。移除的是文件夹，不是分支。请先关闭使用该文件夹的分组。"
+
+"Group color":
+  en: "Group color"
+  zh: "分组颜色"
+
+"Group name":
+  en: "Group name"
+  zh: "分组名称"
+
+"Host":
+  en: "Host"
+  zh: "主机"
+
+"Keep editing":
+  en: "Keep editing"
+  zh: "继续编辑"
+
+"Key fingerprint":
+  en: "Key fingerprint"
+  zh: "密钥指纹"
+
+"Label":
+  en: "Label"
+  zh: "名称"
+
+"Loading groups and sessions…":
+  en: "Loading groups and sessions…"
+  zh: "正在加载分组和会话…"
+
+"Name or group":
+  en: "Name or group"
+  zh: "名称或分组"
+
+"New branch":
+  en: "New branch"
+  zh: "新建分支"
+
+"New terminal in group":
+  en: "New terminal in group"
+  zh: "在分组中新建终端"
+
+"New worktree":
+  en: "New worktree"
+  zh: "新建工作树"
+
+"No existing groups or unattached sessions on this host.":
+  en: "No existing groups or unattached sessions on this host."
+  zh: "此主机上没有现有分组或未挂载的会话。"
+
+"No matching terminals.":
+  en: "No matching terminals."
+  zh: "没有匹配的终端。"
+
+"No":
+  en: "No"
+  zh: "否"
+
+"OK":
+  en: "OK"
+  zh: "好"
+
+"Open remote group":
+  en: "Open remote group"
+  zh: "打开远程分组"
+
+"Open workspace":
+  en: "Open workspace"
+  zh: "打开工作区"
+
+"Open":
+  en: "Open"
+  zh: "打开"
+
+"Passwords are sent directly to ssh and never saved. Set up an SSH key (ssh-copy-id) for automatic login.":
+  en: "Passwords are sent directly to ssh and never saved. Set up an SSH key (ssh-copy-id) for automatic login."
+  zh: "密码会直接发送给 ssh，绝不会被保存。可设置 SSH 密钥（ssh-copy-id）以实现自动登录。"
+
+"Previous attempt failed. Please try again.":
+  en: "Previous attempt failed. Please try again."
+  zh: "上一次尝试失败，请重试。"
+
+"Remote folder path":
+  en: "Remote folder path"
+  zh: "远程文件夹路径"
+
+"Remote":
+  en: "Remote"
+  zh: "远程"
+
+"Remove this worktree?":
+  en: "Remove this worktree?"
+  zh: "移除此工作树？"
+
+"Remove worktree":
+  en: "Remove worktree"
+  zh: "移除工作树"
+
+"Removing…":
+  en: "Removing…"
+  zh: "正在移除…"
+
+"Renamed":
+  en: "Renamed"
+  zh: "已重命名"
+
+"Renaming is unavailable.":
+  en: "Renaming is unavailable."
+  zh: "重命名不可用。"
+
+"Results":
+  en: "Results"
+  zh: "结果"
+
+"Save all":
+  en: "Save all"
+  zh: "全部保存"
+
+"Save":
+  en: "Save"
+  zh: "保存"
+
+"SSH Authentication":
+  en: "SSH Authentication"
+  zh: "SSH 身份验证"
+
+"SSH key passphrase":
+  en: "SSH key passphrase"
+  zh: "SSH 密钥密码短语"
+
+"SSH password":
+  en: "SSH password"
+  zh: "SSH 密码"
+
+"Text":
+  en: "Text"
+  zh: "文本"
+
+"The file operation failed.":
+  en: "The file operation failed."
+  zh: "文件操作失败。"
+
+"Trust & Continue":
+  en: "Trust & Continue"
+  zh: "信任并继续"
+
+"Trusting this host adds its key to ~/.ssh/known_hosts so future connections verify its identity automatically.":
+  en: "Trusting this host adds its key to ~/.ssh/known_hosts so future connections verify its identity automatically."
+  zh: "信任此主机会把它的密钥加入 ~/.ssh/known_hosts，以后的连接会自动验证其身份。"
+
+"Ungroup terminals":
+  en: "Ungroup terminals"
+  zh: "取消终端分组"
+
+"Ungrouped sessions":
+  en: "Ungrouped sessions"
+  zh: "未分组的会话"
+
+"Ungrouped":
+  en: "Ungrouped"
+  zh: "未分组"
+
+"Unlock SSH Key":
+  en: "Unlock SSH Key"
+  zh: "解锁 SSH 密钥"
+
+"Unsaved edits in Files will be discarded. Detach keeps the group and running processes alive on the remote host; Delete closes all terminals and ends their processes.":
+  en: "Unsaved edits in Files will be discarded. Detach keeps the group and running processes alive on the remote host; Delete closes all terminals and ends their processes."
+  zh: "Files 中未保存的修改将被丢弃。分离会让分组和正在运行的进程继续保留在远端；删除会关闭所有终端并结束这些进程。"
+
+"Verify Host Identity":
+  en: "Verify Host Identity"
+  zh: "验证主机身份"
+
+"View":
+  en: "View"
+  zh: "显示"
+
+"Worktree folder":
+  en: "Worktree folder"
+  zh: "工作树文件夹"
+
+"Worktree":
+  en: "Worktree"
+  zh: "工作树"
+
+"Yes":
+  en: "Yes"
+  zh: "是"

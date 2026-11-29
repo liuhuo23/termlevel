@@ -3,6 +3,7 @@ import { Action } from "../shared/controls";
 import { Icon, type IconName } from "../shared/icons";
 import { Type } from "../shared/type";
 import type { HostVisualState } from "../workspace/Sidebar/host-status";
+import { tr } from "../shared/i18n";
 
 /**
  * Full-surface placeholder or non-destructive top banner for remote terminals
@@ -76,12 +77,8 @@ export function RemoteTerminalOverlay(props: {
         This terminal session is no longer running on {props.hostLabel}. Start a new terminal in this slot or close the tab.
       </Type>
       <View class="flex-row items-center gap-2">
-        <Action primary testID="remote-terminal-start-new" onPress={props.onStartNew}>
-          Start new terminal
-        </Action>
-        <Action testID="remote-terminal-close" onPress={props.onClose}>
-          Close
-        </Action>
+        <Action primary testID="remote-terminal-start-new" onPress={props.onStartNew}>Start new terminal</Action>
+        <Action testID="remote-terminal-close" onPress={props.onClose}>Close</Action>
       </View>
     </View>;
   }

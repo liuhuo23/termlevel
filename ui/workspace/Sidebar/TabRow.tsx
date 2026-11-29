@@ -10,6 +10,7 @@ import { groupHostId, isRemoteSession, sessionHostId } from "../state/daemon-syn
 import type { TabDropAction } from "../workspace-snapshot";
 import type { SidebarDrag } from "./drag";
 import type { HostStatusMonitor } from "./host-status";
+import { tr } from "../../shared/i18n";
 
 export function TabRow(props: {
   id: string;
@@ -158,10 +159,10 @@ export function TabRow(props: {
       </View>
     </If>
     <If when={lineBefore()}>
-      <View testID="drop-line" accessibilityLabel="Insert terminal" class="absolute left-1 right-1 h-0.5 bg-primary" style={{ top: -1, pointerEvents: "none" }} />
+      <View testID="drop-line" accessibilityLabel={tr("Insert terminal")} class="absolute left-1 right-1 h-0.5 bg-primary" style={{ top: -1, pointerEvents: "none" }} />
     </If>
     <If when={lineAfter()}>
-      <View testID="drop-line" accessibilityLabel="Insert terminal" class="absolute left-1 right-1 h-0.5 bg-primary" style={{ bottom: -1, pointerEvents: "none" }} />
+      <View testID="drop-line" accessibilityLabel={tr("Insert terminal")} class="absolute left-1 right-1 h-0.5 bg-primary" style={{ bottom: -1, pointerEvents: "none" }} />
     </If>
     <Button testID={`tab-${id}`} role="tab" selected={active()}
       accessibilityLabel={tabLabel()} onPress={() => store.select(id)}
@@ -197,7 +198,7 @@ export function TabRow(props: {
       </If>
     </Button>
     <If when={rt().bell}>
-      <View accessibilityLabel="Terminal bell" class="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-primary" style={{ pointerEvents: "none" }} />
+      <View accessibilityLabel={tr("Terminal bell")} class="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-primary" style={{ pointerEvents: "none" }} />
     </If>
     <If when={props.expanded()}>
       <View class="flex-row items-center opacity-0 group-hover:opacity-100 group-focus-within:opacity-100" style={{ opacity: active() ? 1 : undefined }}>

@@ -1,4 +1,5 @@
 import { computed, effect, signal, token } from "nsh";
+import { setLocale } from "nsh/i18n";
 import { Hosts, Runtime, Sessions } from "termlevel/native";
 import { interfaceFont, interfaceFontChoices, monoFont, monoFontChoices } from "../shared/fonts";
 import type { WorkingIndicatorKind } from "../shared/WorkingIndicator";
@@ -8,6 +9,7 @@ import {
   type ChangedFilesView,
   type DiffLayout,
   type LinkEditor,
+  type Language,
   type LinkRule,
   type RemoteHostConfig,
   type SettingsSnapshot,
@@ -28,6 +30,10 @@ export function createSettingsStore(initial?: SettingsSnapshot | null) {
   if (initial?.monoFont && monoFontChoices().some((font) => font.id === initial.monoFont)) {
     monoFont.set(initial.monoFont);
   }
+
+  const language = signal<Language>(initial?.language ?? "system");
+  // Follow the user's own language until the app picks one; NSH's `t` reads it.
+  effect(() => { setLocale(language() === "system" ? null : language()); });
 
   const appearance = signal<Appearance>(initial?.appearance ?? "system");
   const sidebarPosition = signal<SidebarPosition>(initial?.sidebarPosition ?? "left");
@@ -105,6 +111,7 @@ export function createSettingsStore(initial?: SettingsSnapshot | null) {
   function snapshot(): SettingsSnapshot {
     return {
       version: SETTINGS_VERSION,
+      language: language(),
       appearance: appearance(),
       sidebarPosition: sidebarPosition(),
       interfaceFont: interfaceFont(),
@@ -133,6 +140,7 @@ export function createSettingsStore(initial?: SettingsSnapshot | null) {
   }
 
   return {
+    language,
     appearance,
     sidebarPosition,
     interfaceFont,

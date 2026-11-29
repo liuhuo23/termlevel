@@ -9,6 +9,7 @@ import type { ChangedFilesView } from "../../state";
 import { buildPathTree } from "../changes-tree";
 import type { GitCommitDetail, GitCommitFile } from "../git-types";
 import { patchLineStatsByFile, statusColor } from "./common";
+import { tr } from "../../shared/i18n";
 
 export function LineDelta(props: { additions: number; deletions: number; binary?: boolean; testID?: string }) {
   return <View testID={props.testID} class="shrink-0 flex-row items-center gap-1">
@@ -189,7 +190,7 @@ export function CommitChangedFiles(props: {
         <Type role="mono">{`${item().files.length}`}</Type>
       </View>
       <If when={item().files.length > 0 && viewMode() === "tree"}>
-        <Tree class="min-h-0 flex-1" listClass="py-1" accessibilityLabel="Changed files"
+        <Tree class="min-h-0 flex-1" listClass="py-1" accessibilityLabel={tr("Changed files")}
           items={fileTree().items} expanded={expanded()}
           selected={props.selectedFile() ? `file:${props.selectedFile()}` : null}
           itemClass="mx-1 rounded-(--radius-tab) hover:bg-tab-hover selected:bg-tab-selected"

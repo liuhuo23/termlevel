@@ -1,5 +1,6 @@
 import { token, type InputRef, type Signal } from "nsh";
 import { FloatingFindBar } from "../shared/FindBar";
+import { tr } from "../shared/i18n";
 
 /** Case-insensitive hits in terminal text, in reading order. */
 export function countMatches(text: string, query: string) {
@@ -55,8 +56,8 @@ export function FindBar(props: {
     paneWidth={props.paneWidth}
     maxWidth={token("width-terminal-find")}
     query={props.query()}
-    placeholder="Find in terminal"
-    accessibilityLabel="Find in terminal"
+    placeholder={tr("Find in terminal")}
+    accessibilityLabel={tr("Find in terminal")}
     countText={label()}
     noMatches={!!props.query() && !props.searching?.() && props.count() === 0}
     canNavigate={canNavigate()}

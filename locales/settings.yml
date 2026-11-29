@@ -1,0 +1,666 @@
+_version: 2
+
+"~/Projects/termlevel":
+  en: "~/Projects/termlevel"
+
+"⌘⇧O opens the link under the pointer. Right-click a link for Open, Copy, Files and Finder actions.":
+  en: "⌘⇧O opens the link under the pointer. Right-click a link for Open, Copy, Files and Finder actions."
+  zh: "⌘⇧O 打开指针下的链接。右键点击链接可执行打开、复制、Files 和访达操作。"
+
+"▾ Advanced options":
+  en: "▾ Advanced options"
+  zh: "▾ 高级选项"
+
+"Add custom link rule":
+  en: "Add custom link rule"
+  zh: "添加自定义链接规则"
+
+"Add rule":
+  en: "Add rule"
+  zh: "添加规则"
+
+"Add SSH host":
+  en: "Add SSH host"
+  zh: "添加 SSH 主机"
+
+"alice@macbookpro.lan, ssh-alias, or ssh user@host":
+  en: "alice@macbookpro.lan, ssh-alias, or ssh user@host"
+  zh: "alice@macbookpro.lan、ssh 别名或 ssh user@host"
+
+"Allow terminal clipboard reads":
+  en: "Allow terminal clipboard reads"
+  zh: "允许终端读取剪贴板"
+
+"Allowed URL schemes":
+  en: "Allowed URL schemes"
+  zh: "允许的 URL 协议"
+
+"Appearance":
+  en: "Appearance"
+  zh: "外观"
+
+"Applies immediately. Open terminals stay mounted.":
+  en: "Applies immediately. Open terminals stay mounted."
+  zh: "立即生效。已打开的终端保持挂载。"
+
+"Auto-detect (Termlevel.app or PATH)":
+  en: "Auto-detect (Termlevel.app or PATH)"
+  zh: "自动检测（Termlevel.app 或 PATH）"
+
+"Automatic":
+  en: "Automatic"
+  zh: "自动"
+
+"Automatically expand folders and center the active editor tab in the Files tree.":
+  en: "Automatically expand folders and center the active editor tab in the Files tree."
+  zh: "自动展开文件夹，并在 Files 树中将当前编辑器标签居中。"
+
+"Beat":
+  en: "Beat"
+  zh: "节拍"
+
+"Choose how changed files are listed in the Git History commit inspector.":
+  en: "Choose how changed files are listed in the Git History commit inspector."
+  zh: "选择 Git 历史提交检查器中变更文件的列出方式。"
+
+"Choose how new terminals identify themselves to programs. Saved for the next launch; existing sessions keep their identity.":
+  en: "Choose how new terminals identify themselves to programs. Saved for the next launch; existing sessions keep their identity."
+  zh: "选择新终端向程序报告的身份。下次启动时生效；已有会话保留原身份。"
+
+"Choose how working-tree and commit diffs are displayed.":
+  en: "Choose how working-tree and commit diffs are displayed."
+  zh: "选择工作区差异和提交差异的显示方式。"
+
+"Choose what happens when a tab is dropped onto the middle of another tab.":
+  en: "Choose what happens when a tab is dropped onto the middle of another tab."
+  zh: "选择把标签页拖放到另一个标签页中部时的行为。"
+
+"Clipboard access":
+  en: "Clipboard access"
+  zh: "剪贴板访问"
+
+"Close settings":
+  en: "Close settings"
+  zh: "关闭设置"
+
+"Close terminal or editor tab":
+  en: "Close terminal or editor tab"
+  zh: "关闭终端或编辑器标签页"
+
+"code -g {path}:{line}:{column}":
+  en: "code -g {path}:{line}:{column}"
+
+"Color theme":
+  en: "Color theme"
+  zh: "配色主题"
+
+"Commit changed files":
+  en: "Commit changed files"
+  zh: "提交变更文件"
+
+"Compatibility mode changes the reported identity. Available terminal features are provided by Termlevel.":
+  en: "Compatibility mode changes the reported identity. Available terminal features are provided by Termlevel."
+  zh: "兼容模式会改变报告的身份。可用的终端功能均由 Termlevel 提供。"
+
+"Configured SSH hosts":
+  en: "Configured SSH hosts"
+  zh: "已配置的 SSH 主机"
+
+"Connect to another machine over SSH using Termlevel.app or termleveld. Supports ~/.ssh/config, SSH keys, host fingerprint verification, and interactive password prompts.":
+  en: "Connect to another machine over SSH using Termlevel.app or termleveld. Supports ~/.ssh/config, SSH keys, host fingerprint verification, and interactive password prompts."
+  zh: "通过 SSH 使用 Termlevel.app 或 termleveld 连接另一台机器。支持 ~/.ssh/config、SSH 密钥、主机指纹校验和交互式密码提示。"
+
+"Connecting…":
+  en: "Connecting…"
+  zh: "正在连接…"
+
+"Connecting":
+  en: "Connecting"
+  zh: "正在连接"
+
+"Connection failed":
+  en: "Connection failed"
+  zh: "连接失败"
+
+"Copied command":
+  en: "Copied command"
+  zh: "已复制命令"
+
+"Copied ssh-copy-id":
+  en: "Copied ssh-copy-id"
+  zh: "已复制 ssh-copy-id"
+
+"Copy log":
+  en: "Copy log"
+  zh: "复制日志"
+
+"Copy only":
+  en: "Copy only"
+  zh: "仅复制"
+
+"Copy ssh-copy-id":
+  en: "Copy ssh-copy-id"
+  zh: "复制 ssh-copy-id"
+
+"Copy ssh-keygen -R":
+  en: "Copy ssh-keygen -R"
+  zh: "复制 ssh-keygen -R"
+
+"Could not connect.":
+  en: "Could not connect."
+  zh: "无法连接。"
+
+"Could not disconnect.":
+  en: "Could not disconnect."
+  zh: "无法断开连接。"
+
+"Could not reach remote termleveld over SSH.":
+  en: "Could not reach remote termleveld over SSH."
+  zh: "无法通过 SSH 访问远程 termleveld。"
+
+"Custom command":
+  en: "Custom command"
+  zh: "自定义命令"
+
+"Custom link rules":
+  en: "Custom link rules"
+  zh: "自定义链接规则"
+
+"dark appearance":
+  en: "dark appearance"
+  zh: "深色外观"
+
+"Dark":
+  en: "Dark"
+  zh: "深色"
+
+"Default daemon socket":
+  en: "Default daemon socket"
+  zh: "默认守护进程套接字"
+
+"Details":
+  en: "Details"
+  zh: "详情"
+
+"Detect local paths":
+  en: "Detect local paths"
+  zh: "识别本地路径"
+
+"Detect plain-text URLs":
+  en: "Detect plain-text URLs"
+  zh: "识别纯文本 URL"
+
+"Diff layout":
+  en: "Diff layout"
+  zh: "差异布局"
+
+"Disconnected. Remote sessions keep running.":
+  en: "Disconnected. Remote sessions keep running."
+  zh: "已断开。远程会话继续运行。"
+
+"Display dotfiles and hidden folders in the Files tree.":
+  en: "Display dotfiles and hidden folders in the Files tree."
+  zh: "在 Files 树中显示点文件和隐藏文件夹。"
+
+"Display name (optional)":
+  en: "Display name (optional)"
+  zh: "显示名称（可选）"
+
+"Display the number of active terminal sessions beside the menu bar icon.":
+  en: "Display the number of active terminal sessions beside the menu bar icon."
+  zh: "在菜单栏图标旁显示活动终端会话的数量。"
+
+"Drop a terminal onto another terminal":
+  en: "Drop a terminal onto another terminal"
+  zh: "将终端拖放到另一个终端上"
+
+"Each pattern is matched against the token under the pointer. The template uses $0, $1 … captures and must produce a URL or an existing path.":
+  en: "Each pattern is matched against the token under the pointer. The template uses $0, $1 … captures and must produce a URL or an existing path."
+  zh: "每个模式都会与指针下的词元匹配。模板使用 $0、$1……捕获组，结果必须是 URL 或存在的路径。"
+
+"echo typography · 中文 ①②③":
+  en: "echo typography · 中文 ①②③"
+
+"Edit SSH host":
+  en: "Edit SSH host"
+  zh: "编辑 SSH 主机"
+
+"Equalizer":
+  en: "Equalizer"
+  zh: "均衡器"
+
+"Fewer scrollback lines":
+  en: "Fewer scrollback lines"
+  zh: "减少回滚行数"
+
+"Filter families":
+  en: "Filter families"
+  zh: "筛选字体族"
+
+"Find in terminal or file":
+  en: "Find in terminal or file"
+  zh: "在终端或文件中查找"
+
+"Find terminal":
+  en: "Find terminal"
+  zh: "查找终端"
+
+"Focus pane (use any arrow)":
+  en: "Focus pane (use any arrow)"
+  zh: "聚焦窗格（使用任意方向键）"
+
+"Focus pane":
+  en: "Focus pane"
+  zh: "聚焦窗格"
+
+"Follow the system language":
+  en: "Follow the system language"
+  zh: "跟随系统语言"
+
+"Font size":
+  en: "Font size"
+  zh: "字号"
+
+"From ~/.ssh/config":
+  en: "From ~/.ssh/config"
+  zh: "来自 ~/.ssh/config"
+
+"Ghostty compatibility identity":
+  en: "Ghostty compatibility identity"
+  zh: "Ghostty 兼容身份"
+
+"Ghostty compatibility":
+  en: "Ghostty compatibility"
+  zh: "Ghostty 兼容模式"
+
+"Git &amp; Diff":
+  en: "Git &amp; Diff"
+
+"Group terminals":
+  en: "Group terminals"
+  zh: "将终端归入分组"
+
+"Hide details":
+  en: "Hide details"
+  zh: "隐藏详情"
+
+"Host display name":
+  en: "Host display name"
+  zh: "主机显示名称"
+
+"Host icon":
+  en: "Host icon"
+  zh: "主机图标"
+
+"Hovering a URL underlines it and Cmd+click opens it.":
+  en: "Hovering a URL underlines it and Cmd+click opens it."
+  zh: "悬停在 URL 上会显示下划线，按住 Cmd 点击即可打开。"
+
+"http, https, mailto, tel":
+  en: "http, https, mailto, tel"
+
+"Interactive UI preview. No shell is connected. Workspace and settings are not saved in preview.":
+  en: "Interactive UI preview. No shell is connected. Workspace and settings are not saved in preview."
+  zh: "交互式界面预览。未连接 shell。预览模式下不保存工作区和设置。"
+
+"Interface font":
+  en: "Interface font"
+  zh: "界面字体"
+
+"Keep sessions running after quitting":
+  en: "Keep sessions running after quitting"
+  zh: "退出后保持会话运行"
+
+"Larger terminal font":
+  en: "Larger terminal font"
+  zh: "增大终端字号"
+
+"Leave blank to auto-detect Termlevel.app (/Applications or ~/Applications), PATH, Homebrew, ~/.local/bin, and ~/.cargo/bin.":
+  en: "Leave blank to auto-detect Termlevel.app (/Applications or ~/Applications), PATH, Homebrew, ~/.local/bin, and ~/.cargo/bin."
+  zh: "留空将自动查找 Termlevel.app（/Applications 或 ~/Applications）、PATH、Homebrew、~/.local/bin 和 ~/.cargo/bin。"
+
+"Leave empty to allow every scheme NSH considers safe. A list narrows both OSC 8 and plain-text URLs.":
+  en: "Leave empty to allow every scheme NSH considers safe. A list narrows both OSC 8 and plain-text URLs."
+  zh: "留空表示允许 NSH 认为安全的所有协议。列表会同时限制 OSC 8 链接和纯文本 URL。"
+
+"light appearance":
+  en: "light appearance"
+  zh: "浅色外观"
+
+"Links to files use this editor; URLs still open in the browser.":
+  en: "Links to files use this editor; URLs still open in the browser."
+  zh: "文件链接使用此编辑器；URL 仍在浏览器中打开。"
+
+"Links":
+  en: "Links"
+  zh: "链接"
+
+"MacBook Pro":
+  en: "MacBook Pro"
+
+"Menu bar":
+  en: "Menu bar"
+  zh: "菜单栏"
+
+"More scrollback lines":
+  en: "More scrollback lines"
+  zh: "增加回滚行数"
+
+"New SSH host":
+  en: "New SSH host"
+  zh: "新建 SSH 主机"
+
+"Next terminal":
+  en: "Next terminal"
+  zh: "下一个终端"
+
+"No custom rules. Built-in URLs and paths are still detected.":
+  en: "No custom rules. Built-in URLs and paths are still detected."
+  zh: "没有自定义规则。内置的 URL 和路径仍会被识别。"
+
+"No installed family matches.":
+  en: "No installed family matches."
+  zh: "没有匹配的已安装字体族。"
+
+"No remote SSH hosts configured yet. Add one to open remote terminal groups, Files, Git, and Search over SSH.":
+  en: "No remote SSH hosts configured yet. Add one to open remote terminal groups, Files, Git, and Search over SSH."
+  zh: "尚未配置远程 SSH 主机。添加一个即可通过 SSH 打开远程终端分组、Files、Git 和搜索。"
+
+"Open at the file's line and column":
+  en: "Open at the file's line and column"
+  zh: "定位到文件的行和列"
+
+"Open files with the default app for their type":
+  en: "Open files with the default app for their type"
+  zh: "使用该类文件的默认应用打开"
+
+"Open files with":
+  en: "Open files with"
+  zh: "打开文件的方式"
+
+"Open in Files for group files, or in the standalone editor for any path":
+  en: "Open in Files for group files, or in the standalone editor for any path"
+  zh: "分组内文件在 Files 中打开，其他路径在独立编辑器中打开"
+
+"Open link under pointer":
+  en: "Open link under pointer"
+  zh: "打开指针下的链接"
+
+"Open terminals keep this many lines. Lowering it drops the oldest lines now. Saved with application settings.":
+  en: "Open terminals keep this many lines. Lowering it drops the oldest lines now. Saved with application settings."
+  zh: "已打开的终端保留这么多行。调低会立即丢弃最旧的行。随应用设置保存。"
+
+"Pass {path}, {line}, {column} or {target} as arguments":
+  en: "Pass {path}, {line}, {column} or {target} as arguments"
+  zh: "将 {path}、{line}、{column} 或 {target} 作为参数传递"
+
+"Paths must exist; file:// targets follow the same rule.":
+  en: "Paths must exist; file:// targets follow the same rule."
+  zh: "路径必须存在；file:// 目标同样遵循此规则。"
+
+"Pattern":
+  en: "Pattern"
+  zh: "模式"
+
+"Port":
+  en: "Port"
+  zh: "端口"
+
+"Preview mode (not connected)":
+  en: "Preview mode (not connected)"
+  zh: "预览模式（未连接）"
+
+"Previous terminal":
+  en: "Previous terminal"
+  zh: "上一个终端"
+
+"Pulse ring":
+  en: "Pulse ring"
+  zh: "脉冲圆环"
+
+"Quit and close all sessions":
+  en: "Quit and close all sessions"
+  zh: "退出并关闭所有会话"
+
+"Read and write":
+  en: "Read and write"
+  zh: "读写"
+
+"Reconnect":
+  en: "Reconnect"
+  zh: "重新连接"
+
+"Remote daemon socket path":
+  en: "Remote daemon socket path"
+  zh: "远程守护进程套接字路径"
+
+"Remote socket path (optional)":
+  en: "Remote socket path (optional)"
+  zh: "远程套接字路径（可选）"
+
+"Remote SSH hosts":
+  en: "Remote SSH hosts"
+  zh: "远程 SSH 主机"
+
+"Remote termleveld binary path":
+  en: "Remote termleveld binary path"
+  zh: "远程 termleveld 可执行文件路径"
+
+"Remote termleveld or Termlevel.app path":
+  en: "Remote termleveld or Termlevel.app path"
+  zh: "远程 termleveld 或 Termlevel.app 路径"
+
+"Remove link rule":
+  en: "Remove link rule"
+  zh: "删除链接规则"
+
+"Save host":
+  en: "Save host"
+  zh: "保存主机"
+
+"Scrollback":
+  en: "Scrollback"
+  zh: "回滚缓冲区"
+
+"Session lifecycle &amp; startup":
+  en: "Session lifecycle &amp; startup"
+
+"Settings live in ~/Library/Application Support/app.termlevel.desktop/storage.json.":
+  en: "Settings live in ~/Library/Application Support/app.termlevel.desktop/storage.json."
+  zh: "设置保存在 ~/Library/Application Support/app.termlevel.desktop/storage.json。"
+
+"Settings sections":
+  en: "Settings sections"
+  zh: "设置分区"
+
+"Shortcuts":
+  en: "Shortcuts"
+  zh: "快捷键"
+
+"Show a Termlevel icon in the macOS menu bar while open to quickly jump to sessions, open new terminals, or manage background sessions.":
+  en: "Show a Termlevel icon in the macOS menu bar while open to quickly jump to sessions, open new terminals, or manage background sessions."
+  zh: "打开时在 macOS 菜单栏显示 Termlevel 图标，可快速跳转到会话、新建终端或管理后台会话。"
+
+"Show commit changed files as a flat list":
+  en: "Show commit changed files as a flat list"
+  zh: "以平铺列表显示提交的变更文件"
+
+"Show commit changed files as a tree":
+  en: "Show commit changed files as a tree"
+  zh: "以树形显示提交的变更文件"
+
+"Show every terminal notification, bell alert, task failure and app error as a macOS notification, even while Termlevel is in front. macOS may ask for permission once.":
+  en: "Show every terminal notification, bell alert, task failure and app error as a macOS notification, even while Termlevel is in front. macOS may ask for permission once."
+  zh: "将每条终端通知、响铃提醒、任务失败和应用错误都显示为 macOS 通知，即使 Termlevel 位于前台。macOS 可能会请求一次授权。"
+
+"Show hidden files":
+  en: "Show hidden files"
+  zh: "显示隐藏文件"
+
+"Show in menu bar":
+  en: "Show in menu bar"
+  zh: "在菜单栏中显示"
+
+"Show session count in menu bar":
+  en: "Show session count in menu bar"
+  zh: "在菜单栏显示会话数量"
+
+"Show sidebar on the left":
+  en: "Show sidebar on the left"
+  zh: "在左侧显示侧边栏"
+
+"Show sidebar on the right":
+  en: "Show sidebar on the right"
+  zh: "在右侧显示侧边栏"
+
+"Shown whenever a program reports working, including while a progress line is visible. The preview uses the default color; in the sidebar it follows the tab's group color. Reduce Motion shows a still version.":
+  en: "Shown whenever a program reports working, including while a progress line is visible. The preview uses the default color; in the sidebar it follows the tab's group color. Reduce Motion shows a still version."
+  zh: "当程序报告正在运行时显示，包括进度行可见期间。预览使用默认颜色；在侧边栏中跟随标签所属分组的颜色。弱化动态效果开启时显示静态版本。"
+
+"Side by side":
+  en: "Side by side"
+  zh: "并排显示"
+
+"Side-by-side diff layout":
+  en: "Side-by-side diff layout"
+  zh: "并排差异布局"
+
+"Sidebar position":
+  en: "Sidebar position"
+  zh: "侧边栏位置"
+
+"Size is the terminal only. The family is shared with the toolbar path, which stays at body size.":
+  en: "Size is the terminal only. The family is shared with the toolbar path, which stays at body size."
+  zh: "字号仅影响终端。字体族与工具栏路径共用，工具栏路径保持正文字号。"
+
+"Smaller terminal font":
+  en: "Smaller terminal font"
+  zh: "缩小终端字号"
+
+"Split pane":
+  en: "Split pane"
+  zh: "拆分为窗格"
+
+"Split terminals":
+  en: "Split terminals"
+  zh: "拆分终端"
+
+"SSH destination":
+  en: "SSH destination"
+  zh: "SSH 目标"
+
+"SSH host or command":
+  en: "SSH host or command"
+  zh: "SSH 主机或命令"
+
+"SSH port must be a number between 1 and 65535.":
+  en: "SSH port must be a number between 1 and 65535."
+  zh: "SSH 端口必须是 1 到 65535 之间的数字。"
+
+"SSH port must be between 1 and 65535.":
+  en: "SSH port must be between 1 and 65535."
+  zh: "SSH 端口必须在 1 到 65535 之间。"
+
+"SSH port":
+  en: "SSH port"
+  zh: "SSH 端口"
+
+"Swap pane (use any arrow)":
+  en: "Swap pane (use any arrow)"
+  zh: "交换窗格（使用任意方向键）"
+
+"Switch to terminal 1":
+  en: "Switch to terminal 1"
+  zh: "切换到终端 1"
+
+"system appearance":
+  en: "system appearance"
+  zh: "系统外观"
+
+"System default":
+  en: "System default"
+  zh: "系统默认"
+
+"System notifications":
+  en: "System notifications"
+  zh: "系统通知"
+
+"Template, for example https://jira.example/browse/JIRA-$1":
+  en: "Template, for example https://jira.example/browse/JIRA-$1"
+  zh: "模板，例如 https://jira.example/browse/JIRA-$1"
+
+"Template":
+  en: "Template"
+  zh: "模板"
+
+"Terminal font":
+  en: "Terminal font"
+  zh: "终端字体"
+
+"Terminal identity":
+  en: "Terminal identity"
+  zh: "终端标识"
+
+"Terminal programs can copy text. Allow reading to support remote clipboard queries. Resets on restart.":
+  en: "Terminal programs can copy text. Allow reading to support remote clipboard queries. Resets on restart."
+  zh: "终端程序可以复制文本。允许读取可支持远程剪贴板查询。重启后重置。"
+
+"Termlevel (default)":
+  en: "Termlevel (default)"
+  zh: "Termlevel（默认）"
+
+"Termlevel default identity":
+  en: "Termlevel default identity"
+  zh: "Termlevel 默认身份"
+
+"Termlevel editor":
+  en: "Termlevel editor"
+  zh: "Termlevel 编辑器"
+
+"Testing…":
+  en: "Testing…"
+  zh: "正在测试…"
+
+"The interface language. Follow System uses the first language of the macOS system that Termlevel translates into.":
+  en: "The interface language. Follow System uses the first language of the macOS system that Termlevel translates into."
+  zh: "界面语言。跟随系统会使用 macOS 系统中 Termlevel 支持的首选语言。"
+
+"Three bars":
+  en: "Three bars"
+  zh: "三根竖条"
+
+"Three dots":
+  en: "Three dots"
+  zh: "三个圆点"
+
+"Toggle file tree":
+  en: "Toggle file tree"
+  zh: "显示/隐藏文件树"
+
+"Unified diff layout":
+  en: "Unified diff layout"
+  zh: "统一差异布局"
+
+"Use English":
+  en: "Use English"
+  zh: "使用英文"
+
+"Vinyl":
+  en: "Vinyl"
+  zh: "唱片"
+
+"Waiting for authentication…":
+  en: "Waiting for authentication…"
+  zh: "正在等待身份验证…"
+
+"Wave":
+  en: "Wave"
+  zh: "波浪"
+
+"Working indicator":
+  en: "Working indicator"
+  zh: "运行指示器"
+
+"使用简体中文":
+  en: "使用简体中文"
+  zh: "使用简体中文"

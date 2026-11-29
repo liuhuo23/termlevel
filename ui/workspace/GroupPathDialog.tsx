@@ -11,6 +11,7 @@ import { Type } from "../shared/type";
 import type { RemoteHostConfig } from "../state";
 import type { DaemonGroupMeta, SessionListItem } from "./state";
 import { normalizeGroupColor } from "./state/daemon-sync";
+import { tr } from "../shared/i18n";
 
 interface HostWorkspaceState {
   hostId: string;
@@ -178,7 +179,7 @@ export function GroupPathDialog(props: {
     } catch (err) {
       hostWorkspace.update((prev) => ({
         ...prev,
-        error: errorMessage(err, `Could not connect to ${selectedHostLabel()}.`),
+        error: errorMessage(err, tr("Could not connect to %{host}.", { host: selectedHostLabel() })),
       }));
     } finally {
       connecting.set(false);
@@ -230,7 +231,7 @@ export function GroupPathDialog(props: {
     <If when={isRemote()}>
       <View class="gap-1.5">
         <Type role="caption">Enter the remote folder path on this SSH host. A remote terminal, Files, Git, and Search open there.</Type>
-        <Input testID="group-remote-path" accessibilityLabel="Remote folder path"
+        <Input testID="group-remote-path" accessibilityLabel={tr("Remote folder path")}
           value={remotePath()} placeholder="~/Projects/app" maxLength={512}
           onChange={({ value }) => remotePath.set(value)}
           onSubmit={submitRemote}
@@ -241,7 +242,7 @@ export function GroupPathDialog(props: {
     <If when={!props.preview && (isRemote() || hasExisting())}>
       <View testID="group-existing-section" class="gap-1.5 border-t border-border pt-2.5">
         <Type role="caption" tone="muted-foreground">
-          {isRemote() ? `Existing on ${selectedHostLabel()}` : "Detached on This Mac"}
+          {isRemote() ? tr("Existing on %{host}", { host: selectedHostLabel() }) : tr("Detached on This Mac")}
         </Type>
 
         <If when={hostWorkspace().loading}>
@@ -251,7 +252,7 @@ export function GroupPathDialog(props: {
         <If when={!hostWorkspace().loading && isRemote() && !hostWorkspace().connected}>
           <View class="flex-row items-center justify-between gap-2 rounded-(--radius-control) border border-border px-2.5 py-2">
             <Type role="caption" tone="muted-foreground" class="min-w-0 flex-1">
-              Connect to browse existing groups and sessions on {selectedHostLabel()}.
+              {tr("Connect to browse existing groups and sessions on %{host}.", { host: selectedHostLabel() })}
             </Type>
             <Button testID="group-remote-connect" disabled={connecting()}
               onPress={() => { void connectSelectedHost(); }}
@@ -272,11 +273,11 @@ export function GroupPathDialog(props: {
                 const actionText = () => entry().alreadyOpen && entry().unattachedCount === 0
                   ? "Open"
                   : entry().alreadyOpen
-                    ? `Attach (+${entry().unattachedCount})`
-                    : "Attach";
+                    ? tr("Attach (+%{count})", { count: entry().unattachedCount })
+                    : tr("Attach");
                 const countText = () => entry().members.length === 1
-                  ? "1 session"
-                  : `${entry().members.length} sessions`;
+                  ? tr("1 session")
+                  : tr("%{count} sessions", { count: entry().members.length });
                 return <View testID={`remote-group-${entry().group.id}`}
                   class="flex-row items-center gap-2 rounded-(--radius-control) border border-border/70 px-2.5 py-1.5">
                   <View class="h-2.5 w-2.5 shrink-0 rounded-full"

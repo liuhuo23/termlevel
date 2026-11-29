@@ -23,6 +23,7 @@ Historical handoff snapshots and completed plans are not kept in the tree. Use g
 | [architecture/files.md](architecture/files.md) | Current | Group directory browsing, text editing, Git status and directory watching |
 | [architecture/search.md](architecture/search.md) | Current | Search Everywhere: terminal tabs, terminal output, group files, result bounds and jumps |
 | [architecture/notifications.md](architecture/notifications.md) | Current | In-app notification history, sources and panel behavior |
+| [architecture/i18n.md](architecture/i18n.md) | Current | Translation catalog, `tr()` lookup, language preference and formatting |
 | [design/ui.md](design/ui.md) | Current | Layout, surfaces, typography, color, dialogs, settings and theme rules |
 | [design/terminal.md](design/terminal.md) | Current | Fixed-cell renderer, input, search, selection, SurfaceController and frame scheduling |
 | [design/osc-status.md](design/osc-status.md) | Current | Supported OSC protocols, terminal status model and status UI/UX |

@@ -1,0 +1,775 @@
+_version: 2
+
+"Actual size (1)":
+  en: "Actual size (1)"
+
+"Actual size":
+  en: "Actual size"
+  zh: "实际大小"
+
+"Added":
+  en: "Added"
+  zh: "新增"
+
+"All authors":
+  en: "All authors"
+  zh: "所有作者"
+
+"All branches":
+  en: "All branches"
+  zh: "所有分支"
+
+"Any time":
+  en: "Any time"
+  zh: "任意时间"
+
+"Auto-focus active file":
+  en: "Auto-focus active file"
+  zh: "自动定位当前文件"
+
+"Branch":
+  en: "Branch"
+  zh: "分支"
+
+"Branches and tags":
+  en: "Branches and tags"
+  zh: "分支和标签"
+
+"Branches":
+  en: "Branches"
+  zh: "分支"
+
+"Changed files":
+  en: "Changed files"
+  zh: "变更文件"
+
+"Checkout branch (working tree has changes)":
+  en: "Checkout branch (working tree has changes)"
+  zh: "检出分支（工作树有修改）"
+
+"Checkout branch":
+  en: "Checkout branch"
+  zh: "检出分支"
+
+"Clear all history filters":
+  en: "Clear all history filters"
+  zh: "清除所有历史筛选"
+
+"Clear all":
+  en: "Clear all"
+  zh: "全部清除"
+
+"Clear author filter search":
+  en: "Clear author filter search"
+  zh: "清除作者筛选搜索"
+
+"Clear branch filter search":
+  en: "Clear branch filter search"
+  zh: "清除分支筛选搜索"
+
+"Clear":
+  en: "Clear"
+  zh: "清除"
+
+"Close all tabs":
+  en: "Close all tabs"
+  zh: "关闭所有标签页"
+
+"Close commit inspector":
+  en: "Close commit inspector"
+  zh: "关闭提交检查器"
+
+"Close editor":
+  en: "Close editor"
+  zh: "关闭编辑器"
+
+"Close find":
+  en: "Close find"
+  zh: "关闭查找"
+
+"Close image preview":
+  en: "Close image preview"
+  zh: "关闭图片预览"
+
+"Close other tabs":
+  en: "Close other tabs"
+  zh: "关闭其他标签页"
+
+"Close tab":
+  en: "Close tab"
+  zh: "关闭标签页"
+
+"Close tabs to the left":
+  en: "Close tabs to the left"
+  zh: "关闭左侧标签页"
+
+"Close tabs to the right":
+  en: "Close tabs to the right"
+  zh: "关闭右侧标签页"
+
+"Commit":
+  en: "Commit"
+  zh: "提交"
+
+"Copied":
+  en: "Copied"
+  zh: "已复制"
+
+"Copy commit hash":
+  en: "Copy commit hash"
+  zh: "复制提交哈希"
+
+"Copy Mermaid source":
+  en: "Copy Mermaid source"
+  zh: "复制 Mermaid 源文件"
+
+"Copy path":
+  en: "Copy path"
+  zh: "复制路径"
+
+"Copy":
+  en: "Copy"
+  zh: "复制"
+
+"Could not copy path":
+  en: "Could not copy path"
+  zh: "无法复制路径"
+
+"Could not move to Trash":
+  en: "Could not move to Trash"
+  zh: "无法移到废纸篓"
+
+"Could not render Mermaid diagram.":
+  en: "Could not render Mermaid diagram."
+  zh: "无法渲染 Mermaid 图表。"
+
+"Could not reveal file":
+  en: "Could not reveal file"
+  zh: "无法显示文件"
+
+"Could not save file":
+  en: "Could not save file"
+  zh: "无法保存文件"
+
+"Custom":
+  en: "Custom"
+  zh: "自定义"
+
+"Default":
+  en: "Default"
+  zh: "默认"
+
+"Delete…":
+  en: "Delete…"
+  zh: "删除…"
+
+"Diagram":
+  en: "Diagram"
+  zh: "图表"
+
+"Diff":
+  en: "Diff"
+  zh: "差异"
+
+"Discard":
+  en: "Discard"
+  zh: "丢弃"
+
+"Edit source":
+  en: "Edit source"
+  zh: "编辑源文件"
+
+"Export commit patch":
+  en: "Export commit patch"
+  zh: "导出提交补丁"
+
+"Fetch from remote":
+  en: "Fetch from remote"
+  zh: "从远程获取"
+
+"Files are unavailable in preview.":
+  en: "Files are unavailable in preview."
+  zh: "预览模式下 Files 不可用。"
+
+"Files are unavailable.":
+  en: "Files are unavailable."
+  zh: "Files 不可用。"
+
+"Filter authors…":
+  en: "Filter authors…"
+  zh: "筛选作者…"
+
+"Filter authors":
+  en: "Filter authors"
+  zh: "筛选作者"
+
+"Filter branches and tags":
+  en: "Filter branches and tags"
+  zh: "筛选分支和标签"
+
+"Filter history by author":
+  en: "Filter history by author"
+  zh: "按作者筛选历史"
+
+"Filter history by branch or tag":
+  en: "Filter history by branch or tag"
+  zh: "按分支或标签筛选历史"
+
+"Filter history by date":
+  en: "Filter history by date"
+  zh: "按日期筛选历史"
+
+"Find in file":
+  en: "Find in file"
+  zh: "在文件中查找"
+
+"Git history is unavailable.":
+  en: "Git history is unavailable."
+  zh: "Git 历史不可用。"
+
+"Git is unavailable in preview.":
+  en: "Git is unavailable in preview."
+  zh: "预览模式下 Git 不可用。"
+
+"Git is unavailable.":
+  en: "Git is unavailable."
+  zh: "Git 不可用。"
+
+"Git unavailable":
+  en: "Git unavailable"
+  zh: "Git 不可用"
+
+"Hide commit inspector":
+  en: "Hide commit inspector"
+  zh: "隐藏提交检查器"
+
+"Hide merge commits":
+  en: "Hide merge commits"
+  zh: "隐藏合并提交"
+
+"Hide replace":
+  en: "Hide replace"
+  zh: "隐藏替换"
+
+"Hide sidebar":
+  en: "Hide sidebar"
+  zh: "隐藏侧边栏"
+
+"History":
+  en: "History"
+  zh: "历史"
+
+"Ignored":
+  en: "Ignored"
+  zh: "已忽略"
+
+"Image preview loaded":
+  en: "Image preview loaded"
+  zh: "图片预览已加载"
+
+"Image preview":
+  en: "Image preview"
+  zh: "图片预览"
+
+"Last 24 hours":
+  en: "Last 24 hours"
+  zh: "最近 24 小时"
+
+"Last 30 days":
+  en: "Last 30 days"
+  zh: "最近 30 天"
+
+"Last 7 days":
+  en: "Last 7 days"
+  zh: "最近 7 天"
+
+"Last 90 days":
+  en: "Last 90 days"
+  zh: "最近 90 天"
+
+"Light":
+  en: "Light"
+  zh: "浅色"
+
+"Loading changes…":
+  en: "Loading changes…"
+  zh: "正在加载变更…"
+
+"Loading commit diff…":
+  en: "Loading commit diff…"
+  zh: "正在加载提交差异…"
+
+"Loading commit…":
+  en: "Loading commit…"
+  zh: "正在加载提交…"
+
+"Loading file…":
+  en: "Loading file…"
+  zh: "正在加载文件…"
+
+"Loading history…":
+  en: "Loading history…"
+  zh: "正在加载历史…"
+
+"Loading image preview":
+  en: "Loading image preview"
+  zh: "正在加载图片预览"
+
+"Loading media preview":
+  en: "Loading media preview"
+  zh: "正在加载媒体预览"
+
+"Loading patch…":
+  en: "Loading patch…"
+  zh: "正在加载补丁…"
+
+"Loading…":
+  en: "Loading…"
+  zh: "加载中…"
+
+"Locate active file":
+  en: "Locate active file"
+  zh: "定位当前文件"
+
+"Lock worktree":
+  en: "Lock worktree"
+  zh: "锁定工作树"
+
+"Match case":
+  en: "Match case"
+  zh: "区分大小写"
+
+"Match":
+  en: "Match"
+  zh: "匹配"
+
+"Matches in loaded commits":
+  en: "Matches in loaded commits"
+  zh: "已加载提交中的匹配项"
+
+"Media preview loaded":
+  en: "Media preview loaded"
+  zh: "媒体预览已加载"
+
+"Merge pane":
+  en: "Merge pane"
+  zh: "合并窗格"
+
+"Mermaid chart":
+  en: "Mermaid chart"
+  zh: "Mermaid 图表"
+
+"Mermaid class diagram":
+  en: "Mermaid class diagram"
+  zh: "Mermaid 类图"
+
+"Mermaid diagram":
+  en: "Mermaid diagram"
+  zh: "Mermaid 图表"
+
+"Mermaid ER diagram":
+  en: "Mermaid ER diagram"
+  zh: "Mermaid ER 图"
+
+"Mermaid flowchart":
+  en: "Mermaid flowchart"
+  zh: "Mermaid 流程图"
+
+"Mermaid Gantt chart":
+  en: "Mermaid Gantt chart"
+  zh: "Mermaid 甘特图"
+
+"Mermaid Git graph":
+  en: "Mermaid Git graph"
+  zh: "Mermaid Git 图"
+
+"Mermaid mindmap":
+  en: "Mermaid mindmap"
+  zh: "Mermaid 思维导图"
+
+"Mermaid pie chart":
+  en: "Mermaid pie chart"
+  zh: "Mermaid 饼图"
+
+"Mermaid preview loaded":
+  en: "Mermaid preview loaded"
+  zh: "Mermaid 预览已加载"
+
+"Mermaid sequence diagram":
+  en: "Mermaid sequence diagram"
+  zh: "Mermaid 时序图"
+
+"Mermaid state diagram":
+  en: "Mermaid state diagram"
+  zh: "Mermaid 状态图"
+
+"Mermaid timeline":
+  en: "Mermaid timeline"
+  zh: "Mermaid 时间线"
+
+"Modified":
+  en: "Modified"
+  zh: "已修改"
+
+"Move this to the Trash?":
+  en: "Move this to the Trash?"
+  zh: "将此项目移到废纸篓？"
+
+"Move to Trash":
+  en: "Move to Trash"
+  zh: "移到废纸篓"
+
+"Move":
+  en: "Move"
+  zh: "移动"
+
+"Navigate":
+  en: "Navigate"
+  zh: "导航"
+
+"New file…":
+  en: "New file…"
+  zh: "新建文件…"
+
+"New folder…":
+  en: "New folder…"
+  zh: "新建文件夹…"
+
+"New worktree from this branch":
+  en: "New worktree from this branch"
+  zh: "从此分支新建工作树"
+
+"Next image":
+  en: "Next image"
+  zh: "下一张图片"
+
+"No file open.":
+  en: "No file open."
+  zh: "未打开文件。"
+
+"No file open":
+  en: "No file open"
+  zh: "未打开文件"
+
+"No Git repository found.":
+  en: "No Git repository found."
+  zh: "未找到 Git 仓库。"
+
+"No Git repository":
+  en: "No Git repository"
+  zh: "没有 Git 仓库"
+
+"No Git working tree in this folder.":
+  en: "No Git working tree in this folder."
+  zh: "此文件夹中没有 Git 工作树。"
+
+"No Git working tree was found at this path.":
+  en: "No Git working tree was found at this path."
+  zh: "在此路径未找到 Git 工作树。"
+
+"No matching authors.":
+  en: "No matching authors."
+  zh: "没有匹配的作者。"
+
+"No matching branches or tags.":
+  en: "No matching branches or tags."
+  zh: "没有匹配的分支或标签。"
+
+"No merges":
+  en: "No merges"
+  zh: "无合并"
+
+"No text diff for this file.":
+  en: "No text diff for this file."
+  zh: "此文件没有文本差异。"
+
+"No worktrees for this repository.":
+  en: "No worktrees for this repository."
+  zh: "此仓库没有工作树。"
+
+"Off":
+  en: "Off"
+  zh: "关"
+
+"Open file…":
+  en: "Open file…"
+  zh: "打开文件…"
+
+"Open History":
+  en: "Open History"
+  zh: "打开历史"
+
+"Open in new group":
+  en: "Open in new group"
+  zh: "在新分组中打开"
+
+"Open in tab":
+  en: "Open in tab"
+  zh: "在标签页中打开"
+
+"Open source file":
+  en: "Open source file"
+  zh: "打开源文件"
+
+"Open terminal here":
+  en: "Open terminal here"
+  zh: "在此打开终端"
+
+"Open terminal":
+  en: "Open terminal"
+  zh: "打开终端"
+
+"Open with default app":
+  en: "Open with default app"
+  zh: "用默认应用打开"
+
+"Pin tab":
+  en: "Pin tab"
+  zh: "固定标签页"
+
+"Previous image":
+  en: "Previous image"
+  zh: "上一张图片"
+
+"Pull current branch (fast-forward only)":
+  en: "Pull current branch (fast-forward only)"
+  zh: "拉取当前分支（仅快进）"
+
+"Push current branch to upstream":
+  en: "Push current branch to upstream"
+  zh: "将当前分支推送到上游"
+
+"Regular expression":
+  en: "Regular expression"
+  zh: "正则表达式"
+
+"Reload from disk":
+  en: "Reload from disk"
+  zh: "从磁盘重新加载"
+
+"Reload":
+  en: "Reload"
+  zh: "重新加载"
+
+"Rename…":
+  en: "Rename…"
+  zh: "重命名…"
+
+"Rendering Mermaid diagram…":
+  en: "Rendering Mermaid diagram…"
+  zh: "正在渲染 Mermaid 图表…"
+
+"Replace with":
+  en: "Replace with"
+  zh: "替换为"
+
+"Replace":
+  en: "Replace"
+  zh: "替换"
+
+"Repository":
+  en: "Repository"
+  zh: "仓库"
+
+"Rescan":
+  en: "Rescan"
+  zh: "重新扫描"
+
+"Reset zoom (0)":
+  en: "Reset zoom (0)"
+
+"Reset zoom":
+  en: "Reset zoom"
+  zh: "重置缩放"
+
+"Reset":
+  en: "Reset"
+  zh: "重置"
+
+"Resize commit graph and inspector":
+  en: "Resize commit graph and inspector"
+  zh: "调整提交图和检查器大小"
+
+"Resize editor panes":
+  en: "Resize editor panes"
+  zh: "调整编辑器窗格大小"
+
+"Resize files and editor":
+  en: "Resize files and editor"
+  zh: "调整 Files 和编辑器大小"
+
+"Retry Git":
+  en: "Retry Git"
+  zh: "重试 Git"
+
+"Retry":
+  en: "Retry"
+  zh: "重试"
+
+"Reveal in Files":
+  en: "Reveal in Files"
+  zh: "在 Files 中显示"
+
+"Reveal in Finder":
+  en: "Reveal in Finder"
+  zh: "在访达中显示"
+
+"Save file":
+  en: "Save file"
+  zh: "保存文件"
+
+"Search commits…":
+  en: "Search commits…"
+  zh: "搜索提交…"
+
+"Search commits":
+  en: "Search commits"
+  zh: "搜索提交"
+
+"Search loaded commits":
+  en: "Search loaded commits"
+  zh: "搜索已加载的提交"
+
+"Searching for repositories…":
+  en: "Searching for repositories…"
+  zh: "正在查找仓库…"
+
+"Select a commit to inspect its message and changed files.":
+  en: "Select a commit to inspect its message and changed files."
+  zh: "选择一个提交以查看其说明和变更文件。"
+
+"Select a file to edit it.":
+  en: "Select a file to edit it."
+  zh: "选择一个文件进行编辑。"
+
+"Select a repository.":
+  en: "Select a repository."
+  zh: "请选择一个仓库。"
+
+"Selected repository is unavailable.":
+  en: "Selected repository is unavailable."
+  zh: "所选仓库不可用。"
+
+"Show commit inspector":
+  en: "Show commit inspector"
+  zh: "显示提交检查器"
+
+"Show diagram":
+  en: "Show diagram"
+  zh: "显示图表"
+
+"Show replace":
+  en: "Show replace"
+  zh: "显示替换"
+
+"Show sidebar":
+  en: "Show sidebar"
+  zh: "显示侧边栏"
+
+"Show source":
+  en: "Show source"
+  zh: "显示源文件"
+
+"Source":
+  en: "Source"
+  zh: "源文件"
+
+"Stage":
+  en: "Stage"
+  zh: "暂存"
+
+"Staged":
+  en: "Staged"
+  zh: "已暂存"
+
+"Standalone editing is unavailable.":
+  en: "Standalone editing is unavailable."
+  zh: "独立编辑不可用。"
+
+"Tab actions":
+  en: "Tab actions"
+  zh: "标签页操作"
+
+"Tag":
+  en: "Tag"
+  zh: "标签"
+
+"Test":
+  en: "Test"
+  zh: "测试"
+
+"The file cannot be opened.":
+  en: "The file cannot be opened."
+  zh: "该文件无法打开。"
+
+"The file cannot be saved.":
+  en: "The file cannot be saved."
+  zh: "该文件无法保存。"
+
+"This binary file cannot be edited on a remote host.":
+  en: "This binary file cannot be edited on a remote host."
+  zh: "此二进制文件无法在远程主机上编辑。"
+
+"This file could not be previewed.":
+  en: "This file could not be previewed."
+  zh: "无法预览此文件。"
+
+"This file is binary. Open it with the default app.":
+  en: "This file is binary. Open it with the default app."
+  zh: "此文件是二进制文件。请使用默认应用打开。"
+
+"Unified":
+  en: "Unified"
+  zh: "统一视图"
+
+"Unlock worktree":
+  en: "Unlock worktree"
+  zh: "解锁工作树"
+
+"Unpin tab":
+  en: "Unpin tab"
+  zh: "取消固定标签页"
+
+"Unstage":
+  en: "Unstage"
+  zh: "取消暂存"
+
+"Unstaged":
+  en: "Unstaged"
+  zh: "未暂存"
+
+"Untracked":
+  en: "Untracked"
+  zh: "未跟踪"
+
+"View Git diff":
+  en: "View Git diff"
+  zh: "查看 Git 差异"
+
+"Whole word":
+  en: "Whole word"
+  zh: "全词匹配"
+
+"Working tree clean.":
+  en: "Working tree clean."
+  zh: "工作树是干净的。"
+
+"Working tree":
+  en: "Working tree"
+  zh: "工作树"
+
+"Worktrees":
+  en: "Worktrees"
+  zh: "工作树"
+
+"Zoom diagram":
+  en: "Zoom diagram"
+  zh: "缩放图表"
+
+"Zoom in":
+  en: "Zoom in"
+  zh: "放大"
+
+"Zoom out":
+  en: "Zoom out"
+  zh: "缩小"

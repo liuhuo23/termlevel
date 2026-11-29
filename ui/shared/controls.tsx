@@ -1,6 +1,7 @@
 import { cleanup, signal, Text, token, View, type JSX, type ScrollEvent, type StyleProp, type ViewStyle } from "nsh";
 import { Button, Dialog, Switch, Toggle, ToggleGroup, Tooltip, type Placement } from "nsh/base";
 import { Icon, type IconName } from "./icons";
+import { tr } from "./i18n";
 import { Type } from "./type";
 import { DialogKeys as NativeDialogKeys } from "termlevel/native";
 
@@ -111,7 +112,7 @@ export function Hint(props: { children: string; lines?: number; placement?: Plac
   >
     <Text class="text-(length:--text-caption) text-popover-foreground"
       style={{ numberOfLines: props.lines, textOverflow: props.lines ? "ellipsis" : undefined }}>
-      {props.children}
+      {tr(props.children)}
     </Text>
   </ScrollDismissTooltip>;
 }
@@ -139,7 +140,7 @@ export function DetailHint(props: {
   >
     <View class="flex-row items-center justify-between gap-3">
       <Type role="label" tone="popover-foreground" class="min-w-0 shrink font-medium"
-        lines={props.titleLines ?? 1} overflow="ellipsis">{props.title}</Type>
+        lines={props.titleLines ?? 1} overflow="ellipsis">{tr(props.title)}</Type>
       <If when={props.meta}>
         <View class="max-w-32 shrink-0 flex-row items-center gap-1.5">
           <If when={!!props.metaDot}>
@@ -150,7 +151,7 @@ export function DetailHint(props: {
             }} />
           </If>
           <Type role="caption" tone={props.metaTone ?? "muted-foreground"} class="min-w-0 shrink"
-            lines={1} overflow="ellipsis">{props.meta}</Type>
+            lines={1} overflow="ellipsis">{tr(props.meta)}</Type>
         </View>
       </If>
     </View>
@@ -161,7 +162,7 @@ export function DetailHint(props: {
     <If when={props.detail}>
       <Type role="caption" tone={props.detailTone ?? (props.path ? "subtle-foreground" : "muted-foreground")}
         lines={props.detailLines ?? 1}
-        overflow="ellipsis">{props.detail}</Type>
+        overflow="ellipsis">{tr(props.detail)}</Type>
     </If>
   </ScrollDismissTooltip>;
 }
@@ -254,11 +255,11 @@ export function IconButton(props: {
 }) {
   return <Button
     testID={props.testID}
-    accessibilityLabel={props.label}
+    accessibilityLabel={tr(props.label)}
     selected={props.selected}
     onPress={props.onPress}
     disabled={props.disabled}
-    tooltip={<Hint placement={props.tooltipPlacement}>{props.label}</Hint>}
+    tooltip={<Hint placement={props.tooltipPlacement}>{tr(props.label)}</Hint>}
     class={`h-(--height-control) w-(--height-control) shrink-0 items-center justify-center hover:bg-control-hover active:bg-control-pressed focus-visible:ring-2 ring-ring ${props.circle ? "rounded-full" : "rounded-(--radius-control)"}`}
     classList={{ "bg-control-selected": props.selected, "opacity-40": props.disabled }}
   >
@@ -279,8 +280,13 @@ export function Action(props: { children: JSX.Element; onPress: () => void; prim
       "opacity-40": props.disabled,
     }}
   >
-    <Text class="text-(length:--text-body) font-medium" style={{ color: token(props.destructive ? "destructive-foreground" : props.primary ? "tab-selected-foreground" : "foreground") }}>{props.children}</Text>
+    <Text class="text-(length:--text-body) font-medium" style={{ color: token(props.destructive ? "destructive-foreground" : props.primary ? "tab-selected-foreground" : "foreground") }}>{trChild(props.children)}</Text>
   </Button>;
+}
+
+/** A text child translates; anything else, such as an icon, passes through. */
+function trChild(children: JSX.Element): JSX.Element | string {
+  return typeof children === "string" ? tr(children) : children;
 }
 
 /** Label + caption + right-aligned switch row shared across Settings pages. */
@@ -300,7 +306,7 @@ export function SwitchRow(props: {
       <Type role="caption">{props.detail}</Type>
       {props.extra}
     </View>
-    <Switch testID={props.testID} accessibilityLabel={props.accessibilityLabel ?? props.label}
+    <Switch testID={props.testID} accessibilityLabel={tr(props.accessibilityLabel ?? props.label)}
       checked={props.checked} disabled={props.disabled} onChange={({ checked }) => props.onChange(checked)}
       class="shrink-0" trackClass="h-5 w-8 rounded-full bg-muted p-0.5 checked:bg-primary transition-colors"
       thumbClass="h-4 w-4 rounded-full bg-background checked:translate-x-3 transition-transform" />
@@ -315,7 +321,7 @@ export function SegmentedControl<T extends string>(props: {
 }) {
   return <ToggleGroup class="flex-row rounded-(--radius-tab) bg-chrome p-0.5">
     <Each of={props.options}>{(option) =>
-      <Toggle testID={option().testID} accessibilityLabel={option().accessibilityLabel}
+      <Toggle testID={option().testID} accessibilityLabel={tr(option().accessibilityLabel)}
         pressed={props.value === option().value}
         onChange={({ pressed }) => { if (pressed) props.onChange(option().value); }}
         class="h-(--height-tab) flex-1 items-center justify-center rounded-(--radius-control) aria-pressed:bg-sidebar focus-visible:ring-2 ring-sidebar-ring">
@@ -323,7 +329,7 @@ export function SegmentedControl<T extends string>(props: {
           fontSize: token("text-label"),
           lineHeight: token("leading-label"),
           color: token(props.value === option().value ? "sidebar-foreground" : "muted-foreground"),
-        }}>{option().label}</Text>
+        }}>{tr(option().label)}</Text>
       </Toggle>
     }</Each>
   </ToggleGroup>;

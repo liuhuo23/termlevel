@@ -3,22 +3,23 @@ import { Input } from "nsh/base";
 import type { SshAuthPrompt } from "termlevel/native";
 import { Action, AppDialog, DialogActions, fieldClass } from "../shared/controls";
 import { Type } from "../shared/type";
+import { tr } from "../shared/i18n";
 
 function dialogTitle(prompt: SshAuthPrompt | null): string {
-  if (!prompt) return "SSH Authentication";
+  if (!prompt) return tr("SSH Authentication");
   switch (prompt.kind) {
     case "host_key":
-      return "Verify Host Identity";
+      return tr("Verify Host Identity");
     case "passphrase":
-      return "Unlock SSH Key";
+      return tr("Unlock SSH Key");
     case "confirm":
-      return `Confirm · ${prompt.hostLabel}`;
+      return tr("Confirm · %{host}", { host: prompt.hostLabel });
     case "info":
-      return `SSH Notice · ${prompt.hostLabel}`;
+      return tr("SSH Notice · %{host}", { host: prompt.hostLabel });
     case "password":
-      return `Authenticate to ${prompt.hostLabel}`;
+      return tr("Authenticate to %{host}", { host: prompt.hostLabel });
     default:
-      return `Authentication Required · ${prompt.hostLabel}`;
+      return tr("Authentication Required · %{host}", { host: prompt.hostLabel });
   }
 }
 
@@ -26,13 +27,13 @@ function dialogDescription(prompt: SshAuthPrompt | null): string | undefined {
   if (!prompt) return undefined;
   switch (prompt.kind) {
     case "host_key":
-      return `First time connecting to ${prompt.hostLabel} (${prompt.target}). Verify the server fingerprint before trusting it.`;
+      return tr("First time connecting to %{host} (%{target}). Verify the server fingerprint before trusting it.", { host: prompt.hostLabel, target: prompt.target });
     case "passphrase":
       return prompt.keyPath
-        ? `Enter the passphrase for ${prompt.keyPath}.`
-        : `Enter the SSH key passphrase for ${prompt.target}.`;
+        ? tr("Enter the passphrase for %{path}.", { path: prompt.keyPath })
+        : tr("Enter the SSH key passphrase for %{target}.", { target: prompt.target });
     case "password":
-      return `Enter password for ${prompt.target}.`;
+      return tr("Enter password for %{target}.", { target: prompt.target });
     case "confirm":
     case "info":
       return undefined;

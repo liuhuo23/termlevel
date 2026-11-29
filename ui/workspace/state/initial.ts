@@ -4,6 +4,7 @@ import { pathBasename } from "../../shared/format";
 import { nodeIds, panes, type LayoutNode, type TilingState } from "../tiling";
 import { daemonGroupId, normalizeGroupColor, sessionHostId } from "./daemon-sync";
 import type { SessionTransport, Tab, TabGroup, WorkspaceOptions } from "./types";
+import { tr } from "../../shared/i18n";
 
 /** The home folder reads better as "Home" than as the user's short name. */
 export function groupName(cwd: string) {
@@ -134,7 +135,7 @@ export function initialWorkspace(transport?: SessionTransport, options: Workspac
         }
       }
     }
-    initialTabs.push({ ...session, liveCwd: session.currentCwd ?? undefined, lastCommand: session.lastCommand ?? undefined, lastExitCode: session.lastExitCode ?? undefined, title: session.title || `Terminal ${initialTabs.length + 1}`, groupId: adoptedGroupId, pinned: false });
+    initialTabs.push({ ...session, liveCwd: session.currentCwd ?? undefined, lastCommand: session.lastCommand ?? undefined, lastExitCode: session.lastExitCode ?? undefined, title: session.title || tr("Terminal %{count}", { count: initialTabs.length + 1 }), groupId: adoptedGroupId, pinned: false });
   }
   // IDs, not tab objects or their positions, own the terminal surfaces.
   const tabs = signal<Tab[]>(initialTabs);

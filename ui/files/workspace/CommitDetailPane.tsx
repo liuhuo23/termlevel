@@ -9,6 +9,7 @@ import type { GitCommitDetail, GitTransport } from "../../git/git-types";
 import { scopedGit } from "../../git/scoped-git";
 import { fileLineStats, patchForFile, statusColor } from "../../git/HistoryPanel/common";
 import { LineDelta } from "../../git/HistoryPanel/CommitChangedFiles";
+import { tr } from "../../shared/i18n";
 
 /** Right-aligned toolbar buttons rendered in DockArea's tab bar for a Commit Diff tab. */
 export function CommitDetailToolbar(props: {

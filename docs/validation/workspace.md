@@ -374,191 +374,24 @@ Uncommitted changes on `3676d5d` with no unrelated edits. See the [group header 
 ### Commands and tests
 
 - `./scripts/nsh check` and `./scripts/nsh build` passed using the cached Ghostty 1.0.2 archive with `GHOSTTY_VT_ARCHIVE` and `CARGO_NET_OFFLINE=true`. Logs are `artifacts/group-rows-check-final.log` and `artifacts/group-rows-build-final.log`. Initial runs without the archive override failed to resolve `release.files.ghostty.org` during Cargo validation.
-- `./scripts/nsh test --junit artifacts/group-rows-headless.xml` ran 419 tests with 417 passed and 2 failed. The failures were `multiple repositories keep manual choices per group and follow cwd only when requested` and `a large repository picker is searchable and only renders viewport rows`. Those tests use fixture-specific group buttons and were corrected by restoring their original interactions. `./scripts/nsh test tests/workspace/MultiRepository.test.tsx --junit artifacts/group-rows-repository-final.xml` then passed 4/4. Logs are `artifacts/group-rows-headless-offline.log` and `artifacts/group-rows-repository-final.log`.
-- `./scripts/nsh test tests/workspace/GroupRows.test.tsx --junit artifacts/group-rows-focused-final.xml` passed 4/4. Log is `artifacts/group-rows-focused-final.log`.
 
-### Native automation
+## 2026-11-29 · Interface internationalization (English and Simplified Chinese)
 
-- `./scripts/test-native gitlive --filter 'native group rows'` passed 1/1 after rerunning with permission to start the local NSH development server. The sandboxed attempt failed with `Operation not permitted (os error 1)`. Logs are `artifacts/group-rows-native.log` and `artifacts/group-rows-native-final.log`. Reviewed `artifacts/group-rows-expanded-native.png` and `artifacts/group-rows-compact-native.png`.
-
-### Manual GUI acceptance
-
-Manual interaction, VoiceOver and the appearance of very long group names were not tested.
-
-## 2026-11-26 · Sidebar icon sizes
-
-Uncommitted changes on `3676d5d`, with the preceding group-header changes in the same tree. See the [sidebar design](../design/ui.md#tabs-and-groups).
+Uncommitted working tree on `master` (macOS arm64, Rust/Cargo 1.98.0, NSH 0.7.2). Added the translation catalog under `locales/` (seven rust-i18n `_version: 2` files: `app`, `dialogs`, `settings`, `workspace`, `files`, `git`, `search`; 813 keys, 801 with a `zh` translation), the `tr()` helper in `ui/shared/i18n`, `SettingsSnapshot.language` with `setLocale` wiring in `ui/state/settings.ts`, Settings → Appearance → Language, the application menu's Language submenu, and translated menus, menu bar extra, settings pages, sidebar, dialogs, Files, Git, Search and notification chrome. Translation rules and fallback behavior are described in [i18n.md](../architecture/i18n.md) and [ui.md](../design/ui.md); this entry records only what was run.
 
 ### Commands and tests
 
-- `./scripts/nsh build` and `./scripts/nsh check` passed using the cached Ghostty 1.0.2 archive with `GHOSTTY_VT_ARCHIVE` and `CARGO_NET_OFFLINE=true`. Logs are `artifacts/sidebar-icons-build.log` and `artifacts/sidebar-icons-check.log`.
-- Sequential `./scripts/nsh test` runs passed 61/61. The files were `tests/workspace/GroupRows.test.tsx` (4), `App.test.tsx` (21), `FilesEntry.test.tsx` (1), `Tiling.test.tsx` (17), `Search.test.tsx` (9) and `tests/terminal/Status.test.tsx` (9). Logs follow `artifacts/sidebar-icons-<test name>-final.log`.
-- An initial directory invocation reported `no App.tsx`. Concurrent single-file runs also misrouted test suites, including nine fixture lookup failures in `artifacts/sidebar-icons-FilesEntry.log`. The sequential runs exercised each intended suite.
-
-### Native automation
-
-- `./scripts/test-native gitlive --filter 'native group rows'` passed 1/1. The test captures the expanded and collapsed sidebars and checks the hidden-tab count with a Git tab selected. Log is `artifacts/sidebar-icons-native-final.log`. Captures are `artifacts/sidebar-icons-expanded-native.png` and `artifacts/compact-sidebar-icons-native.png`.
-
-### Manual GUI acceptance
-
-Manual interaction and visual checks of each working indicator variant were not performed.
-
-## 2026-11-26 · Sidebar typography and proportions
-
-Uncommitted changes on `3676d5d`, with the preceding group-header and icon-size changes in the same tree. See the [sidebar design](../design/ui.md#tabs-and-groups).
-
-### Commands and tests
-
-- `./scripts/nsh build` and `./scripts/nsh check` passed using the cached Ghostty 1.0.2 archive with `GHOSTTY_VT_ARCHIVE` and `CARGO_NET_OFFLINE=true`. Logs are `artifacts/sidebar-balance-build.log` and `artifacts/sidebar-balance-check.log`.
-- Sequential `./scripts/nsh test` runs passed 35/35 across `tests/workspace/GroupRows.test.tsx` (4), `App.test.tsx` (21), `FilesEntry.test.tsx` (1) and `tests/terminal/Status.test.tsx` (9). Logs follow `artifacts/sidebar-balance-<test name>.log`. The group-row suite passed 4/4 again after the count foreground changed. Log is `artifacts/sidebar-balance-GroupRows-final.log`.
-- A relative luminance calculation across all nine group colors found minimum title contrast of 4.72:1 in light and 5.68:1 in dark. Minimum count contrast was 5.07:1 in light and 5.82:1 in dark.
-
-### Native automation
-
-- `./scripts/test-native gitlive --filter 'native group rows'` passed 1/1. The long-name capture shows an ellipsis inside the badge and the full name in the window title. Log is `artifacts/sidebar-balance-native-verified.log`. Reviewed `artifacts/sidebar-balance-expanded-native.png`, `artifacts/sidebar-balance-compact-native.png` and `artifacts/sidebar-balance-long-name-native.png`.
-- An intermediate capture timed out waiting for Escape to dismiss the editor after native paste. The final capture closes the editor through Open workspace. Failure log is `artifacts/sidebar-balance-native-final.log`.
-
-### Manual GUI acceptance
-
-Native screenshots used the dark appearance. Manual interaction, light appearance rendering and the count above 99 were not exercised.
-
-## 2026-11-26 · Smaller collapsed sidebar badges
-
-Uncommitted changes on `3676d5d`, with the preceding sidebar changes in the same tree. See the [sidebar design](../design/ui.md#tabs-and-groups).
-
-### Commands and tests
-
-- `./scripts/nsh build` and `./scripts/nsh check` passed with the cached Ghostty 1.0.2 archive. Logs are `artifacts/sidebar-compact-badges-build.log` and `artifacts/sidebar-compact-badges-check.log`.
-- `./scripts/nsh test tests/workspace/GroupRows.test.tsx` passed 4/4. Log is `artifacts/sidebar-compact-badges-test.log`.
-
-### Native automation
-
-- `./scripts/test-native gitlive --filter 'native group rows'` passed 1/1. Reviewed the collapsed group initial and count in `artifacts/sidebar-compact-badges-native.png`. Log is `artifacts/sidebar-compact-badges-native.log`.
-
-### Manual GUI acceptance
-
-Manual interaction, the light appearance, and a three-character count were not exercised.
-
-## 2026-11-26 · Group badge hover and hit area
-
-Uncommitted changes on `3676d5d`, with the preceding sidebar changes in the same tree. See the [sidebar design](../design/ui.md#tabs-and-groups).
-
-### Commands and tests
-
-- `./scripts/nsh build` and `./scripts/nsh check` passed with the cached Ghostty 1.0.2 archive. Logs are `artifacts/group-badge-hover-build.log` and `artifacts/group-badge-hover-check.log`.
-- `./scripts/nsh test tests/workspace/GroupRows.test.tsx` passed 4/4 after the keyboard handling change. The preceding pointer implementation also passed `App.test.tsx` (21/21) and `Tiling.test.tsx` (17/17). Logs follow `artifacts/group-badge-hover-<test name>.log`, with `-final` for the last group-row run.
-
-### Native automation
-
-- `./scripts/test-native gitlive --foreground --verbose --filter 'native group rows'` passed 1/1. It covers mouse activation, Space reopening the group, right-click editing and compact rendering. Reviewed `artifacts/sidebar-group-idle-native.png` and `artifacts/sidebar-group-hover-native.png`. Within the group header, all 1,354 changed pixels fell inside the badge bounds. Log is `artifacts/group-badge-hover-native-keys.log`.
-- Intermediate native runs failed to reopen the group through the default keyboard activation path. The final run passed with explicit focused-key handling. Failure logs are `artifacts/group-badge-hover-native.log`, `artifacts/group-badge-hover-native-final.log`, `artifacts/group-badge-hover-native-verified.log` and `artifacts/group-badge-hover-native-foreground.log`.
-
-### Manual GUI acceptance
-
-Manual interaction, VoiceOver, light appearance and pointer clicks at individual rounded-corner pixels were not exercised.
-
-## 2026-11-26 · Empty group badge activation
-
-Uncommitted changes on `3676d5d`, with the preceding sidebar changes in the same tree. See the [sidebar design](../design/ui.md#tabs-and-groups).
-
-### Commands and tests
-
-- `./scripts/nsh build` and `./scripts/nsh check` passed with the cached Ghostty 1.0.2 archive. Logs are `artifacts/empty-group-build.log` and `artifacts/empty-group-check.log`.
-- `./scripts/nsh test tests/workspace/GroupRows.test.tsx` passed 5/5. The preview regression closes the last terminal in a group, activates that group from both sidebar layouts, and verifies the empty page creates a terminal in that group. Log is `artifacts/empty-group-test.log`.
-
-### Native automation
-
-- `./scripts/test-native gitlive --foreground --filter 'native group rows'` passed 1/1. It verifies that a Git-only group still folds its tabs and that the group opens its empty page after those tabs are closed. Log is `artifacts/empty-group-native.log`.
-
-### Manual GUI acceptance
-
-Manual interaction and opening a real PTY from the empty page were not exercised.
-
-## 2026-11-26 · Shared group badge height
-
-Uncommitted changes on `3676d5d`, with the preceding sidebar changes in the same tree. See the [sidebar design](../design/ui.md#tabs-and-groups).
-
-### Commands and tests
-
-- `./scripts/nsh build` and `./scripts/nsh check` passed with the cached Ghostty 1.0.2 archive. Logs are `artifacts/sidebar-group-20pt-build.log` and `artifacts/sidebar-group-20pt-check.log`.
-- `./scripts/nsh test tests/workspace/GroupRows.test.tsx` passed 5/5. Log is `artifacts/sidebar-group-20pt-test.log`.
-
-### Native automation
-
-- `./scripts/test-native gitlive --foreground --filter 'native group rows'` passed 1/1. Reviewed the collapsed badge capture at `artifacts/sidebar-group-20pt-native.png`. Log is `artifacts/sidebar-group-20pt-native.log`.
-
-### Manual GUI acceptance
-
-Manual interaction and the light appearance were not exercised.
-
-## 2026-11-26 · Right-side sidebar setting
-
-Uncommitted changes on `8e11fa3`, with no unrelated edits. See [sidebar placement](../design/ui.md#design-direction).
-
-### Commands and tests
-
-- `./scripts/nsh build` and `./scripts/nsh check` passed with the cached Ghostty 1.0.2 archive. Logs are `artifacts/sidebar-position-build.log` and `artifacts/sidebar-position-check.log`.
-- Sequential `./scripts/nsh test` runs passed 67/67 across the workspace suites `App.test.tsx` (22), `Persistence.test.tsx` (15), `Snapshot.test.tsx` (8), `GroupRows.test.tsx` (5) and `Tiling.test.tsx` (17). The tests cover switching edges, right-side resizing, hover, tab drop targets, persisted placement, restoring placement and retained terminal output. Logs follow `artifacts/sidebar-position-<suite>.log`.
-
-### Native automation
-
-- `./scripts/test-native settings --foreground` passed 2/2. The right-side case resizes the divider, opens and dismisses the hover overlay, and runs commands before and after moving the sidebar in the same PTY. Reviewed `artifacts/sidebar-position-right-native.png` and `artifacts/sidebar-position-right-overlay-native.png`. Log is `artifacts/sidebar-position-native-final.log`.
-
-### Manual GUI acceptance
-
-Manual interaction, right-side group editor placement, and VoiceOver were not exercised.
-
-## 2026-11-26 · Title-bar sidebar toggle follows placement
-
-Uncommitted changes on `8e11fa3`, including the preceding right-side sidebar setting. See the [window bar design](../design/ui.md#design-direction).
-
-### Commands and tests
-
-- `./scripts/nsh build` and `./scripts/nsh check` passed with the cached Ghostty 1.0.2 archive. Logs are `artifacts/sidebar-toggle-position-build.log` and `artifacts/sidebar-toggle-position-check.log`.
-- `./scripts/nsh test tests/workspace/Persistence.test.tsx --filter 'sidebar position persists'` passed 1/1. It checks the toggle when switching edges, after restore, and after switching back. Log is `artifacts/sidebar-toggle-position-test.log`.
-
-### Native automation
-
-- `./scripts/test-native settings --foreground --filter 'Sidebar moves right'` passed 1/1, including use of the relocated toggle and the right-side hover overlay. Reviewed `artifacts/sidebar-toggle-left-native.png` and `artifacts/sidebar-toggle-right-native.png`. Log is `artifacts/sidebar-toggle-position-native.log`.
-
-### Manual GUI acceptance
-
-Manual interaction and VoiceOver were not exercised.
-
-## 2026-11-29 · Multi-host SSH transport, Settings → Hosts, and group hostId binding
-
-Based on commits `568a260`, `fda15b7`, and `e665a73` on `master` (macOS arm64, Rust/Cargo 1.99.0, NSH 0.7.2). Added `HostRegistry` (`src/core_client/registry.rs`), SSH stdio proxy HTTP/2 transport (`src/core_client/stdio.rs`), host-qualified session IDs (`<host_id>::<session_id>`), client-local `(host_id, remote_id)` lease/discovery tables, the `Hosts` NSH module (`src/hosts.rs`), Settings → Hosts UI (`ui/settings/HostsSettings.tsx`) with `Storage["settings"].hosts` persistence, group `hostId` binding (`GroupPathDialog`, `GroupRow`, `GroupEditor`, `PersistedGroup`), host-scoped Files/Git/Search transports, and remote desktop action gating (`Open in Finder`, terminal file links).
-
-### Commands and tests
-
-- `cargo fmt --all -- --check`: passed.
-- `cargo clippy --workspace --all-targets -- -D warnings`: passed (0 warnings).
-- `./scripts/nsh check`: passed (`termlevel-native` + TypeScript check).
-- `./scripts/nsh build`: passed (`949.0 KB js, 3.0 MB bytecode, 1291 assets`).
-- `unset TERMLEVEL_DAEMON_CHILD && cargo test -p termlevel-native --lib`: **83/83 passed, 0 failed**, including `core_client::stdio::tests::ssh_argv_quotes_safely_and_rejects_flags`, `core_client::workspace::preview_cache::tests::remote_preview_cache_writes_file_url_and_reuses_same_version`, and `core_client::tests::multi_host_stdio_proxy_roundtrip_and_remote_preview_cache` (end-to-end `StdioIo` ↔ `termleveld proxy --socket <temp>` ↔ isolated `termleveld` daemon covering host status/capabilities, qualified remote session open/list/close, remote file read, `ReadBytes` → local temp preview cache, `FileSearchService`, `GitService` leases, and clean tunnel teardown).
-- `unset TERMLEVEL_DAEMON_CHILD && ./scripts/nsh test --junit artifacts/headless-tests.xml`: **430/430 passed, 0 failed** (all Rust crate tests + all headless TSX suites, including `tests/workspace/RemoteHosts.test.tsx` covering Settings → Hosts validation/CRUD/persistence, remote group creation/restore, host badge, and disabled `Open in Finder`).
-
-### Native automation and manual GUI acceptance
-
-- Native macOS AppKit automation (`./scripts/test-native ...`), real cross-machine SSH connections over `ssh -T ... termleveld proxy`, SSH host key / `ssh-agent` prompts, and manual GUI acceptance of remote terminal latency and reconnect UX were not exercised and remain unverified.
-
-## 2026-11-29 · Workspace engine hardening, P0 search, P1 remote file ops, and P3 watcher multiplexing & diagnostics
-
-Based on commits `baa1b6f`, `98e470e`, `375285d`, and `70c2590` on `master` (macOS arm64, Rust/Cargo 1.99.0, NSH 0.7.2).
-
-- **Engine fixes (`baa1b6f`):** per-request cancellation in `search/` (drop-triggered without cross-client interference), non-blocking Tokio watch coalescing and server-streaming `GitDiscoveryService.Watch`, combined `--raw --numstat -z` commit inspection + `GitService.CommitFileDiff`, atomic sibling-temp-file saves preserving Unix permissions, and omission of redundant text echo on `FilesService.Save` wire responses.
-- **P0 search (`98e470e`):** gitignore-aware fuzzy path search (`FileSearchService.QueryPaths` with short-lived per-root cache and UTF-16 ranges) wired into Search Everywhere (`ui/search/`), `include_globs` / `exclude_globs` overrides, and `FileSearchService.QueryStream`.
-- **P1 remote ergonomics & file ops (`375285d`):** `FilesService.{HomeDir,ListAbsolute,Stat,StatAbsolute,ReadRange,ReadRangeAbsolute,ReadBytesStream,ReadBytesAbsoluteStream,CreateFile,CreateDir,Rename,Delete}`, streaming remote preview fetches, and `FilesPanel` New file / New folder / Rename / remote Delete dialogs (`ui/files/FilesPanel/FileOpDialogs.tsx`).
-- **P3 watcher multiplexing, cross-platform & diagnostics (`70c2590`):** process-wide shared OS watcher multiplexer (`crates/termlevel-workspace/src/fs_watch/multiplexer.rs`) with strict `OS_WATCHER -> DISPATCH_TABLE` lock ordering, Windows `notify` + `taskkill` process-tree cleanup, Linux `inotify` limit error classification, `WorkspaceLifecycleService.GetDiagnostics`, and `termleveld status` workspace reporting.
-
-### Commands and tests
-
-- `cargo fmt --all -- --check`: passed.
-- `cargo clippy --workspace --all-targets -- -D warnings`: passed (0 warnings).
-- `cargo test -p termlevel-workspace`: **82/82 passed, 0 failed** (including concurrent search isolation, glob filters, streaming search, fuzzy path ranking/UTF-16, atomic save permission preservation, confined create/rename/delete/stat, UTF-8 range alignment & chunked byte streaming, combined `--raw --numstat -z`, `commit_file_diff`, discovery `watch_next`, shared watcher multiplexer refcounting, path boundaries, and `WorkspaceHost::diagnostics`).
-- `./scripts/nsh build` and `./scripts/nsh check`: passed.
-- `unset TERMLEVEL_DAEMON_CHILD && ./scripts/nsh test --junit artifacts/headless-tests.xml`: **447/447 passed, 0 failed** across all Rust crates, `termleveld` daemon + SSH stdio proxy integration suites, real-PTY terminal suites, `tests/workspace/Search.test.tsx` (11/11 including fuzzy file name search), and `tests/files/FileOps.test.tsx` (1/1).
-
-### Native automation and manual GUI acceptance
-
-- Native macOS AppKit automation (`./scripts/test-native ...`), manual GUI acceptance of Search Everywhere fuzzy file-name opening and Files create/rename/delete dialogs, live Linux `inotify` exhaustion tests, Windows builds/execution, and multi-machine SSH acceptance remain unverified.
+- `./scripts/nsh check`: passed (Rust + TypeScript). The crate check reports its pre-existing warnings.
+- `./scripts/nsh build`: passed; `.nsh/out` reports `1.2 MB js, 3.9 MB bytecode, 1291 assets`.
+- `unset TERMLEVEL_DAEMON_CHILD && ./scripts/nsh test tests/workspace/I18n.test.tsx`: **4/4 passed**. Covers catalog lookup in `zh-CN`, English as the source language, pass-through of non-message text (`locales/zh.yml`) and `%{name}` filling for a missing translation, a saved `language: "zh"` applied at launch through `RestoreFixture`, and choosing 简体中文 in Settings → Appearance switching the open settings dialog and sidebar live before `language` is persisted to `Storage["settings"]`.
+- Headless suites run file by file because the full discovery run below stalled:
+  - `tests/workspace` (24 files): **137 passed, 0 failed**, including `App`, `Persistence`, `Snapshot`, `Tiling`, `History`, `Search` and `RemoteHosts`.
+  - `tests/files` (16 files): **60 passed, 0 failed**.
+  - `tests/terminal` (9 files): **3 passed, 36 failed**. Every failure is `failed to openpty: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }` from the test daemon before any UI interaction (the sandbox denies PTY allocation); the affected files are `FileDrop`, `InputBackpressure`, `Notifications` (9 of 10), `Osc`, `Selection`, `Session`, `Status` and `TilingSession`. `tests/terminal/Find.test.tsx` (2) and one `Notifications` case pass.
+  - `./scripts/nsh test` with full discovery was attempted twice and stalled after `built the Rust crate termlevel-native` with no further output for more than ten minutes; the run was cancelled and the per-file runs above were used instead. This is an environment limitation, not a recorded pass.
+
+### Unverified
+
+- Native macOS AppKit automation (`./scripts/test-native ...`), manual GUI acceptance, VoiceOver reading the translated accessibility names, IME composition against Chinese labels, and text overflow with longer translations were not exercised.
+- Real-PTY terminal suites could not run here (PTY allocation denied), so terminal-facing translated strings were only checked through preview fixtures.
+- Twelve catalog keys have no `zh` text on purpose (brand and program names such as `Claude Code`, `JetBrains Mono`, `System Mono`, command samples and diff headers like `GIT binary patch`); untranslated keys fall back to English everywhere else.

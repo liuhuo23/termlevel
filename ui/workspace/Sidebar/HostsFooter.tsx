@@ -4,6 +4,7 @@ import { Menu } from "nsh/desktop";
 import { createScrollTooltipHandler, DetailHint, dismissTooltipsOnScroll, Hint } from "../../shared/controls";
 import { Icon } from "../../shared/icons";
 import { Type } from "../../shared/type";
+import { tr } from "../../shared/i18n";
 import {
   hostDetail,
   hostMetaStyle,
@@ -27,7 +28,7 @@ export function HostsFooter(props: {
     if (item.kind === "ssh") {
       if (item.state === "connected") {
         items.push({
-          label: "Disconnect",
+          label: tr("Disconnect"),
           disabled: props.preview,
           onSelect: () => monitor.disconnectHost(item),
         });
@@ -42,7 +43,7 @@ export function HostsFooter(props: {
     }
     if (props.onManageHosts) {
       items.push({
-        label: "Manage hosts…",
+        label: tr("Manage hosts…"),
         onSelect: props.onManageHosts,
       });
     }
@@ -60,15 +61,15 @@ export function HostsFooter(props: {
         ? "foreground"
         : "muted-foreground";
     const actionLabel = () => item().state === "connected"
-      ? `Disconnect ${item().label}`
+      ? tr("Disconnect %{host}", { host: item().label })
       : item().state === "error"
-        ? `Reconnect ${item().label}`
-        : `Connect to ${item().label}`;
+        ? tr("Reconnect %{host}", { host: item().label })
+        : tr("Connect to %{host}", { host: item().label });
     const actionTooltip = () => item().state === "connected"
-      ? "Disconnect · remote sessions keep running"
+      ? tr("Disconnect · remote sessions keep running")
       : item().state === "error"
-        ? "Reconnect"
-        : "Connect";
+        ? tr("Reconnect")
+        : tr("Connect");
     const metaStyle = () => hostMetaStyle(item().state);
     const pulsing = () => item().state === "connecting" && !reduceMotion();
 
@@ -191,7 +192,7 @@ export function HostsFooter(props: {
             <If when={!!props.onManageHosts}>
               <Button
                 testID="sidebar-hosts-manage"
-                accessibilityLabel="Manage SSH hosts"
+                accessibilityLabel={tr("Manage SSH hosts")}
                 tooltip={<Hint>Manage SSH hosts</Hint>}
                 onPress={() => props.onManageHosts?.()}
                 class="h-5 w-5 items-center justify-center rounded-(--radius-control) hover:bg-control-hover active:bg-control-pressed focus-visible:ring-2 ring-sidebar-ring"
@@ -217,7 +218,7 @@ export function HostsFooter(props: {
     <If when={!props.expanded()}>
       <View testID="sidebar-hosts-collapsed" class="items-center py-1.5">
         <View
-          accessibilityLabel={`Hosts, ${monitor.connectedCount()} of ${monitor.rows().length} connected`}
+          accessibilityLabel={tr("Hosts, %{connected} of %{total} connected", { connected: monitor.connectedCount(), total: monitor.rows().length })}
           tooltip={<DetailHint
             title="Hosts"
             meta={monitor.hasRemote() ? `${monitor.connectedCount()}/${monitor.rows().length}` : "Local"}

@@ -1,0 +1,814 @@
+_version: 2
+
+" · error":
+  en: " · error"
+  zh: " · 错误"
+
+" · exited":
+  en: " · exited"
+  zh: " · 已退出"
+
+" · needs attention":
+  en: " · needs attention"
+  zh: " · 需要关注"
+
+"%{count} active session":
+  en: "%{count} active session"
+  zh: "%{count} 个活动会话"
+
+"%{count} active sessions":
+  en: "%{count} active sessions"
+  zh: "%{count} 个活动会话"
+
+"%{count} sessions":
+  en: "%{count} sessions"
+  zh: "%{count} 个会话"
+
+"%{count} shown · limited scan":
+  en: "%{count} shown · limited scan"
+  zh: "显示 %{count} 条 · 扫描受限"
+
+"%{current} of %{total}":
+  en: "%{current} of %{total}"
+  zh: "%{current} / %{total}"
+
+"%{title} — Editor — Termlevel":
+  en: "%{title} — Editor — Termlevel"
+  zh: "%{title} — 编辑器 — Termlevel"
+
+"%{title} — Termlevel":
+  en: "%{title} — Termlevel"
+  zh: "%{title} — Termlevel"
+
+"+%{count} more sessions…":
+  en: "+%{count} more sessions…"
+  zh: "另有 %{count} 个会话…"
+
+"About Termlevel":
+  en: "About Termlevel"
+  zh: "关于 Termlevel"
+
+"About":
+  en: "About"
+  zh: "关于"
+
+"All":
+  en: "All"
+  zh: "全部"
+
+"Apply":
+  en: "Apply"
+  zh: "应用"
+
+"Attach (+%{count})":
+  en: "Attach (+%{count})"
+  zh: "挂载（+%{count}）"
+
+"Authenticate to %{host}":
+  en: "Authenticate to %{host}"
+  zh: "认证到 %{host}"
+
+"Authentication Required · %{host}":
+  en: "Authentication Required · %{host}"
+  zh: "需要身份验证 · %{host}"
+
+"Author":
+  en: "Author"
+  zh: "作者"
+
+"Claude Code":
+  en: "Claude Code"
+
+"Close group":
+  en: "Close group"
+  zh: "关闭分组"
+
+"Close terminal or tab":
+  en: "Close terminal or tab"
+  zh: "关闭终端或标签页"
+
+"Close terminal":
+  en: "Close terminal"
+  zh: "关闭终端"
+
+"Close":
+  en: "Close"
+  zh: "关闭"
+
+"Collapse group":
+  en: "Collapse group"
+  zh: "折叠分组"
+
+"Collapse sidebar":
+  en: "Collapse sidebar"
+  zh: "收起侧边栏"
+
+"Collapse":
+  en: "Collapse"
+  zh: "折叠"
+
+"Command":
+  en: "Command"
+  zh: "命令"
+
+"Commit message":
+  en: "Commit message"
+  zh: "提交说明"
+
+"Configured remote SSH hosts":
+  en: "Configured remote SSH hosts"
+  zh: "已配置的远程 SSH 主机"
+
+"Confirm · %{host}":
+  en: "Confirm · %{host}"
+  zh: "确认 · %{host}"
+
+"Conflict":
+  en: "Conflict"
+  zh: "冲突"
+
+"Connect to %{host}":
+  en: "Connect to %{host}"
+  zh: "连接到 %{host}"
+
+"Connect to browse existing groups and sessions on %{host}.":
+  en: "Connect to browse existing groups and sessions on %{host}."
+  zh: "连接后可浏览 %{host} 上现有的分组和会话。"
+
+"Connect":
+  en: "Connect"
+  zh: "连接"
+
+"Connected to %{host}":
+  en: "Connected to %{host}"
+  zh: "已连接到 %{host}"
+
+"Connected":
+  en: "Connected"
+  zh: "已连接"
+
+"Copied to clipboard":
+  en: "Copied to clipboard"
+  zh: "已复制到剪贴板"
+
+"Copy name":
+  en: "Copy name"
+  zh: "复制名称"
+
+"Could not connect to %{host}.":
+  en: "Could not connect to %{host}."
+  zh: "无法连接到 %{host}。"
+
+"Could not connect to %{host}":
+  en: "Could not connect to %{host}"
+  zh: "无法连接到 %{host}"
+
+"Could not disconnect %{host}":
+  en: "Could not disconnect %{host}"
+  zh: "无法断开 %{host}"
+
+"Could not open file":
+  en: "Could not open file"
+  zh: "无法打开文件"
+
+"Could not open search result":
+  en: "Could not open search result"
+  zh: "无法打开搜索结果"
+
+"Could not reveal folder":
+  en: "Could not reveal folder"
+  zh: "无法显示文件夹"
+
+"Date":
+  en: "Date"
+  zh: "日期"
+
+"Disabled":
+  en: "Disabled"
+  zh: "已禁用"
+
+"Discard changes":
+  en: "Discard changes"
+  zh: "丢弃更改"
+
+"Disconnect %{host}":
+  en: "Disconnect %{host}"
+  zh: "断开 %{host}"
+
+"Disconnect":
+  en: "Disconnect"
+  zh: "断开"
+
+"Disconnected":
+  en: "Disconnected"
+  zh: "已断开"
+
+"Dismiss notification":
+  en: "Dismiss notification"
+  zh: "忽略通知"
+
+"Dismiss":
+  en: "Dismiss"
+  zh: "忽略"
+
+"Documentation":
+  en: "Documentation"
+  zh: "文档"
+
+"Done":
+  en: "Done"
+  zh: "完成"
+
+"Edit host":
+  en: "Edit host"
+  zh: "编辑主机"
+
+"Edit":
+  en: "Edit"
+  zh: "编辑"
+
+"Editor — %{group} — Termlevel":
+  en: "Editor — %{group} — Termlevel"
+  zh: "编辑器 — %{group} — Termlevel"
+
+"Editor · %{count} open files":
+  en: "Editor · %{count} open files"
+  zh: "编辑器 · %{count} 个已打开文件"
+
+"Editor · %{group}":
+  en: "Editor · %{group}"
+  zh: "编辑器 · %{group}"
+
+"Editor · %{title}":
+  en: "Editor · %{title}"
+  zh: "编辑器 · %{title}"
+
+"Editor":
+  en: "Editor"
+  zh: "编辑器"
+
+"English":
+  en: "English"
+  zh: "English"
+
+"Enter password for %{target}.":
+  en: "Enter password for %{target}."
+  zh: "请输入 %{target} 的密码。"
+
+"Enter the passphrase for %{path}.":
+  en: "Enter the passphrase for %{path}."
+  zh: "请输入 %{path} 的密码短语。"
+
+"Enter the SSH key passphrase for %{target}.":
+  en: "Enter the SSH key passphrase for %{target}."
+  zh: "请输入 %{target} 的 SSH 密钥密码短语。"
+
+"Equalize layout":
+  en: "Equalize layout"
+  zh: "均分窗格"
+
+"Existing on %{host}":
+  en: "Existing on %{host}"
+  zh: "%{host} 上已存在"
+
+"Exited · %{code}":
+  en: "Exited · %{code}"
+  zh: "已退出 · %{code}"
+
+"Expand group":
+  en: "Expand group"
+  zh: "展开分组"
+
+"Expand sidebar":
+  en: "Expand sidebar"
+  zh: "展开侧边栏"
+
+"Fetch":
+  en: "Fetch"
+  zh: "获取"
+
+"File":
+  en: "File"
+  zh: "文件"
+
+"Files & folders · %{scope}":
+  en: "Files & folders · %{scope}"
+  zh: "文件和文件夹 · %{scope}"
+
+"Files and folders":
+  en: "Files and folders"
+  zh: "文件和文件夹"
+
+"Files":
+  en: "Files"
+  zh: "文件"
+
+"Filter interface fonts":
+  en: "Filter interface fonts"
+  zh: "筛选界面字体"
+
+"Filter terminal fonts":
+  en: "Filter terminal fonts"
+  zh: "筛选终端字体"
+
+"Find a terminal…":
+  en: "Find a terminal…"
+  zh: "查找终端…"
+
+"Find in terminal…":
+  en: "Find in terminal…"
+  zh: "在终端中查找…"
+
+"Find in terminal":
+  en: "Find in terminal"
+  zh: "在终端中查找"
+
+"Find":
+  en: "Find"
+  zh: "查找"
+
+"First time connecting to %{host} (%{target}). Verify the server fingerprint before trusting it.":
+  en: "First time connecting to %{host} (%{target}). Verify the server fingerprint before trusting it."
+  zh: "首次连接到 %{host}（%{target}）。请先验证服务器指纹，再决定是否信任。"
+
+"Focus Termlevel":
+  en: "Focus Termlevel"
+  zh: "聚焦 Termlevel"
+
+"Folder: %{path}":
+  en: "Folder: %{path}"
+  zh: "文件夹：%{path}"
+
+"Follow System":
+  en: "Follow System"
+  zh: "跟随系统"
+
+"Git & Diff":
+  en: "Git & Diff"
+  zh: "Git 与差异"
+
+"Git History · %{root}":
+  en: "Git History · %{root}"
+  zh: "Git 历史 · %{root}"
+
+"Group root":
+  en: "Group root"
+  zh: "分组根目录"
+
+"Group":
+  en: "Group"
+  zh: "归入分组"
+
+"Hide pane":
+  en: "Hide pane"
+  zh: "隐藏窗格"
+
+"Hosts, %{connected} of %{total} connected":
+  en: "Hosts, %{connected} of %{total} connected"
+  zh: "主机：%{connected}/${total} 已连接"
+
+"Hosts":
+  en: "Hosts"
+  zh: "主机"
+
+"Icon":
+  en: "Icon"
+  zh: "图标"
+
+"JetBrains Mono":
+  en: "JetBrains Mono"
+
+"Keep Sessions Running After Quitting":
+  en: "Keep Sessions Running After Quitting"
+  zh: "退出后保持会话运行"
+
+"Language":
+  en: "Language"
+  zh: "语言"
+
+"Left":
+  en: "Left"
+  zh: "左侧"
+
+"List":
+  en: "List"
+  zh: "列表"
+
+"Loading repositories…":
+  en: "Loading repositories…"
+  zh: "正在加载仓库…"
+
+"Local branch":
+  en: "Local branch"
+  zh: "本地分支"
+
+"Local":
+  en: "Local"
+  zh: "本机"
+
+"macOS could not update Login Items. Check System Settings → General → Login Items.":
+  en: "macOS could not update Login Items. Check System Settings → General → Login Items."
+  zh: "macOS 无法更新登录项。请检查“系统设置 → 通用 → 登录项”。"
+
+"Maximize / restore pane":
+  en: "Maximize / restore pane"
+  zh: "最大化/还原窗格"
+
+"Name":
+  en: "Name"
+  zh: "名称"
+
+"New group color":
+  en: "New group color"
+  zh: "分组颜色"
+
+"New group…":
+  en: "New group…"
+  zh: "新建分组…"
+
+"New group":
+  en: "New group"
+  zh: "新建分组"
+
+"New terminal in %{group}":
+  en: "New terminal in %{group}"
+  zh: "在 %{group} 中新建终端"
+
+"New terminal":
+  en: "New terminal"
+  zh: "新建终端"
+
+"New Terminal":
+  en: "New Terminal"
+  zh: "新建终端"
+
+"Next match":
+  en: "Next match"
+  zh: "下一个匹配"
+
+"No active sessions":
+  en: "No active sessions"
+  zh: "无活动会话"
+
+"No repositories found.":
+  en: "No repositories found."
+  zh: "未找到仓库。"
+
+"No repositories yet.":
+  en: "No repositories yet."
+  zh: "暂无仓库。"
+
+"No results.":
+  en: "No results."
+  zh: "没有结果。"
+
+"None":
+  en: "None"
+  zh: "无"
+
+"Notifications":
+  en: "Notifications"
+  zh: "通知"
+
+"On":
+  en: "On"
+  zh: "开"
+
+"Open file in Editor…":
+  en: "Open file in Editor…"
+  zh: "在编辑器中打开文件…"
+
+"Open in terminal":
+  en: "Open in terminal"
+  zh: "在终端中打开"
+
+"Open repository":
+  en: "Open repository"
+  zh: "打开仓库"
+
+"Open workspace folder":
+  en: "Open workspace folder"
+  zh: "打开工作区文件夹"
+
+"Options":
+  en: "Options"
+  zh: "选项"
+
+"Output":
+  en: "Output"
+  zh: "输出"
+
+"Overwrite":
+  en: "Overwrite"
+  zh: "覆盖"
+
+"Paste":
+  en: "Paste"
+  zh: "粘贴"
+
+"Pasted":
+  en: "Pasted"
+  zh: "已粘贴"
+
+"Pattern, for example JIRA-(\\d+)":
+  en: "Pattern, for example JIRA-(\\d+)"
+  zh: "模式，例如 JIRA-(\\d+)"
+
+"Preview":
+  en: "Preview"
+  zh: "预览"
+
+"Previous match":
+  en: "Previous match"
+  zh: "上一个匹配"
+
+"Pull":
+  en: "Pull"
+  zh: "拉取"
+
+"Push":
+  en: "Push"
+  zh: "推送"
+
+"Quit and Close All Sessions":
+  en: "Quit and Close All Sessions"
+  zh: "退出并关闭所有会话"
+
+"Quit Termlevel":
+  en: "Quit Termlevel"
+  zh: "退出 Termlevel"
+
+"Reconnect %{host}":
+  en: "Reconnect %{host}"
+  zh: "重新连接 %{host}"
+
+"Reconnecting":
+  en: "Reconnecting"
+  zh: "正在重新连接"
+
+"Record":
+  en: "Record"
+  zh: "唱片"
+
+"Redo":
+  en: "Redo"
+  zh: "重做"
+
+"Refresh repositories":
+  en: "Refresh repositories"
+  zh: "刷新仓库"
+
+"Refresh workspace":
+  en: "Refresh workspace"
+  zh: "刷新工作区"
+
+"Refresh":
+  en: "Refresh"
+  zh: "刷新"
+
+"Refreshing…":
+  en: "Refreshing…"
+  zh: "正在刷新…"
+
+"Remote branch":
+  en: "Remote branch"
+  zh: "远程分支"
+
+"Remove host":
+  en: "Remove host"
+  zh: "删除主机"
+
+"Remove rule":
+  en: "Remove rule"
+  zh: "删除规则"
+
+"Rename group…":
+  en: "Rename group…"
+  zh: "重命名分组…"
+
+"Rename terminal":
+  en: "Rename terminal"
+  zh: "重命名终端"
+
+"Rename":
+  en: "Rename"
+  zh: "重命名"
+
+"Repository: %{root}":
+  en: "Repository: %{root}"
+  zh: "仓库：%{root}"
+
+"Resize terminal sidebar":
+  en: "Resize terminal sidebar"
+  zh: "调整终端侧边栏大小"
+
+"Right":
+  en: "Right"
+  zh: "右侧"
+
+"Save as…":
+  en: "Save as…"
+  zh: "存储为…"
+
+"Save changes to %{path}?":
+  en: "Save changes to %{path}?"
+  zh: "保存对 %{path} 的更改？"
+
+"Search — %{group} — Termlevel":
+  en: "Search — %{group} — Termlevel"
+  zh: "搜索 — %{group} — Termlevel"
+
+"Search · %{group}":
+  en: "Search · %{group}"
+  zh: "搜索 · %{group}"
+
+"Search everywhere…":
+  en: "Search everywhere…"
+  zh: "全局搜索…"
+
+"Search everywhere":
+  en: "Search everywhere"
+  zh: "全局搜索"
+
+"Search files, folders and terminal output":
+  en: "Search files, folders and terminal output"
+  zh: "搜索文件、文件夹和终端输出"
+
+"Search":
+  en: "Search"
+  zh: "搜索"
+
+"Select a group to open files in Editor.":
+  en: "Select a group to open files in Editor."
+  zh: "请选择一个分组以在编辑器中打开文件。"
+
+"Select a group to reveal folders in Editor.":
+  en: "Select a group to reveal folders in Editor."
+  zh: "请选择一个分组以在编辑器中显示文件夹。"
+
+"Select a tab group to browse a folder":
+  en: "Select a tab group to browse a folder"
+  zh: "选择一个标签分组以浏览文件夹"
+
+"Select all":
+  en: "Select all"
+  zh: "全选"
+
+"Session lifecycle & startup":
+  en: "Session lifecycle & startup"
+  zh: "会话生命周期与启动"
+
+"Sessions":
+  en: "Sessions"
+  zh: "会话"
+
+"Settings…":
+  en: "Settings…"
+  zh: "设置…"
+
+"Settings":
+  en: "Settings"
+  zh: "设置"
+
+"Show details":
+  en: "Show details"
+  zh: "显示详情"
+
+"Show dotfiles and hidden folders in the Files tree.":
+  en: "Show dotfiles and hidden folders in the Files tree."
+  zh: "在 Files 树中显示以点开头的文件与隐藏文件夹。"
+
+"Show in Menu Bar":
+  en: "Show in Menu Bar"
+  zh: "在菜单栏中显示"
+
+"Show session count next to the icon":
+  en: "Show session count next to the icon"
+  zh: "在图标旁显示会话数量"
+
+"Split down":
+  en: "Split down"
+  zh: "向下拆分"
+
+"Split right":
+  en: "Split right"
+  zh: "向右拆分"
+
+"SSH Notice · %{host}":
+  en: "SSH Notice · %{host}"
+  zh: "SSH 提示 · %{host}"
+
+"Staged + Unstaged":
+  en: "Staged + Unstaged"
+  zh: "已暂存 + 未暂存"
+
+"Switch to terminal %{count}":
+  en: "Switch to terminal %{count}"
+  zh: "切换到终端 %{count}"
+
+"System is the platform font. The toolbar path uses the terminal family at body size, {size} pt.":
+  en: "System is the platform font. The toolbar path uses the terminal family at body size, {size} pt."
+  zh: "系统字体即平台字体。工具栏路径使用终端字体，按正文字号显示。"
+
+"System Mono":
+  en: "System Mono"
+
+"System":
+  en: "System"
+  zh: "系统"
+
+"Tab":
+  en: "Tab"
+  zh: "标签页"
+
+"Terminal %{count}":
+  en: "Terminal %{count}"
+  zh: "终端 %{count}"
+
+"Terminal sessions and notifications":
+  en: "Terminal sessions and notifications"
+  zh: "终端会话与通知"
+
+"Terminal":
+  en: "Terminal"
+  zh: "终端"
+
+"Terminals":
+  en: "Terminals"
+  zh: "终端"
+
+"Termlevel — %{count} active session":
+  en: "Termlevel — %{count} active session"
+  zh: "Termlevel — %{count} 个活动会话"
+
+"Termlevel — %{count} active sessions":
+  en: "Termlevel — %{count} active sessions"
+  zh: "Termlevel — %{count} 个活动会话"
+
+"Termlevel — No active sessions":
+  en: "Termlevel — No active sessions"
+  zh: "Termlevel — 无活动会话"
+
+"Termlevel %{version}":
+  en: "Termlevel %{version}"
+  zh: "Termlevel %{version}"
+
+"Termlevel":
+  en: "Termlevel"
+  zh: "Termlevel"
+
+"This Mac":
+  en: "This Mac"
+  zh: "本机"
+
+"Toggle sidebar":
+  en: "Toggle sidebar"
+  zh: "显示/隐藏侧边栏"
+
+"Tree":
+  en: "Tree"
+  zh: "树形"
+
+"Unavailable in this build. Use a packaged Termlevel.app to manage macOS Login Items.":
+  en: "Unavailable in this build. Use a packaged Termlevel.app to manage macOS Login Items."
+  zh: "此构建不可用。请使用打包后的 Termlevel.app 管理 macOS 登录项。"
+
+"Unavailable in this build. Use a packaged Termlevel.app: the development host has no bundle identifier.":
+  en: "Unavailable in this build. Use a packaged Termlevel.app: the development host has no bundle identifier."
+  zh: "此构建不可用。请使用打包后的 Termlevel.app：开发主机没有 bundle identifier。"
+
+"Undo":
+  en: "Undo"
+  zh: "撤销"
+
+"unknown":
+  en: "unknown"
+  zh: "未知"
+
+"Unsaved changes":
+  en: "Unsaved changes"
+  zh: "未保存的修改"
+
+"Use regex":
+  en: "Use regex"
+  zh: "使用正则表达式"
+
+"View changes":
+  en: "View changes"
+  zh: "查看变更"
+
+"View history":
+  en: "View history"
+  zh: "查看历史"
+
+"Window":
+  en: "Window"
+  zh: "窗口"
+
+"Working indicator options":
+  en: "Working indicator options"
+  zh: "运行指示器选项"
+
+"简体中文":
+  en: "简体中文"
+  zh: "简体中文"

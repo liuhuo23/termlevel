@@ -3,6 +3,7 @@ import { Input, Toggle, type EditorRef, type EditorSearch, type EditorSearchResu
 import { Action, IconButton } from "../../shared/controls";
 import { FloatingFindBar } from "../../shared/FindBar";
 import { interfaceFont, monoFont } from "../../shared/fonts";
+import { tr } from "../../shared/i18n";
 
 export interface EditorFindState {
   open: Signal<boolean>;
@@ -76,7 +77,7 @@ function OptionToggle(props: {
       fontFamily: monoFont(),
       fontSize: token("text-caption"),
       color: token(props.pressed ? "control-selected-foreground" : "muted-foreground"),
-    }}>{props.caption}</Text>
+    }}>{tr(props.caption)}</Text>
   </Toggle>;
 }
 
@@ -136,8 +137,8 @@ export function EditorFindBar(props: {
       paneWidth={props.paneWidth()}
       maxWidth={token("width-editor-find")}
       query={find.query()}
-      placeholder="Find in file"
-      accessibilityLabel="Find in file"
+      placeholder={tr("Find in file")}
+      accessibilityLabel={tr("Find in file")}
       countText={countText()}
       noMatches={!!find.query() && find.result().count === 0}
       canNavigate={find.result().count > 0}
@@ -148,18 +149,18 @@ export function EditorFindBar(props: {
         testID="editor-find-toggle-replace"
         onPress={() => find.showReplace.update((v) => !v)} />}
       options={<>
-        <OptionToggle label="Match case" caption="Aa" testID="editor-find-case"
+        <OptionToggle label={tr("Match case")} caption="Aa" testID="editor-find-case"
           pressed={find.caseSensitive()} onChange={(v) => find.caseSensitive.set(v)} />
-        <OptionToggle label="Whole word" caption="W" testID="editor-find-word"
+        <OptionToggle label={tr("Whole word")} caption="W" testID="editor-find-word"
           pressed={find.wholeWord()} onChange={(v) => find.wholeWord.set(v)} />
-        <OptionToggle label="Regular expression" caption=".*" testID="editor-find-regex"
+        <OptionToggle label={tr("Regular expression")} caption=".*" testID="editor-find-regex"
           pressed={find.regex()} onChange={(v) => find.regex.set(v)} />
       </>}
       extraRow={find.showReplace()
         ? <View class="flex-row items-center gap-1">
           <View class="w-(--height-control) shrink-0" />
           <Input testID="editor-replace-input"
-            accessibilityLabel="Replace with" placeholder="Replace"
+            accessibilityLabel={tr("Replace with")} placeholder={tr("Replace")}
             value={find.replacement()} onChange={({ value }) => find.replacement.set(value)}
             onSubmit={() => { if (!props.readOnly()) props.editor()?.replace(find.replacement()); }}
             class="h-(--height-control) min-w-0 flex-1 rounded-(--radius-control) border border-border bg-search-field px-2 text-(length:--text-body) text-foreground"

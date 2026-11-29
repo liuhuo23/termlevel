@@ -12,6 +12,7 @@ import { COMPACT_ROW_HEIGHT, ROW_HEIGHT, pathName, formatDate, drawGraph, RefChi
 import type { HistoryState } from "./state";
 import type { HistoryData } from "./data";
 import type { HistoryActions } from "./actions";
+import { tr } from "../../shared/i18n";
 
 export function createHistoryViews(state: HistoryState, data: HistoryData, actions: HistoryActions) {
   const {
@@ -71,7 +72,7 @@ export function createHistoryViews(state: HistoryState, data: HistoryData, actio
           onSelect: () => checkoutBranch(b.fullName),
         }] : []),
         ...(props.onOpenHistoryTab ? [{
-          label: "Open history",
+          label: tr("Open history"),
           onSelect: () => props.onOpenHistoryTab?.(),
         }] : []),
         {
@@ -88,7 +89,7 @@ export function createHistoryViews(state: HistoryState, data: HistoryData, actio
           onSelect: () => openBranchDialog(b.fullName),
         },
         ...(b.kind === "local" ? [{
-          label: "New worktree from this branch…",
+          label: tr("New worktree from this branch…"),
           disabled: props.preview,
           onSelect: () => {
             selectBranchItem(entry.id);
@@ -175,11 +176,11 @@ export function createHistoryViews(state: HistoryState, data: HistoryData, actio
         onSelect: () => toggleCommitSelection(row.commit.oid),
       },
       { type: "separator" },
-      { label: "Copy commit hash", onSelect: () => { void Clipboard.writeText(row.commit.oid); } },
-      { label: "Copy subject", onSelect: () => { void Clipboard.writeText(row.commit.subject); } },
+      { label: tr("Copy commit hash"), onSelect: () => { void Clipboard.writeText(row.commit.oid); } },
+      { label: tr("Copy subject"), onSelect: () => { void Clipboard.writeText(row.commit.subject); } },
       { type: "separator" },
       {
-        label: "New branch from this commit…",
+        label: tr("New branch from this commit…"),
         disabled: props.preview,
         onSelect: () => openBranchDialog(row.commit.oid),
       },
@@ -319,7 +320,7 @@ export function createHistoryViews(state: HistoryState, data: HistoryData, actio
         <View class="shrink-0 px-3 py-1"><Type role="caption" tone="subtle-foreground">Wide graph: lanes beyond 24 share the last column. Select a branch to narrow the history.</Type></View>
       </If>
       <If when={visibleGraph().rows.length > 0}>
-        <List testID="history-commits" accessibilityLabel="Commit history"
+        <List testID="history-commits" accessibilityLabel={tr("Commit history")}
           class="min-h-0 flex-1" each={visibleGraph().rows} keyExtractor={row => row.commit.oid}
           estimatedItemSize={rowHeight()}
           initialScrollIndex={Math.min(Math.floor(scrollOffset() / rowHeight()), Math.max(0, visibleGraph().rows.length - 1))}

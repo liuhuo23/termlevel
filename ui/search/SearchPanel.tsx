@@ -6,6 +6,7 @@ import {
   rememberedPanelSize, setRememberedPanelSize, type PanelSize,
 } from "./panel-size";
 import { SearchWorkspace } from "./SearchWorkspace";
+import { tr } from "../shared/i18n";
 import type {
   OutputTransport, RecentFileHit, SearchDirectoryScope, SearchHandoffState,
   SearchHostOption, SearchPreviewTransport, SearchTransport, TerminalHit,
@@ -131,7 +132,7 @@ export function SearchPanel(props: SearchPanelProps) {
       onResponderRelease={finish} onTouchEnd={finish} onTouchCancel={finish} onResponderTerminate={finish} />;
   }
 
-  return <Overlay testID="search-panel" role="dialog" accessibilityLabel="Search everywhere"
+  return <Overlay testID="search-panel" role="dialog" accessibilityLabel={tr("Search everywhere")}
     onPressOutside={props.close} onCancel={props.close}
     onLayout={({ bounds }) => { if (!fixedHeight()) measuredHeight.set(bounds.size.height); }}
     class={`relative overflow-hidden ${overlaySurfaceClass}`}

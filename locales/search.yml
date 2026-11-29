@@ -1,0 +1,117 @@
+_version: 2
+
+"and output":
+  en: "and output"
+  zh: "和输出"
+
+"Binary file preview is unavailable.":
+  en: "Binary file preview is unavailable."
+  zh: "无法预览二进制文件。"
+
+"Choose search directory scope":
+  en: "Choose search directory scope"
+  zh: "选择搜索目录范围"
+
+"Close Search tab":
+  en: "Close Search tab"
+  zh: "关闭搜索标签页"
+
+"Close search":
+  en: "Close search"
+  zh: "关闭搜索"
+
+"Close Search":
+  en: "Close Search"
+  zh: "关闭搜索"
+
+"Connect to search terminals, files and output on this host.":
+  en: "Connect to search terminals, files and output on this host."
+  zh: "连接后即可搜索此主机上的终端、文件和输出。"
+
+"e.g. *.lock, dist/**":
+  en: "e.g. *.lock, dist/**"
+  zh: "例如 *.lock、dist/**"
+
+"e.g. *.ts, src/**":
+  en: "e.g. *.ts, src/**"
+  zh: "例如 *.ts、src/**"
+
+"Empty folder.":
+  en: "Empty folder."
+  zh: "空文件夹。"
+
+"Exact terminal":
+  en: "Exact terminal"
+  zh: "精确匹配终端"
+
+"Include hidden files":
+  en: "Include hidden files"
+  zh: "包含隐藏文件"
+
+"Include ignored files":
+  en: "Include ignored files"
+  zh: "包含已忽略文件"
+
+"Include":
+  en: "Include"
+  zh: "包含"
+
+"Loading preview…":
+  en: "Loading preview…"
+  zh: "正在加载预览…"
+
+"Match whole word":
+  en: "Match whole word"
+  zh: "匹配整词"
+
+"No matches.":
+  en: "No matches."
+  zh: "没有匹配项。"
+
+"Open in Editor":
+  en: "Open in Editor"
+  zh: "在编辑器中打开"
+
+"Open in Search tab":
+  en: "Open in Search tab"
+  zh: "在搜索标签页中打开"
+
+"Output · Open terminals":
+  en: "Output · Open terminals"
+  zh: "输出 · 已打开终端"
+
+"Recent terminals":
+  en: "Recent terminals"
+  zh: "最近的终端"
+
+"Remote host":
+  en: "Remote host"
+  zh: "远程主机"
+
+"Reveal output":
+  en: "Reveal output"
+  zh: "显示输出"
+
+"Search terminals, files, text and output":
+  en: "Search terminals, files, text and output"
+  zh: "搜索终端、文件、文本和输出"
+
+"Select a result to preview":
+  en: "Select a result to preview"
+  zh: "选择一项结果以预览"
+
+"Stop":
+  en: "Stop"
+  zh: "停止"
+
+"Switch to terminal":
+  en: "Switch to terminal"
+  zh: "切换到终端"
+
+"Type 2+ characters or switch to Text to search file contents.":
+  en: "Type 2+ characters or switch to Text to search file contents."
+  zh: "输入至少 2 个字符，或切换到文本以搜索文件内容。"
+
+"Use regular expression":
+  en: "Use regular expression"
+  zh: "使用正则表达式"

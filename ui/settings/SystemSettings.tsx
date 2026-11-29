@@ -1,6 +1,7 @@
 import { View, type Signal } from "nsh";
 import { SwitchRow } from "../shared/controls";
 import { Type } from "../shared/type";
+import { tr } from "../shared/i18n";
 
 export interface SystemSettingsModel {
   showInMenuBar: Signal<boolean>;

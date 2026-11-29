@@ -13,6 +13,7 @@ import { closeGroup, groupsOf, orderPinnedPanels, panelsOf, sameLayout, sameStri
 import { EditorFindBar, type EditorFindState } from "./EditorFindBar";
 import { MountedEditor } from "./MountedEditor";
 import { isVirtualTab } from "./tabs";
+import { tr } from "../../shared/i18n";
 
 export interface CustomTabInfo {
   title: string;
@@ -169,26 +170,26 @@ export function EditorDock(props: EditorDockProps) {
     void Menu.popup([
       { label: isPinned ? "Unpin tab" : "Pin tab", onSelect: () => togglePin(id) },
       { type: "separator" as const },
-      { label: "Close tab", onSelect: () => props.onRequestCloseTab(id) },
+      { label: tr("Close tab"), onSelect: () => props.onRequestCloseTab(id) },
       ...(props.onRequestCloseTabs ? [
-        { label: "Close other tabs", disabled: otherTabs.length === 0, onSelect: () => props.onRequestCloseTabs!(otherTabs) },
-        { label: "Close tabs to the left", disabled: leftTabs.length === 0, onSelect: () => props.onRequestCloseTabs!(leftTabs) },
-        { label: "Close tabs to the right", disabled: rightTabs.length === 0, onSelect: () => props.onRequestCloseTabs!(rightTabs) },
-        { label: "Close all tabs", disabled: allTabs.length === 0, onSelect: () => props.onRequestCloseTabs!(allTabs) },
+        { label: tr("Close other tabs"), disabled: otherTabs.length === 0, onSelect: () => props.onRequestCloseTabs!(otherTabs) },
+        { label: tr("Close tabs to the left"), disabled: leftTabs.length === 0, onSelect: () => props.onRequestCloseTabs!(leftTabs) },
+        { label: tr("Close tabs to the right"), disabled: rightTabs.length === 0, onSelect: () => props.onRequestCloseTabs!(rightTabs) },
+        { label: tr("Close all tabs"), disabled: allTabs.length === 0, onSelect: () => props.onRequestCloseTabs!(allTabs) },
       ] : props.onRequestCloseOthers && otherTabs.length > 0
-        ? [{ label: "Close other tabs", onSelect: () => props.onRequestCloseOthers!(id) }]
+        ? [{ label: tr("Close other tabs"), onSelect: () => props.onRequestCloseOthers!(id) }]
         : []),
       { type: "separator" as const },
-      { label: "Split right", disabled: !canSplit, onSelect: () => applySplit(id, "horizontal") },
-      { label: "Split down", disabled: !canSplit, onSelect: () => applySplit(id, "vertical") },
-      ...(multiGroup() ? [{ label: "Merge pane", onSelect: () => applyCloseGroup(id) }] : []),
+      { label: tr("Split right"), disabled: !canSplit, onSelect: () => applySplit(id, "horizontal") },
+      { label: tr("Split down"), disabled: !canSplit, onSelect: () => applySplit(id, "vertical") },
+      ...(multiGroup() ? [{ label: tr("Merge pane"), onSelect: () => applyCloseGroup(id) }] : []),
       ...(!virtual ? [
         { type: "separator" as const },
-        ...(props.onRevealInFiles ? [{ label: "Reveal in Files", onSelect: () => props.onRevealInFiles!(id) }] : []),
-        ...(props.onRevealInFinder ? [{ label: "Reveal in Finder", onSelect: () => props.onRevealInFinder!(id) }] : []),
-        ...(props.onOpenWithDefaultApp ? [{ label: "Open with default app", onSelect: () => props.onOpenWithDefaultApp!(id) }] : []),
-        ...(props.onCopyPath ? [{ label: "Copy path", onSelect: () => props.onCopyPath!(id) }] : []),
-        { label: "Reload from disk", disabled: !!entry?.dirty(), onSelect: () => props.buffers.reload(id) },
+        ...(props.onRevealInFiles ? [{ label: tr("Reveal in Files"), onSelect: () => props.onRevealInFiles!(id) }] : []),
+        ...(props.onRevealInFinder ? [{ label: tr("Reveal in Finder"), onSelect: () => props.onRevealInFinder!(id) }] : []),
+        ...(props.onOpenWithDefaultApp ? [{ label: tr("Open with default app"), onSelect: () => props.onOpenWithDefaultApp!(id) }] : []),
+        ...(props.onCopyPath ? [{ label: tr("Copy path"), onSelect: () => props.onCopyPath!(id) }] : []),
+        { label: tr("Reload from disk"), disabled: !!entry?.dirty(), onSelect: () => props.buffers.reload(id) },
       ] : []),
     ], at);
   }
@@ -436,7 +437,7 @@ export function EditorDock(props: EditorDockProps) {
         contentClass="bg-terminal-background"
         dropIndicatorClass="bg-primary/15 border border-ring"
         handleClass={splitHandleClass}
-        handleAccessibilityLabel="Resize editor panes" />
+        handleAccessibilityLabel={tr("Resize editor panes")} />
       <If when={!!leading()}>
         <View class="absolute left-0 top-0 h-(--height-toolbar) w-9 items-center justify-center border-b border-r border-border bg-editor-tab-bar">
           {leading()}

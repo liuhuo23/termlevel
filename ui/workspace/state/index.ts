@@ -17,6 +17,7 @@ import { buildWorkspaceSnapshot } from "./snapshot";
 import { daemonGroupId, syncGroupToDaemon, syncInitialWorkspaceToDaemon, tabFromSession } from "./daemon-sync";
 import { remoteSyncOperations } from "./remote-sync";
 import type { DaemonGroupMeta, SessionListItem, SessionTransport, Tab, TabGroup, WorkspaceOptions } from "./types";
+import { tr } from "../../shared/i18n";
 
 export type { DaemonGroupMeta, SessionListItem, SessionTransport, Tab, TabActivity, TabGroup, TabProgress, TabStatus, WorkspaceOptions } from "./types";
 export type { TabRuntime } from "./runtime";
@@ -257,7 +258,7 @@ export function createWorkspace(transport?: SessionTransport, options: Workspace
     const cwd = directory || destination?.cwd || active?.liveCwd || active?.cwd || "~";
     const session = transport?.open(cwd, destination?.hostId, destination ? daemonGroupId(destination) : undefined);
     const fullTab = tabFromSession(session, {
-      id: `tab-${sequence}`, title: `Terminal ${sequence}`, groupId: destination ? groupId : null, cwd,
+      id: `tab-${sequence}`, title: tr("Terminal %{count}", { count: sequence }), groupId: destination ? groupId : null, cwd,
     });
     const { structural, runtime: rt } = extractRuntime(fullTab);
     batch(() => {
@@ -277,7 +278,7 @@ export function createWorkspace(transport?: SessionTransport, options: Workspace
     sequence++;
     const validGroup = groupId && group(groupId) ? groupId : null;
     const fullTab = tabFromSession(session, {
-      id: session.id, title: `Terminal ${sequence}`, groupId: validGroup, cwd: session.cwd || "~",
+      id: session.id, title: tr("Terminal %{count}", { count: sequence }), groupId: validGroup, cwd: session.cwd || "~",
     });
     const { structural, runtime: rt } = extractRuntime(fullTab);
     batch(() => {

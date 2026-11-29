@@ -3,6 +3,7 @@ import { Button } from "nsh/base";
 import { DialogKeys, Hint, IconButton } from "../shared/controls";
 import { pathBasename } from "../shared/format";
 import { Type } from "../shared/type";
+import { tr } from "../shared/i18n";
 
 export const IMAGE_ZOOM_MIN = 0.25;
 export const IMAGE_ZOOM_MAX = 8;
@@ -194,7 +195,7 @@ export function ZoomableImageView(props: {
         {props.leadingControls?.()}
         <IconButton icon="minus" label="Zoom out" testID={`${props.testPrefix}-zoom-out`}
           disabled={scale() <= IMAGE_ZOOM_MIN + 0.01} onPress={zoomOut} />
-        <Button testID={`${props.testPrefix}-zoom-reset`} accessibilityLabel="Reset zoom"
+        <Button testID={`${props.testPrefix}-zoom-reset`} accessibilityLabel={tr("Reset zoom")}
           tooltip={<Hint>Reset zoom (0)</Hint>}
           class="h-(--height-control) min-w-12 items-center justify-center rounded-(--radius-control) px-2 hover:bg-control-hover active:bg-control-pressed"
           onPress={resetZoom}>
@@ -203,7 +204,7 @@ export function ZoomableImageView(props: {
         <IconButton icon="plus" label="Zoom in" testID={`${props.testPrefix}-zoom-in`}
           disabled={scale() >= IMAGE_ZOOM_MAX - 0.01} onPress={zoomIn} />
         <If when={fit().actualScale !== null}>
-          <Button testID={`${props.testPrefix}-zoom-actual`} accessibilityLabel="Actual size"
+          <Button testID={`${props.testPrefix}-zoom-actual`} accessibilityLabel={tr("Actual size")}
             tooltip={<Hint>Actual size (1)</Hint>}
             class="h-(--height-control) items-center justify-center rounded-(--radius-control) px-2 hover:bg-control-hover active:bg-control-pressed"
             onPress={zoomActual}>

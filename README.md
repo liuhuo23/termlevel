@@ -74,7 +74,8 @@ Every session is a real PTY. Rust owns the process and the terminal state, using
 
 - A unified window bar with the sidebar and terminal as separate rounded panes.
 - Fleet-inspired light, dark and system themes, with semantic theme tokens and nine group colors.
-- Settings for appearance, terminal font and size, scrollback limit, working indicator, link detection, editor choice and shortcuts.
+- English and Simplified Chinese interfaces. Follow the macOS language or choose one in Settings → Appearance or the app menu; the switch applies immediately without restarting terminals.
+- Settings for language, appearance, terminal font and size, scrollback limit, working indicator, link detection, editor choice and shortcuts.
 - Solid surfaces, custom dialogs and a native menu bar. Switching appearance or moving tabs never recreates a terminal.
 
 ## Requirements

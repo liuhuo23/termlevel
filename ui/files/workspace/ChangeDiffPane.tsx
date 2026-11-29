@@ -7,6 +7,7 @@ import { MaterialFileIcon } from "../../shared/material-icons";
 import { Type } from "../../shared/type";
 import type { GitTransport } from "../../git/git-types";
 import { scopedGit } from "../../git/scoped-git";
+import { tr } from "../../shared/i18n";
 
 /** Right-aligned toolbar buttons rendered in DockArea's tab bar for a Diff tab. */
 export function ChangeDiffToolbar(props: {

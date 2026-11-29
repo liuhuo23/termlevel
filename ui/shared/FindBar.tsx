@@ -4,6 +4,7 @@ import { DialogKeys, Hint, IconButton } from "./controls";
 import { interfaceFont } from "./fonts";
 import { Icon } from "./icons";
 import { Type } from "./type";
+import { tr } from "./i18n";
 
 export interface FloatingFindBarTestIDs {
   root: string;

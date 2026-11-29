@@ -4,6 +4,7 @@ import { Hint, IconButton } from "../shared/controls";
 import { Icon } from "../shared/icons";
 import { groupColor } from "../shared/theme";
 import type { Workspace } from "./state";
+import { tr } from "../shared/i18n";
 
 export function filesTabVisible(store: Workspace, id: string, expanded: boolean): boolean {
   if (!store.files()[id]?.open) return false;
@@ -41,7 +42,7 @@ export function ToolTabs(props: { store: Workspace; id: string; expanded: boolea
           class="h-full min-w-0 flex-1 flex-row items-center gap-2 rounded-(--radius-tab) focus-visible:ring-2 ring-sidebar-ring"
           style={{ justifyContent: props.expanded ? "flex-start" : "center", paddingHorizontal: props.expanded ? 7 : 0 }}>
           <Icon name="files" size={token("size-sidebar-icon")} color={groupColor(store.group(id)?.color)} />
-          <If when={props.expanded}><Text class="min-w-0 flex-1 text-(length:--text-body) text-sidebar-foreground">Editor</Text></If>
+          <If when={props.expanded}><Text class="min-w-0 flex-1 text-(length:--text-body) text-sidebar-foreground">{tr("Editor")}</Text></If>
         </Button>
         <If when={props.expanded}><View class="opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"
           style={{ opacity: filesActive() ? 1 : undefined }}>
@@ -59,7 +60,7 @@ export function ToolTabs(props: { store: Workspace; id: string; expanded: boolea
           class="h-full min-w-0 flex-1 flex-row items-center gap-2 rounded-(--radius-tab) focus-visible:ring-2 ring-sidebar-ring"
           style={{ justifyContent: props.expanded ? "flex-start" : "center", paddingHorizontal: props.expanded ? 7 : 0 }}>
           <Icon name="search" size={token("size-sidebar-icon")} color={groupColor(store.group(id)?.color)} />
-          <If when={props.expanded}><Text class="min-w-0 flex-1 text-(length:--text-body) text-sidebar-foreground">Search</Text></If>
+          <If when={props.expanded}><Text class="min-w-0 flex-1 text-(length:--text-body) text-sidebar-foreground">{tr("Search")}</Text></If>
         </Button>
         <If when={props.expanded}><View class="opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"
           style={{ opacity: searchActive() ? 1 : undefined }}>

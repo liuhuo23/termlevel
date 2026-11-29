@@ -2,6 +2,7 @@ import { Text, token, View } from "nsh";
 import { Button } from "nsh/base";
 import { Type } from "../shared/type";
 import type { PathSearchResults, SearchResults, SearchScopeTab } from "./types";
+import { tr } from "../shared/i18n";
 
 export interface SearchStatusInput {
   openError: string;
@@ -88,13 +89,13 @@ export function SearchFooter(props: {
       </Button>
     </If>
     <If when={props.width >= 480}>
-      <Shortcut keys="↑ ↓" label="Navigate" />
-      <Shortcut keys="↵" label="Open" />
+      <Shortcut keys="↑ ↓" label={tr("Navigate")} />
+      <Shortcut keys="↵" label={tr("Open")} />
       <If when={props.mode === "floating" && props.canOpenInTab}>
-        <Shortcut keys="⌘↵" label="Tab" />
+        <Shortcut keys="⌘↵" label={tr("Tab")} />
       </If>
       <If when={props.mode === "floating"}>
-        <Shortcut keys="Esc" label="Close" />
+        <Shortcut keys="Esc" label={tr("Close")} />
       </If>
     </If>
   </View>;

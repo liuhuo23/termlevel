@@ -3,6 +3,7 @@ import type { LayoutNode, TilingState } from "../tiling";
 import { daemonGroupId, groupHostId, sessionHostId, syncGroupToDaemon, tabFromSession } from "./daemon-sync";
 import { extractRuntime, type RuntimeRegistry } from "./runtime";
 import type { DaemonGroupMeta, SessionListItem, SessionTransport, Tab, TabGroup } from "./types";
+import { tr } from "../../shared/i18n";
 
 type Context = {
   transport?: SessionTransport;
@@ -151,7 +152,7 @@ export function remoteSyncOperations(context: Context) {
     const opened = transport?.open(cwd, hostId, targetGroup ? daemonGroupId(targetGroup) : undefined);
     const fullTab = tabFromSession(opened, {
       id: `tab-${seq}`,
-      title: existing.customTitle ? existing.title : `Terminal ${seq}`,
+      title: existing.customTitle ? existing.title : tr("Terminal %{count}", { count: seq }),
       groupId: existing.groupId,
       cwd,
     });

@@ -20,6 +20,7 @@ import {
   type MermaidRenderer,
 } from "./preview-mermaid";
 import { createPreviewScrollState } from "./preview-scroll";
+import { tr } from "../shared/i18n";
 
 export type PreviewKind = "image" | "video" | "audio" | "markdown" | "html" | "mermaid" | "text";
 
@@ -421,7 +422,7 @@ export function FilePreview(props: {
           src={standaloneMermaidUri()}
           imageTestID="file-mermaid-preview"
           testPrefix="file-image"
-          accessibilityLabel="Mermaid preview loaded" />
+          accessibilityLabel={tr("Mermaid preview loaded")} />
       </If>
     </If>
     <If when={!error() && (props.kind === "video" || props.kind === "audio")}>

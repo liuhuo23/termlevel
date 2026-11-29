@@ -2,6 +2,7 @@ import { View } from "nsh";
 import { SegmentedControl, SwitchRow } from "../shared/controls";
 import { Type } from "../shared/type";
 import type { ChangedFilesView, DiffLayout, SettingsStore } from "../state";
+import { tr } from "../shared/i18n";
 
 const diffLayoutOptions: readonly { value: DiffLayout; label: string; testID: string; accessibilityLabel: string }[] = [
   { value: "unified", label: "Unified", testID: "setting-diff-layout-unified", accessibilityLabel: "Unified diff layout" },

@@ -1,5 +1,6 @@
 import { Action, AppDialog, DialogActions } from "../../shared/controls";
 import { pathBasename } from "../../shared/format";
+import { tr } from "../../shared/i18n";
 
 export type PendingEditorLeave =
   | { kind: "close-tab"; path: string }
@@ -21,7 +22,7 @@ export function LeaveDialog(props: {
   const title = () => {
     const req = props.pending();
     if (req?.kind === "quit") return "Quit with unsaved changes?";
-    if (req?.kind === "close-tab") return `Save changes to ${pathBasename(req.path, req.path)}?`;
+    if (req?.kind === "close-tab") return tr("Save changes to %{path}?", { path: pathBasename(req.path, req.path) });
     return "Discard unsaved changes?";
   };
 

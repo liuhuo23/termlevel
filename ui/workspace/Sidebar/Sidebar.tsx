@@ -12,6 +12,7 @@ import { GroupRow, SplitCard } from "./GroupRow";
 import { createHostStatusMonitor, type HostStatusMonitor } from "./host-status";
 import { HostsFooter } from "./HostsFooter";
 import { TabRow } from "./TabRow";
+import { tr } from "../../shared/i18n";
 
 export interface SidebarActions {
   newTerminal(): void;
@@ -113,7 +114,7 @@ export function Sidebar(props: {
               classList={{ "bottom-1 top-1": props.expanded(), "bottom-2.5 top-2.5": !props.expanded() }}
               style={{ pointerEvents: "none" }} />
           </If>
-          <Button testID="workspace-ungrouped" accessibilityLabel="Open Ungrouped workspace" onPress={store.selectUngrouped}
+          <Button testID="workspace-ungrouped" accessibilityLabel={tr("Open Ungrouped workspace")} onPress={store.selectUngrouped}
             tooltip={!props.expanded() ? <Hint>Ungrouped</Hint> : undefined}
             class="h-(--height-tab) flex-row items-center gap-2 rounded-(--radius-control) hover:bg-sidebar-accent focus-visible:ring-2 ring-sidebar-ring"
             classList={{ "mx-1": props.expanded(), "w-(--height-tab) self-center": !props.expanded() }}
@@ -129,8 +130,8 @@ export function Sidebar(props: {
               accessibilityLabel={`Editor ${pathBasename(store.standaloneEditor().activePath ?? "")}`}
               onPress={store.showEditor}
               tooltip={<Hint>{store.standaloneEditor().openTabs.length > 1
-                ? `Editor · ${store.standaloneEditor().openTabs.length} open files`
-                : `Editor · ${store.standaloneEditor().activePath ?? ""}`}</Hint>}
+                ? tr("Editor · %{count} open files", { count: store.standaloneEditor().openTabs.length })
+                : tr("Editor · %{title}", { title: store.standaloneEditor().activePath ?? "" })}</Hint>}
               class="h-full min-w-0 flex-1 flex-row items-center gap-2 rounded-(--radius-tab) focus-visible:ring-2 ring-sidebar-ring"
               style={{ justifyContent: props.expanded() ? "flex-start" : "center", paddingHorizontal: props.expanded() ? 7 : 0 }}>
               <Icon name="file" size={token("size-sidebar-icon")} color={token(store.editorShowing() ? "icon-active" : "icon")} />
@@ -157,13 +158,13 @@ export function Sidebar(props: {
           <View class="group relative my-0.5 h-(--height-tab) flex-row items-center rounded-(--radius-tab) hover:bg-tab-hover"
             classList={{ "mx-1": props.expanded(), "w-(--height-tab) self-center": !props.expanded(), "bg-tab-selected hover:bg-tab-selected": store.workspaceKey() === "" && store.searchShowing() }}>
             <Button testID="ungrouped-search-tab" role="tab" selected={store.workspaceKey() === "" && store.searchShowing()}
-              accessibilityLabel="Search in Ungrouped"
+              accessibilityLabel={tr("Search in Ungrouped")}
               onPress={() => store.showSearchTab("")}
               tooltip={<Hint>Search · Ungrouped</Hint>}
               class="h-full min-w-0 flex-1 flex-row items-center gap-2 rounded-(--radius-tab) focus-visible:ring-2 ring-sidebar-ring"
               style={{ justifyContent: props.expanded() ? "flex-start" : "center", paddingHorizontal: props.expanded() ? 7 : 0 }}>
               <Icon name="search" size={token("size-sidebar-icon")} color={token(store.workspaceKey() === "" && store.searchShowing() ? "icon-active" : "icon")} />
-              <If when={props.expanded()}><Text class="min-w-0 flex-1 text-(length:--text-body) text-sidebar-foreground">Search</Text></If>
+              <If when={props.expanded()}><Text class="min-w-0 flex-1 text-(length:--text-body) text-sidebar-foreground">{tr("Search")}</Text></If>
             </Button>
             <If when={props.expanded()}>
               <View class="opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"
@@ -192,7 +193,7 @@ export function Sidebar(props: {
             renameTab={actions.renameTab} members={members} hostMonitor={hostMonitor} />
         }</Each>
         <If when={appendLine(null, false)}>
-          <View testID="drop-line" accessibilityLabel="Insert terminal" class="mx-3 h-0.5 bg-primary" />
+          <View testID="drop-line" accessibilityLabel={tr("Insert terminal")} class="mx-3 h-0.5 bg-primary" />
         </If>
       </View>
 
@@ -204,13 +205,13 @@ export function Sidebar(props: {
           hostMonitor={hostMonitor} preview={preview} />
       }</Each>
 
-      <Button testID="new-terminal" accessibilityLabel="New terminal" onPress={actions.newTerminal}
+      <Button testID="new-terminal" accessibilityLabel={tr("New terminal")} onPress={actions.newTerminal}
         class="mb-2 h-(--height-tab) flex-row items-center gap-2 rounded-(--radius-tab) px-2 hover:bg-sidebar-accent focus-visible:ring-2 ring-sidebar-ring"
         classList={{ "mx-1": props.expanded(), "w-(--height-tab) self-center": !props.expanded() }}
         style={{ justifyContent: props.expanded() ? "flex-start" : "center", paddingHorizontal: props.expanded() ? 8 : 0 }}>
         <Icon name="plus" size={token("size-sidebar-icon")} />
         <If when={props.expanded()}>
-          <Text class="flex-1 text-(length:--text-label) text-muted-foreground">New terminal</Text>
+          <Text class="flex-1 text-(length:--text-label) text-muted-foreground">{tr("New terminal")}</Text>
           <Text class="text-(length:--text-caption) text-subtle-foreground">{keymap.label("mod+t")}</Text>
         </If>
       </Button>

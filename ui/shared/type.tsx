@@ -1,5 +1,6 @@
 import { Text, token, type JSX } from "nsh";
 import { interfaceFont, monoFont } from "./fonts";
+import { tr } from "./i18n";
 
 /** Roles for the interface. `mono` is the shortcut size; paths use `body` with `family="mono"`. */
 export type TypeRole = "heading" | "title" | "body" | "label" | "caption" | "mono";
@@ -77,5 +78,13 @@ export function Type(props: {
       numberOfLines: props.lines,
       textOverflow: props.overflow,
     }}
-  >{props.children}</Text>;
+  >{textChild(props.children)}</Text>;
+}
+
+/**
+ * Text that is a message shows in the user's language; anything else (a path,
+ * a commit subject, a host label) passes through `tr` untouched.
+ */
+function textChild(children: JSX.Element | undefined): JSX.Element | string | undefined {
+  return typeof children === "string" ? tr(children) : children;
 }

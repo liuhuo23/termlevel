@@ -6,6 +6,7 @@ import { Icon, type IconName } from "../shared/icons";
 import { Type } from "../shared/type";
 import type { Workspace } from "../workspace/state";
 import type { GitRepository } from "./git-types";
+import { tr } from "../shared/i18n";
 
 function repoIcon(kind: string): IconName {
   if (kind === "linked") return "gitWorktree";
@@ -119,8 +120,8 @@ function RepositoryPickerPopup(props: {
     <View class="border-b border-border px-3 py-2.5">
       <View class="h-(--height-toolbar) flex-row items-center gap-2 rounded-(--radius-tab) border border-border bg-search-field pl-3 pr-1.5">
         <Icon name="search" size={token("icon-size")} color={token("search-icon")} />
-        <Input ref={node => { searchInput = node; }} testID="git-repository-search" accessibilityLabel="Search repositories"
-          placeholder="Search repositories" value={query()} autoFocus submitBehavior="submit"
+        <Input ref={node => { searchInput = node; }} testID="git-repository-search" accessibilityLabel={tr("Search repositories")}
+          placeholder={tr("Search repositories")} value={query()} autoFocus submitBehavior="submit"
           onChange={({ value }) => { query.set(value); resetActive(); }}
           onSubmit={() => activate()}
           class="h-(--height-control) min-w-0 flex-1 bg-transparent px-1 text-(length:--text-body) text-foreground"
@@ -146,7 +147,7 @@ function RepositoryPickerPopup(props: {
           <View class="h-px flex-1 bg-border" />
           <Type role="caption" class="shrink-0" lines={1}>{sectionNote()}</Type>
         </View>
-        <List testID="git-repositories" accessibilityLabel="Repositories" each={filtered()}
+        <List testID="git-repositories" accessibilityLabel={tr("Repositories")} each={filtered()}
           keyExtractor={repo => repo.root}
           ref={node => { list = node; }}
           style={{ height: listHeight() }}
@@ -219,7 +220,7 @@ function RepositoryPickerPopup(props: {
       <View class="flex-row items-center gap-2 border-t border-border bg-popover px-3 py-2">
         <View class="h-(--height-input) min-w-0 flex-1 flex-row items-center gap-1.5 rounded-(--radius-control) border border-border bg-search-field px-2">
           <Icon name="folderPlus" size={token("icon-size")} color={token("search-icon")} />
-          <Input testID="git-add-repository-path" accessibilityLabel="Repository folder" placeholder="Add repository folder"
+          <Input testID="git-add-repository-path" accessibilityLabel={tr("Repository folder")} placeholder={tr("Add repository folder")}
             value={path()} autoFocus submitBehavior="submit"
             onChange={({ value }) => path.set(value)}
             onSubmit={submitAdd}
@@ -281,7 +282,7 @@ export function RepositoryPicker(props: {
       placement="bottom" align="start" offset={6} margin={8}
       popupClass={`w-(--width-repository-picker) ${overlaySurfaceClass}`}
       popupStyle={{ boxShadow: [{ x: 0, y: 12, blur: 32, color: token("panel-shadow") }] }}
-      trigger={<Button testID="git-repository-selector" accessibilityLabel="Select Git repository"
+      trigger={<Button testID="git-repository-selector" accessibilityLabel={tr("Select Git repository")}
         tooltip={props.selected() ? <RefHint placement="bottom" label={props.selected()!} /> : undefined}
         class="min-w-0 shrink flex-row items-center justify-center gap-1 rounded-(--radius-control) px-2 py-1 hover:bg-control-hover">
         <Type role="label" class="min-w-0" lines={1} overflow="ellipsis-middle">

@@ -14,6 +14,7 @@ import { scopedGit } from "../../git/scoped-git";
 import type { Workspace } from "../../workspace/state";
 import type { GroupGitContext } from "./git-context";
 import { HistoryDialogs } from "./HistoryDialogs";
+import { tr } from "../../shared/i18n";
 
 let nextHistoryInstance = 0;
 
@@ -172,7 +173,7 @@ export function HistorySidebar(props: {
           </View>
 
           <If when={railTab() === "branches"}>
-            <Tree class="min-h-0 flex-1" listClass="py-1" accessibilityLabel="Branches and tags"
+            <Tree class="min-h-0 flex-1" listClass="py-1" accessibilityLabel={tr("Branches and tags")}
               items={branchItems()} expanded={expanded()} selected={selectedBranch() ? `branch:${selectedBranch()}` : null}
               itemClass="mx-1 rounded-(--radius-tab) hover:bg-tab-hover selected:bg-tab-selected"
               renderItem={renderBranchItem}

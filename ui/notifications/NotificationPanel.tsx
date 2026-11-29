@@ -7,6 +7,7 @@ import { Icon } from "../shared/icons";
 import { gitNoticeContext } from "../shared/notify";
 import { noticeHostId } from "./notifications";
 import type { Notice } from "termlevel/native";
+import { tr } from "../shared/i18n";
 
 export function NotificationPanel(props: {
   anchor: ViewRef;
@@ -82,7 +83,7 @@ export function NotificationPanel(props: {
     }
   }
 
-  return <Overlay testID="notification-panel" role="dialog" accessibilityLabel="Notifications"
+  return <Overlay testID="notification-panel" role="dialog" accessibilityLabel={tr("Notifications")}
     anchor={props.anchor} placement="bottom" align="end" offset={8} margin={8}
     onPressOutside={props.close} onCancel={props.close}
     class={`w-(--width-notifications) ${overlaySurfaceClass}`}

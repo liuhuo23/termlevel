@@ -8,6 +8,7 @@ import { idleTerminalAgent, terminalStatusColor, TerminalStatusIcon } from "../s
 import { Type } from "../shared/type";
 import type { WorkingIndicatorKind } from "../shared/WorkingIndicator";
 import type { OutputMatch, PathMatch, RecentFileHit, SearchMatch, SearchRange, TerminalHit } from "./types";
+import { tr } from "../shared/i18n";
 
 export function ResultSection(props: {
   label: string;
@@ -222,7 +223,7 @@ export function PathResultRow(props: { match: PathMatch; index: number; badge?: 
         <Type role="caption" lines={1} overflow="ellipsis-middle">{highlightRanges(directory(), dirRanges())}</Type>
       </If>
     </View>
-    <If when={props.match.isDir}><RowTag label="Folder" /></If>
+    <If when={props.match.isDir}><RowTag label={tr("Folder")} /></If>
   </ResultButton>;
 }
 

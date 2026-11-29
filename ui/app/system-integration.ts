@@ -3,6 +3,7 @@ import { Application, Tray, type currentWindow, type MenuItem } from "nsh/deskto
 import { Runtime, Sessions } from "termlevel/native";
 import trayIcon from "../../assets/brand/termlevel-tray.svg";
 import type { Workspace } from "../workspace/state";
+import { tr } from "../shared/i18n";
 
 export interface SystemPreferences {
   showInMenuBar: Signal<boolean>;
@@ -59,8 +60,8 @@ export function createSystemIntegration(options: {
       launchAtLogin.set(!enabled);
       const message = String(error);
       launchAtLoginStatus.set(message.includes("UNAVAILABLE") || message.includes("unavailable")
-        ? "Unavailable in this build. Use a packaged Termlevel.app to manage macOS Login Items."
-        : "macOS could not update Login Items. Check System Settings → General → Login Items.");
+        ? tr("Unavailable in this build. Use a packaged Termlevel.app to manage macOS Login Items.")
+        : tr("macOS could not update Login Items. Check System Settings → General → Login Items."));
     });
   }
 
@@ -124,17 +125,17 @@ export function createSystemIntegration(options: {
     const tabs = store.tabs();
     const count = tabs.length;
     const sessionItems: (MenuItem | false)[] = count === 0
-      ? [{ label: "No active sessions", disabled: true }]
+      ? [{ label: tr("No active sessions"), disabled: true }]
       : [
         ...tabs.slice(0, MAX_TRAY_SESSIONS).map((tab): MenuItem => {
           const group = tab.groupId ? store.groupTitle(tab.groupId) : "";
           const rt = store.tabRuntime(tab.id);
           const suffix = rt.state === "exited"
-            ? " · exited"
+            ? tr(" · exited")
             : rt.state === "error"
-              ? " · error"
+              ? tr(" · error")
               : rt.status?.state === "blocked"
-                ? " · needs attention"
+                ? tr(" · needs attention")
                 : "";
           const label = group ? `${tab.title} — ${group}${suffix}` : `${tab.title}${suffix}`;
           return {
@@ -147,7 +148,7 @@ export function createSystemIntegration(options: {
           };
         }),
         count > MAX_TRAY_SESSIONS && {
-          label: `+${count - MAX_TRAY_SESSIONS} more sessions…`,
+          label: tr("+%{count} more sessions…", { count: count - MAX_TRAY_SESSIONS }),
           onSelect: focusWindow,
         },
       ];
@@ -155,13 +156,13 @@ export function createSystemIntegration(options: {
     Tray.set({
       icon: trayIcon,
       tooltip: count === 0
-        ? "Termlevel — No active sessions"
-        : `Termlevel — ${count} active ${count === 1 ? "session" : "sessions"}`,
+        ? tr("Termlevel — No active sessions")
+        : tr(count === 1 ? "Termlevel — %{count} active session" : "Termlevel — %{count} active sessions", { count }),
       title: showSessionCountInMenuBar() && count > 0 ? [{ text: String(count) }] : [],
       menu: [
-        { label: "Focus Termlevel", onSelect: focusWindow },
+        { label: tr("Focus Termlevel"), onSelect: focusWindow },
         {
-          label: "New Terminal",
+          label: tr("New Terminal"),
           onSelect: () => {
             onNewTerminal();
             focusWindow();
@@ -171,7 +172,7 @@ export function createSystemIntegration(options: {
         ...sessionItems,
         { type: "separator" },
         {
-          label: "Settings…",
+          label: tr("Settings…"),
           onSelect: () => {
             focusWindow();
             onOpenSettings();
@@ -179,13 +180,13 @@ export function createSystemIntegration(options: {
         },
         { type: "separator" },
         {
-          label: "Keep Sessions Running After Quitting",
+          label: tr("Keep Sessions Running After Quitting"),
           checked: keepSessionsOnQuit(),
           onSelect: () => keepSessionsOnQuit.update((value) => !value),
         },
         { type: "separator" },
-        { label: "Quit Termlevel", onSelect: quitApp },
-        { label: "Quit and Close All Sessions", onSelect: () => { void quitAndCloseAllSessions(); } },
+        { label: tr("Quit Termlevel"), onSelect: quitApp },
+        { label: tr("Quit and Close All Sessions"), onSelect: () => { void quitAndCloseAllSessions(); } },
       ],
     });
   });

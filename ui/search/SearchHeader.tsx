@@ -5,6 +5,7 @@ import { IconButton } from "../shared/controls";
 import { Icon } from "../shared/icons";
 import { Type } from "../shared/type";
 import type { SearchDirectoryScope, SearchHostOption, SearchHostState, SearchOptions, SearchScopeTab } from "./types";
+import { tr } from "../shared/i18n";
 
 function hostDotColor(state: SearchHostState): string {
   switch (state) {
@@ -106,8 +107,8 @@ export function SearchHeader(props: {
     <View class="h-(--height-toolbar) flex-row items-center gap-1.5 rounded-(--radius-tab) border border-border bg-search-field pl-3 pr-1.5">
       <Icon name="search" size={token("icon-size")} color={token("search-icon")} />
       <Input ref={props.inputRef} testID="search-files-query"
-        accessibilityLabel="Search terminals, files, text and output"
-        value={props.query} autoFocus placeholder="Search everywhere" submitBehavior="submit"
+        accessibilityLabel={tr("Search terminals, files, text and output")}
+        value={props.query} autoFocus placeholder={tr("Search everywhere")} submitBehavior="submit"
         onChange={({ value }) => props.onQueryChange(value)}
         onSubmit={props.onSubmit}
         class="h-(--height-control) min-w-0 flex-1 bg-transparent px-1 text-(length:--text-title) text-foreground" />
@@ -123,15 +124,15 @@ export function SearchHeader(props: {
 
     <View class="flex-row items-center gap-1">
       <View class="flex-row items-center gap-1">
-        <ScopeTab value="all" label="All" />
-        <ScopeTab value="terminals" label="Terminals" />
-        <ScopeTab value="files" label="Files" />
-        <ScopeTab value="text" label="Text" />
-        <If when={props.hasOutput}><ScopeTab value="output" label="Output" /></If>
+        <ScopeTab value="all" label={tr("All")} />
+        <ScopeTab value="terminals" label={tr("Terminals")} />
+        <ScopeTab value="files" label={tr("Files")} />
+        <ScopeTab value="text" label={tr("Text")} />
+        <If when={props.hasOutput}><ScopeTab value="output" label={tr("Output")} /></If>
       </View>
       <View class="flex-1" />
       <If when={showDirScope() && !!props.activeDirScope}>
-        <Button testID="search-dir-scope" accessibilityLabel="Choose search directory scope"
+        <Button testID="search-dir-scope" accessibilityLabel={tr("Choose search directory scope")}
           disabled={props.dirScopes.length <= 1}
           onPress={openScopeMenu}
           class="h-(--height-control) max-w-[200px] flex-row items-center gap-1 rounded-(--radius-control) border border-border bg-search-icon-tile px-2 hover:bg-control-hover">
@@ -145,17 +146,17 @@ export function SearchHeader(props: {
         </Button>
       </If>
       <If when={showTextOptions()}>
-        <OptionToggle active={() => props.options.caseSensitive} label="Match case" testID="search-case"
+        <OptionToggle active={() => props.options.caseSensitive} label={tr("Match case")} testID="search-case"
           onPress={() => props.onToggleOption("caseSensitive")} text="Aa" />
-        <OptionToggle active={() => props.options.regex} label="Use regular expression" testID="search-regex"
+        <OptionToggle active={() => props.options.regex} label={tr("Use regular expression")} testID="search-regex"
           onPress={() => props.onToggleOption("regex")} text=".*" />
-        <OptionToggle active={() => props.options.wholeWord} label="Match whole word" testID="search-whole-word"
+        <OptionToggle active={() => props.options.wholeWord} label={tr("Match whole word")} testID="search-whole-word"
           onPress={() => props.onToggleOption("wholeWord")} text="ab" />
       </If>
       <If when={showPathOptions()}>
-        <OptionToggle active={() => props.options.includeHidden} label="Include hidden files" testID="search-hidden"
+        <OptionToggle active={() => props.options.includeHidden} label={tr("Include hidden files")} testID="search-hidden"
           onPress={() => props.onToggleOption("includeHidden")} text=".*" />
-        <OptionToggle active={() => props.options.includeIgnored} label="Include ignored files" testID="search-ignored"
+        <OptionToggle active={() => props.options.includeIgnored} label={tr("Include ignored files")} testID="search-ignored"
           onPress={() => props.onToggleOption("includeIgnored")} text="git" />
       </If>
     </View>
@@ -165,14 +166,14 @@ export function SearchHeader(props: {
         <View class="h-7 flex-1 flex-row items-center gap-1.5 rounded-(--radius-control) border border-border bg-search-field px-2">
           <Type role="caption" tone="muted-foreground">Include</Type>
           <Input testID="search-include-globs" value={props.includeGlobsText}
-            placeholder="e.g. *.ts, src/**"
+            placeholder={tr("e.g. *.ts, src/**")}
             onChange={({ value }) => props.onIncludeGlobsChange(value)}
             class="h-6 min-w-0 flex-1 bg-transparent text-(length:--text-caption) text-foreground" />
         </View>
         <View class="h-7 flex-1 flex-row items-center gap-1.5 rounded-(--radius-control) border border-border bg-search-field px-2">
           <Type role="caption" tone="muted-foreground">Exclude</Type>
           <Input testID="search-exclude-globs" value={props.excludeGlobsText}
-            placeholder="e.g. *.lock, dist/**"
+            placeholder={tr("e.g. *.lock, dist/**")}
             onChange={({ value }) => props.onExcludeGlobsChange(value)}
             class="h-6 min-w-0 flex-1 bg-transparent text-(length:--text-caption) text-foreground" />
         </View>

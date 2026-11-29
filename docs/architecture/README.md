@@ -69,5 +69,6 @@ Preview tests enter this mode by replacing `Runtime.previewMode`. Real-session t
 | [files.md](files.md) | Group Files view and text editing |
 | [search.md](search.md) | Search Everywhere: terminal tabs, terminal output, group file contents, result bounds and jumps |
 | [notifications.md](notifications.md) | In-app notification history, panel and macOS system notifications |
+| [i18n.md](i18n.md) | Translation catalog, `tr()` lookup and pass-through, language preference and formatting |
 
 Design documents cover visual and interaction intent: [UI and theme](../design/ui.md), [terminal grid](../design/terminal.md), [OSC integration and terminal status](../design/osc-status.md) and [multi-terminal tiling](../design/tiling.md).

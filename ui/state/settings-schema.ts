@@ -6,6 +6,8 @@ export const SETTINGS_VERSION = 1;
 export type TerminalIdentity = "termlevel" | "ghostty";
 export type TabDropAction = "group" | "split";
 export type Appearance = "system" | "light" | "dark";
+/** The language the interface shows: the user's own, or one the app has translations for. */
+export type Language = "system" | "en" | "zh";
 export type SidebarPosition = "left" | "right";
 export type LinkEditor = "system" | "files" | "zed" | "custom";
 export type ChangedFilesView = "tree" | "list";
@@ -36,6 +38,8 @@ export const linkEditors: readonly LinkEditor[] = ["system", "files", "zed", "cu
 /** Global application settings, persisted independently of workspace layout under `Storage["settings"]`. */
 export interface SettingsSnapshot {
   version: number;
+  /** Interface language; `system` follows the user's preferred languages. */
+  language: Language;
   appearance: Appearance;
   sidebarPosition: SidebarPosition;
   /** Null when the stored family is absent or not a known choice. */
@@ -150,6 +154,7 @@ function parseHosts(value: unknown): RemoteHostConfig[] {
 export function parseSettingsRecord(document: Record<string, unknown>): SettingsSnapshot {
   return {
     version: SETTINGS_VERSION,
+    language: document.language === "en" || document.language === "zh" ? document.language : "system",
     appearance: typeof document.appearance === "string" && appearances.includes(document.appearance)
       ? document.appearance as Appearance
       : "system",

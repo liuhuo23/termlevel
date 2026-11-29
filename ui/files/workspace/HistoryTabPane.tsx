@@ -8,6 +8,7 @@ import { fullDate, RefChip } from "../../git/HistoryPanel/common";
 import { CommitChangedFiles, LineDelta } from "../../git/HistoryPanel/CommitChangedFiles";
 import { HistoryFilterBar } from "./HistoryFilterBar";
 import type { HistoryController } from "./HistorySidebar";
+import { tr } from "../../shared/i18n";
 
 /** Right-aligned toolbar buttons rendered in DockArea's tab bar for the wide History tab. */
 export function HistoryTabToolbar(props: {
@@ -112,10 +113,10 @@ export function HistoryTabPane(props: {
                     paneWidth={graphWidth()}
                     maxWidth={340}
                     query={query()}
-                    placeholder="Search commits…"
-                    accessibilityLabel="Search loaded commits"
+                    placeholder={tr("Search commits…")}
+                    accessibilityLabel={tr("Search loaded commits")}
                     countText={query() ? `${filtered().length}/${commits().length}` : ""}
-                    countTooltip="Matches in loaded commits"
+                    countTooltip={tr("Matches in loaded commits")}
                     noMatches={!!query() && filtered().length === 0}
                     autoFocus
                     testIDs={{
@@ -136,7 +137,7 @@ export function HistoryTabPane(props: {
               </If>
               <If when={props.inspectorOpen()}>
                 <ResizablePanelGroup axis="horizontal" class="min-h-0 flex-1"
-                  handleClass={resizeHandleClass} handleAccessibilityLabel="Resize commit graph and inspector">
+                  handleClass={resizeHandleClass} handleAccessibilityLabel={tr("Resize commit graph and inspector")}>
                   <ResizablePanel minSize={300}>
                     {renderGraph()}
                   </ResizablePanel>

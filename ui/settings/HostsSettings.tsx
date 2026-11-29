@@ -15,6 +15,7 @@ import { Icon } from "../shared/icons";
 import { Type } from "../shared/type";
 import type { RemoteHostConfig } from "../state";
 import { HostErrorCard } from "./hosts/HostErrorCard";
+import { tr } from "../shared/i18n";
 import {
   loadSshConfigSafe,
   makeHostId,
@@ -386,18 +387,18 @@ export function HostsSettings(props: {
 
         <View class="gap-1">
           <Type role="caption">SSH host or command</Type>
-          <Input testID="host-target-input" accessibilityLabel="SSH destination" value={draftTarget()}
-            placeholder="alice@macbookpro.lan, ssh-alias, or ssh user@host" maxLength={256}
+          <Input testID="host-target-input" accessibilityLabel={tr("SSH destination")} value={draftTarget()}
+            placeholder={tr("alice@macbookpro.lan, ssh-alias, or ssh user@host")} maxLength={256}
             autoCorrect={false} autoCapitalize="none"
             onChange={({ value }) => draftTarget.set(value)} class={fieldClass} />
         </View>
         <View class="gap-1">
           <Type role="caption">Display name (optional)</Type>
-          <Input testID="host-label-input" accessibilityLabel="Host display name" value={draftLabel()}
-            placeholder="MacBook Pro" maxLength={80}
+          <Input testID="host-label-input" accessibilityLabel={tr("Host display name")} value={draftLabel()}
+            placeholder={tr("MacBook Pro")} maxLength={80}
             onChange={({ value }) => draftLabel.set(value)} class={fieldClass} />
         </View>
-        <View class="gap-1.5" role="group" accessibilityLabel="Host icon">
+        <View class="gap-1.5" role="group" accessibilityLabel={tr("Host icon")}>
           <Type role="caption">Icon</Type>
           <View class="flex-row flex-wrap gap-1.5">
             <Each of={hostIconPalette}>{(entry) => {
@@ -433,14 +434,14 @@ export function HostsSettings(props: {
             <View class="flex-row gap-2">
               <View class="w-24 gap-1">
                 <Type role="caption">Port</Type>
-                <Input testID="host-port-input" accessibilityLabel="SSH port" value={draftPort()}
+                <Input testID="host-port-input" accessibilityLabel={tr("SSH port")} value={draftPort()}
                   placeholder="22" maxLength={5}
                   onChange={({ value }) => draftPort.set(value)} class={fieldClass} />
               </View>
               <View class="min-w-0 flex-1 gap-1">
                 <Type role="caption">Remote termleveld or Termlevel.app path</Type>
-                <Input testID="host-bin-input" accessibilityLabel="Remote termleveld binary path" value={draftBin()}
-                  placeholder="Auto-detect (Termlevel.app or PATH)" maxLength={512}
+                <Input testID="host-bin-input" accessibilityLabel={tr("Remote termleveld binary path")} value={draftBin()}
+                  placeholder={tr("Auto-detect (Termlevel.app or PATH)")} maxLength={512}
                   autoCorrect={false} autoCapitalize="none"
                   onChange={({ value }) => draftBin.set(value)} class={fieldClass} />
               </View>
@@ -450,8 +451,8 @@ export function HostsSettings(props: {
             </Type>
             <View class="gap-1">
               <Type role="caption">Remote socket path (optional)</Type>
-              <Input testID="host-socket-input" accessibilityLabel="Remote daemon socket path" value={draftSocket()}
-                placeholder="Default daemon socket" maxLength={512}
+              <Input testID="host-socket-input" accessibilityLabel={tr("Remote daemon socket path")} value={draftSocket()}
+                placeholder={tr("Default daemon socket")} maxLength={512}
                 autoCorrect={false} autoCapitalize="none"
                 onChange={({ value }) => draftSocket.set(value)} class={fieldClass} />
             </View>

@@ -1,0 +1,313 @@
+_version: 2
+
+"· Scroll for more":
+  en: "· Scroll for more"
+  zh: "· 滚动查看更多"
+
+"Add to split":
+  en: "Add to split"
+  zh: "添加到拆分"
+
+"Add to this group":
+  en: "Add to this group"
+  zh: "添加到当前分组"
+
+"Build & preview":
+  en: "Build & preview"
+  zh: "构建与预览"
+
+"Cannot place terminal here":
+  en: "Cannot place terminal here"
+  zh: "无法将终端放在这里"
+
+"Cannot split terminal":
+  en: "Cannot split terminal"
+  zh: "无法拆分终端"
+
+"Close Editor":
+  en: "Close Editor"
+  zh: "关闭编辑器"
+
+"Close notifications":
+  en: "Close notifications"
+  zh: "关闭通知"
+
+"Close terminal find":
+  en: "Close terminal find"
+  zh: "关闭终端查找"
+
+"Color test":
+  en: "Color test"
+  zh: "颜色测试"
+
+"Could not open Finder":
+  en: "Could not open Finder"
+  zh: "无法打开访达"
+
+"Could not open in Editor":
+  en: "Could not open in Editor"
+  zh: "无法在编辑器中打开"
+
+"Could not open remote file":
+  en: "Could not open remote file"
+  zh: "无法打开远程文件"
+
+"Demo directory":
+  en: "Demo directory"
+  zh: "演示目录"
+
+"Detach terminal":
+  en: "Detach terminal"
+  zh: "分离终端"
+
+"Disconnect · remote sessions keep running":
+  en: "Disconnect · remote sessions keep running"
+  zh: "断开 · 远程会话继续运行"
+
+"Dismiss layout message":
+  en: "Dismiss layout message"
+  zh: "忽略布局提示"
+
+"Editor is unavailable in preview.":
+  en: "Editor is unavailable in preview."
+  zh: "预览模式下编辑器不可用。"
+
+"Enabled":
+  en: "Enabled"
+  zh: "已启用"
+
+"Finder unavailable for remote hosts":
+  en: "Finder unavailable for remote hosts"
+  zh: "远程主机上无法使用访达"
+
+"Group with terminal":
+  en: "Group with terminal"
+  zh: "与终端分组"
+
+"Grow first pane":
+  en: "Grow first pane"
+  zh: "扩大第一个窗格"
+
+"Host disconnected":
+  en: "Host disconnected"
+  zh: "主机已断开"
+
+"HOSTS":
+  en: "HOSTS"
+  zh: "主机"
+
+"Insert terminal":
+  en: "Insert terminal"
+  zh: "插入终端"
+
+"Local Finder is unavailable for remote SSH hosts.":
+  en: "Local Finder is unavailable for remote SSH hosts."
+  zh: "远程 SSH 主机无法使用本机访达。"
+
+"Manage hosts…":
+  en: "Manage hosts…"
+  zh: "管理主机…"
+
+"Manage SSH hosts":
+  en: "Manage SSH hosts"
+  zh: "管理 SSH 主机"
+
+"Maximize pane":
+  en: "Maximize pane"
+  zh: "最大化窗格"
+
+"Move down":
+  en: "Move down"
+  zh: "下移"
+
+"Move split to group":
+  en: "Move split to group"
+  zh: "将拆分移至分组"
+
+"Move terminal here":
+  en: "Move terminal here"
+  zh: "将终端移动到这里"
+
+"Move to group":
+  en: "Move to group"
+  zh: "移至分组"
+
+"Move up":
+  en: "Move up"
+  zh: "上移"
+
+"No group":
+  en: "No group"
+  zh: "无分组"
+
+"No notifications":
+  en: "No notifications"
+  zh: "没有通知"
+
+"Not enough room to split these terminals.":
+  en: "Not enough room to split these terminals."
+  zh: "空间不足，无法拆分这些终端。"
+
+"Not enough room to split. Replace this terminal or hide another pane.":
+  en: "Not enough room to split. Replace this terminal or hide another pane."
+  zh: "空间不足，无法拆分。请替换此终端或隐藏其他窗格。"
+
+"Open a terminal in this group.":
+  en: "Open a terminal in this group."
+  zh: "在此分组中打开一个终端。"
+
+"Open a terminal in your home folder, or create a group for a project.":
+  en: "Open a terminal in your home folder, or create a group for a project."
+  zh: "在主文件夹中打开终端，或为项目创建一个分组。"
+
+"Open in Finder":
+  en: "Open in Finder"
+  zh: "在访达中打开"
+
+"Open new terminal":
+  en: "Open new terminal"
+  zh: "打开新终端"
+
+"Open terminal in Home":
+  en: "Open terminal in Home"
+  zh: "在主文件夹中打开终端"
+
+"Open Ungrouped workspace":
+  en: "Open Ungrouped workspace"
+  zh: "打开未分组工作区"
+
+"Pin terminal":
+  en: "Pin terminal"
+  zh: "固定终端"
+
+"Remote folder":
+  en: "Remote folder"
+  zh: "远程文件夹"
+
+"Remote sessions stay running on the host. Reconnect to reattach this terminal.":
+  en: "Remote sessions stay running on the host. Reconnect to reattach this terminal."
+  zh: "远程会话仍在主机上运行。重新连接以重新挂载此终端。"
+
+"Rename terminal…":
+  en: "Rename terminal…"
+  zh: "重命名终端…"
+
+"Resize terminal panes":
+  en: "Resize terminal panes"
+  zh: "调整终端窗格大小"
+
+"Resize with arrow keys":
+  en: "Resize with arrow keys"
+  zh: "使用方向键调整大小"
+
+"Restore layout":
+  en: "Restore layout"
+  zh: "还原布局"
+
+"Room for something new.":
+  en: "Room for something new."
+  zh: "留出空间添加新内容。"
+
+"Scroll for more":
+  en: "Scroll for more"
+  zh: "滚动查看更多"
+
+"Search · Ungrouped":
+  en: "Search · Ungrouped"
+  zh: "搜索 · 未分组"
+
+"Search in Ungrouped":
+  en: "Search in Ungrouped"
+  zh: "在未分组中搜索"
+
+"Select a terminal in the existing split first.":
+  en: "Select a terminal in the existing split first."
+  zh: "请先在现有拆分中选择一个终端。"
+
+"Show less":
+  en: "Show less"
+  zh: "收起"
+
+"Show more":
+  en: "Show more"
+  zh: "显示更多"
+
+"Show terminal below":
+  en: "Show terminal below"
+  zh: "在下方显示终端"
+
+"Show terminal on the right":
+  en: "Show terminal on the right"
+  zh: "在右侧显示终端"
+
+"Shown in the layout":
+  en: "Shown in the layout"
+  zh: "显示在布局中"
+
+"Shown in this group's layout":
+  en: "Shown in this group's layout"
+  zh: "显示在此分组的布局中"
+
+"Shrink first pane":
+  en: "Shrink first pane"
+  zh: "缩小第一个窗格"
+
+"Start new terminal":
+  en: "Start new terminal"
+  zh: "启动新终端"
+
+"Swap or replace terminal":
+  en: "Swap or replace terminal"
+  zh: "交换或替换终端"
+
+"Swap with pane":
+  en: "Swap with pane"
+  zh: "与窗格交换"
+
+"Swap with terminal":
+  en: "Swap with terminal"
+  zh: "与终端交换"
+
+"Terminal actions":
+  en: "Terminal actions"
+  zh: "终端操作"
+
+"Terminal bell":
+  en: "Terminal bell"
+  zh: "终端响铃"
+
+"Terminal messages and app warnings will appear here.":
+  en: "Terminal messages and app warnings will appear here."
+  zh: "终端消息和应用警告会显示在这里。"
+
+"Terminal sessions are unavailable in preview.":
+  en: "Terminal sessions are unavailable in preview."
+  zh: "预览模式下终端会话不可用。"
+
+"That group already has a split.":
+  en: "That group already has a split."
+  zh: "该分组已有拆分。"
+
+"The file could not be opened or another editor has unsaved changes.":
+  en: "The file could not be opened or another editor has unsaved changes."
+  zh: "无法打开该文件，或其他编辑器有未保存的修改。"
+
+"The file is outside this group or could not be opened in Editor.":
+  en: "The file is outside this group or could not be opened in Editor."
+  zh: "该文件不在当前分组内，或无法在编辑器中打开。"
+
+"UI prototype":
+  en: "UI prototype"
+  zh: "界面原型"
+
+"UNGROUPED":
+  en: "UNGROUPED"
+  zh: "未分组"
+
+"Unpin terminal":
+  en: "Unpin terminal"
+  zh: "取消固定终端"
+
+"Untitled group":
+  en: "Untitled group"
+  zh: "未命名分组"

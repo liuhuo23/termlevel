@@ -6,6 +6,7 @@ import { groupColor, groupPalette } from "../shared/theme";
 import { Type } from "../shared/type";
 import type { Workspace } from "./state";
 import { isRemoteGroup } from "./state/daemon-sync";
+import { tr } from "../shared/i18n";
 
 /** Inline group editing, anchored to the group label rather than a modal. */
 export function GroupEditor(props: {
@@ -26,7 +27,7 @@ export function GroupEditor(props: {
   let nameInput: InputRef | undefined;
   effect(() => nameInput?.focus());
 
-  return <Overlay testID="group-editor" role="dialog" accessibilityLabel="Edit tab group"
+  return <Overlay testID="group-editor" role="dialog" accessibilityLabel={tr("Edit tab group")}
     anchor={props.anchor} placement={props.placement} align="start" offset={8} margin={8}
     onPressOutside={() => props.close(false)} onCancel={() => props.close(true)}
     class="w-(--width-group-editor) rounded-(--radius-overlay) border border-border bg-popover p-3"
@@ -34,7 +35,7 @@ export function GroupEditor(props: {
       boxShadow: [{ x: 0, y: 8, blur: 24, color: token("panel-shadow") }],
     }}>
     <DialogKeys dismiss={() => props.close(true)} />
-    <View class="mb-2 flex-row items-center justify-between" role="group" accessibilityLabel="Group color">
+    <View class="mb-2 flex-row items-center justify-between" role="group" accessibilityLabel={tr("Group color")}>
       <Each of={groupPalette}>{(color) => <Button
         testID={`group-color-${color().id}`} accessibilityLabel={`${color().label} group color`}
         selected={store.group(id)?.color === color().id}
@@ -47,8 +48,8 @@ export function GroupEditor(props: {
     <Type role="caption" family="mono" lines={1} class="mb-2">
       {hostLabel() ? `${hostLabel()} · ${store.group(id)?.cwd}` : store.group(id)?.cwd}
     </Type>
-    <Input testID="group-name-input" accessibilityLabel="Group name" ref={(ref) => { nameInput = ref; }}
-      value={store.group(id)?.title ?? ""} placeholder="Example: Project" maxLength={80}
+    <Input testID="group-name-input" accessibilityLabel={tr("Group name")} ref={(ref) => { nameInput = ref; }}
+      value={store.group(id)?.title ?? ""} placeholder={tr("Example: Project")} maxLength={80}
       onChange={({ value }) => store.patchGroup(id, { title: value })}
       onSubmit={() => props.close(true)}
       class={`mb-2 ${fieldClass}`} style={{ fontFamily: interfaceFont(), lineHeight: token("leading-body") }} />

@@ -5,6 +5,7 @@ import { Icon } from "../../shared/icons";
 import { Type } from "../../shared/type";
 import type { HistoryActions } from "../../git/HistoryPanel/actions";
 import type { HistoryState } from "../../git/HistoryPanel/state";
+import { tr } from "../../shared/i18n";
 
 /** Shared Git History modal dialogs (branch create/delete and worktree add/remove). */
 export function HistoryDialogs(props: { state: HistoryState; actions: HistoryActions }) {
@@ -17,15 +18,15 @@ export function HistoryDialogs(props: { state: HistoryState; actions: HistoryAct
 
   return <>
     <AppDialog open={branchDialog()} label="New branch" title="New branch" frame="w-[380px]"
-      dismiss={() => branchDialog.set(false)} closeLabel="Cancel new branch">
+      dismiss={() => branchDialog.set(false)} closeLabel={tr("Cancel new branch")}>
       <Type role="caption">{`Created from ${startLabel()}.`}</Type>
       <Input testID="history-new-branch-name" value={newBranchName()}
-        onChange={({ value }) => newBranchName.set(value)} placeholder="Branch name"
-        accessibilityLabel="Branch name" autoFocus
+        onChange={({ value }) => newBranchName.set(value)} placeholder={tr("Branch name")}
+        accessibilityLabel={tr("Branch name")} autoFocus
         class="h-(--height-input) rounded-(--radius-control) border border-sidebar-border bg-sidebar px-3 text-(length:--text-body)" />
       <Checkbox testID="history-new-branch-checkout" checked={newBranchCheckout()}
         onChange={({ checked }) => newBranchCheckout.set(checked)}
-        accessibilityLabel="Checkout the new branch"
+        accessibilityLabel={tr("Checkout the new branch")}
         class="flex-row items-center gap-2"
         indicatorClass="h-4 w-4 items-center justify-center rounded border border-sidebar-border checked:bg-primary"
         indicator={<If when={newBranchCheckout()}><Icon name="check" size={10} color={token("primary-foreground")} /></If>}>
@@ -50,11 +51,11 @@ export function HistoryDialogs(props: { state: HistoryState; actions: HistoryAct
     </AppDialog>
 
     <AppDialog open={worktreeDialog()} label="New worktree" title="New worktree" frame="w-[440px]"
-      dismiss={() => worktreeDialog.set(false)} closeLabel="Cancel new worktree">
+      dismiss={() => worktreeDialog.set(false)} closeLabel={tr("Cancel new worktree")}>
       <Type role="caption">{`Creates a worktree for ${newWorktreeBranch()}.`}</Type>
       <Input testID="history-new-worktree-path" value={newWorktreePath()}
-        onChange={({ value }) => newWorktreePath.set(value)} placeholder="Folder"
-        accessibilityLabel="Worktree folder" autoFocus
+        onChange={({ value }) => newWorktreePath.set(value)} placeholder={tr("Folder")}
+        accessibilityLabel={tr("Worktree folder")} autoFocus
         class="h-(--height-input) rounded-(--radius-control) border border-sidebar-border bg-sidebar px-3 text-(length:--text-body)" />
       <If when={!!opError()}><Type role="caption" tone="foreground">{opError()}</Type></If>
       <DialogActions>

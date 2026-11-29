@@ -28,6 +28,7 @@ import { installPersistenceSync } from "./persistence-sync";
 import { createSystemIntegration } from "./system-integration";
 import { WorkspaceDialogs, type NameEditor } from "./WorkspaceDialogs";
 import { WorkspaceSearchTab } from "./WorkspaceSearch";
+import { tr } from "../shared/i18n";
 
 export function WorkspaceApp(props: {
   shell?: string;
@@ -265,12 +266,12 @@ export function WorkspaceApp(props: {
   const editorTitle = () => pathBasename(store.standaloneEditor().activePath ?? "") || "Editor";
   effect(() => win.set({
     title: store.searchShowing()
-      ? `Search — ${titleGroup()} — Termlevel`
+      ? tr("Search — %{group} — Termlevel", { group: titleGroup() })
       : store.editorShowing()
-        ? `${editorTitle()} — Editor — Termlevel`
+        ? tr("%{title} — Editor — Termlevel", { title: editorTitle() })
         : store.filesShowing()
-          ? `Editor — ${titleGroup()} — Termlevel`
-          : `${store.activeTab()?.title ?? "Termlevel"} — Termlevel`,
+          ? tr("Editor — %{group} — Termlevel", { group: titleGroup() })
+          : tr("%{title} — Termlevel", { title: store.activeTab()?.title ?? "Termlevel" }),
   }));
 
   function edit(title: string, value: string, save: (value: string) => void) {
@@ -298,7 +299,7 @@ export function WorkspaceApp(props: {
     if (!store.workspaceKey()) {
       void Menu.popup([
         {
-          label: "Open file in Editor…",
+          label: tr("Open file in Editor…"),
           disabled: !files?.pickFile,
           onSelect: () => {
             if (!files?.pickFile) return;
@@ -311,7 +312,7 @@ export function WorkspaceApp(props: {
           },
         },
         { type: "separator" },
-        { label: "Select a tab group to browse a folder", disabled: true },
+        { label: tr("Select a tab group to browse a folder"), disabled: true },
       ]);
       return;
     }
@@ -369,7 +370,7 @@ export function WorkspaceApp(props: {
         <View desktop={{ windowDrag: false }}><SidebarToggle /></View>
       </If>
       <View class="absolute inset-0 items-center justify-center" style={{ pointerEvents: "none" }}>
-        <Type role="label">{store.searchShowing() ? `Search · ${titleGroup()}` : store.editorShowing() ? `Editor · ${editorTitle()}` : store.filesShowing() ? `Editor · ${titleGroup()}` : "Termlevel"}</Type>
+        <Type role="label">{store.searchShowing() ? tr("Search · %{group}", { group: titleGroup() }) : store.editorShowing() ? tr("Editor · %{title}", { title: editorTitle() }) : store.filesShowing() ? tr("Editor · %{group}", { group: titleGroup() }) : "Termlevel"}</Type>
       </View>
       <View testID="global-actions" desktop={{ windowDrag: false }} class="ml-auto flex-row items-center gap-0.5">
         <IconButton icon="plus" tooltipPlacement="bottom" label={store.workspaceKey() ? `New terminal in ${store.groupTitle(store.workspaceKey())}` : "New ungrouped terminal"} testID="titlebar-new-terminal" onPress={actions.newTerminal} />
@@ -397,7 +398,7 @@ export function WorkspaceApp(props: {
         style={{ flexDirection: sidebarOnRight() ? "row-reverse" : "row" }}
         disabled={!store.expanded()}
         handleClass={store.expanded() ? resizeHandleClass : "bg-transparent"}
-        handleAccessibilityLabel="Resize terminal sidebar">
+        handleAccessibilityLabel={tr("Resize terminal sidebar")}>
         <ResizablePanel fixed size={(store.expanded() ? store.sidebarWidth() : token("width-sidebar-collapsed")) + token("gap-pane") / 2}
           minSize={(store.expanded() ? 176 : token("width-sidebar-collapsed")) + token("gap-pane") / 2}
           maxSize={(store.expanded() ? 288 : token("width-sidebar-collapsed")) + token("gap-pane") / 2}

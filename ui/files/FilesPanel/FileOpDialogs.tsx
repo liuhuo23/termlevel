@@ -4,6 +4,7 @@ import { Action, AppDialog, DialogActions } from "../../shared/controls";
 import { errorMessage, pathDirname } from "../../shared/format";
 import { Type } from "../../shared/type";
 import type { FilesTransport } from "../types";
+import { tr } from "../../shared/i18n";
 
 export type FileOpKind = "new-file" | "new-folder" | "rename" | "delete";
 

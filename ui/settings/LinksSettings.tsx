@@ -4,6 +4,7 @@ import { fieldClass, IconButton, SwitchRow } from "../shared/controls";
 import { Icon } from "../shared/icons";
 import { Type } from "../shared/type";
 import type { LinkEditor, LinkRule } from "../workspace/workspace-snapshot";
+import { tr } from "../shared/i18n";
 
 const editors: { id: LinkEditor; label: string; detail: string }[] = [
   { id: "system", label: "System default", detail: "Open files with the default app for their type" },
@@ -37,7 +38,7 @@ export function LinksSettings(props: {
         <Type role="caption">Links to files use this editor; URLs still open in the browser.</Type>
       </View>
       <View class="gap-1">
-        <RadioGroup class="gap-1" accessibilityLabel="Open files with">
+        <RadioGroup class="gap-1" accessibilityLabel={tr("Open files with")}>
           <Each of={editors}>{(item) =>
             <Radio testID={`open-link-editor-${item().id}`}
               accessibilityLabel={`${item().label} for file links`}
@@ -54,7 +55,7 @@ export function LinksSettings(props: {
                 <Text class="font-medium" style={{
                   fontSize: token("text-body"), lineHeight: token("leading-body"),
                   color: token(props.openLinkEditor() === item().id ? "tab-selected-foreground" : "sidebar-foreground"),
-                }}>{item().label}</Text>
+                }}>{tr(item().label)}</Text>
                 <Type role="caption" tone="muted-foreground">{item().detail}</Type>
               </View>
             </Radio>
@@ -66,7 +67,7 @@ export function LinksSettings(props: {
           <Type role="body">Command</Type>
           <Input testID="open-link-command" value={props.openLinkCommand()}
             onChange={({ value }) => props.openLinkCommand.set(value)}
-            placeholder="code -g {path}:{line}:{column}" maxLength={1024} class={fieldClass} />
+            placeholder={tr("code -g {path}:{line}:{column}")} maxLength={1024} class={fieldClass} />
           <Type role="caption">Arguments are passed without a shell. {"{target}"} expands to path[:line[:column]]; missing line or column values become 1.</Type>
         </View>
       </If>
@@ -77,7 +78,7 @@ export function LinksSettings(props: {
         <Type role="body">Allowed URL schemes</Type>
         <Input testID="link-schemes" value={props.linkSchemes()}
           onChange={({ value }) => props.linkSchemes.set(value)}
-          placeholder="http, https, mailto, tel" maxLength={512} class={fieldClass} />
+          placeholder={tr("http, https, mailto, tel")} maxLength={512} class={fieldClass} />
         <Type role="caption">Leave empty to allow every scheme NSH considers safe. A list narrows both OSC 8 and plain-text URLs.</Type>
       </View>
       <SwitchRow label="Detect plain-text URLs" detail="Hovering a URL underlines it and Cmd+click opens it."
@@ -100,13 +101,13 @@ export function LinksSettings(props: {
             <View class="flex-row items-center gap-2">
               <Input testID={`link-rule-pattern-${index()}`} value={rule().pattern}
                 onChange={({ value }) => updateRule(index(), { pattern: value })}
-                placeholder="Pattern, for example JIRA-(\\d+)" maxLength={256} class={`${fieldClass} min-w-0 flex-1`} />
+                placeholder={tr("Pattern, for example JIRA-(\\d+)")} maxLength={256} class={`${fieldClass} min-w-0 flex-1`} />
               <IconButton icon="close" label="Remove link rule" testID={`link-rule-remove-${index()}`}
                 onPress={() => removeRule(index())} />
             </View>
             <Input testID={`link-rule-template-${index()}`} value={rule().template}
               onChange={({ value }) => updateRule(index(), { template: value })}
-              placeholder="Template, for example https://jira.example/browse/JIRA-$1" maxLength={512} class={fieldClass} />
+              placeholder={tr("Template, for example https://jira.example/browse/JIRA-$1")} maxLength={512} class={fieldClass} />
           </View>
         }</Each>
         <If when={props.linkRules().length === 0}>
@@ -114,7 +115,7 @@ export function LinksSettings(props: {
         </If>
         <View class="flex-row">
           <If when={props.linkRules().length < 8}>
-            <Button testID="link-rule-add" accessibilityLabel="Add custom link rule" onPress={addRule}
+            <Button testID="link-rule-add" accessibilityLabel={tr("Add custom link rule")} onPress={addRule}
               class="h-(--height-action) flex-row items-center gap-1.5 rounded-(--radius-control) px-2 hover:bg-control-hover active:bg-control-pressed focus-visible:ring-2 ring-sidebar-ring">
               <Icon name="plus" size={13} color={token("icon")} />
               <Type role="label">Add rule</Type>

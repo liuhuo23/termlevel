@@ -25,6 +25,7 @@ import { CommitDetailPane, CommitDetailToolbar } from "./CommitDetailPane";
 import { createGroupGitContext, type GroupGitContext } from "./git-context";
 import { createHistoryController, HistorySidebar, type HistoryController } from "./HistorySidebar";
 import { HistoryTabPane, HistoryTabToolbar } from "./HistoryTabPane";
+import { tr } from "../../shared/i18n";
 
 /**
  * Coordinates the shared Git repository context, lazily-mounted Changes &

@@ -6,6 +6,7 @@ import { pathBasename } from "../shared/format";
 import { Icon } from "../shared/icons";
 import { Type } from "../shared/type";
 import type { RenderedMermaid } from "./preview-mermaid";
+import { tr } from "../shared/i18n";
 
 export const FIGURE_MAX_HEIGHT = 560;
 export const MERMAID_MAX_HEIGHT = 480;

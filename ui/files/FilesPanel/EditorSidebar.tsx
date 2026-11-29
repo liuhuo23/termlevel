@@ -8,6 +8,7 @@ import { MaterialFileIcon } from "../../shared/material-icons";
 import { Type } from "../../shared/type";
 import { fileGitTone, isPathIgnored, type GitOverlay } from "../git-status";
 import { isMarker, rememberExpanded, rowTitle, type FileTree } from "../tree";
+import { tr } from "../../shared/i18n";
 
 /**
  * Collapsible 3-mode left sidebar for the unified group Editor:
@@ -190,7 +191,7 @@ export function EditorSidebar(props: {
       </If>
     </If>
 
-    <View role="adjustable" accessibilityLabel="Resize files and editor"
+    <View role="adjustable" accessibilityLabel={tr("Resize files and editor")}
       class="group absolute bottom-0 top-0 w-1.5 items-center justify-center"
       style={{ right: -3, cursor: "col-resize", zIndex: 5 }}
       panActivation={{ activeOffsetX: 1, activeOffsetY: 1 }}
@@ -221,7 +222,7 @@ function MountedTree(props: {
     if (mounted) props.onTreeRef?.(null);
     mounted = null;
   });
-  return <Tree class="min-h-0 flex-1" listClass="py-1" accessibilityLabel="Files"
+  return <Tree class="min-h-0 flex-1" listClass="py-1" accessibilityLabel={tr("Files")}
     ref={(ref) => {
       mounted = ref;
       props.onTreeRef?.(ref);

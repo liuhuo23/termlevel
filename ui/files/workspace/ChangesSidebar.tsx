@@ -10,6 +10,7 @@ import type { createChangesState } from "../../git/changes-state";
 import { RepositoryPicker } from "../../git/RepositoryPicker";
 import type { Workspace } from "../../workspace/state";
 import type { GroupGitContext } from "./git-context";
+import { tr } from "../../shared/i18n";
 
 export type ChangesState = ReturnType<typeof createChangesState>;
 
@@ -151,7 +152,7 @@ export function ChangesSidebar(props: {
         </If>
         <If when={!s.failure() && !!s.status()?.repo && !s.clean()}>
           <Tree class="min-h-0 flex-1" listClass="py-1"
-            accessibilityLabel="Changed files"
+            accessibilityLabel={tr("Changed files")}
             items={s.tree().items} expanded={s.expanded()} selected={s.selected()}
             itemClass="mx-1 rounded-(--radius-tab) hover:bg-tab-hover selected:bg-tab-selected"
             renderItem={renderItem(s, expandedSet)}

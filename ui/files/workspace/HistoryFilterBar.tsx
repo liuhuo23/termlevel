@@ -8,6 +8,7 @@ import { Type } from "../../shared/type";
 import type { GitBranch } from "../../git/git-types";
 import type { HistoryActions } from "../../git/HistoryPanel/actions";
 import type { HistoryDateFilter, HistoryState } from "../../git/HistoryPanel/state";
+import { tr } from "../../shared/i18n";
 
 const DATE_OPTIONS: ReadonlyArray<{ id: HistoryDateFilter; label: string; short: string }> = [
   { id: "all", label: "Any time", short: "Date" },
@@ -231,7 +232,7 @@ export function HistoryFilterBar(props: {
       setOpen={(open) => { branchOpen.set(open); if (!open) branchQuery.set(""); }}
       widthClass="w-[272px]"
       trigger={<FilterChip testID="history-filter-branch" icon="gitBranch" primary
-        accessibilityLabel="Filter history by branch or tag"
+        accessibilityLabel={tr("Filter history by branch or tag")}
         label={scope() ? scopeLabel() : "All branches"}
         active={!!scope()}
         open={branchOpen()} />}>
@@ -239,7 +240,7 @@ export function HistoryFilterBar(props: {
         <View class="h-7 flex-row items-center gap-1.5 rounded-(--radius-control) border border-border bg-search-field px-2">
           <Icon name="search" size={12} color={token("search-icon")} />
           <Input testID="history-filter-branch-search"
-            accessibilityLabel="Filter branches and tags"
+            accessibilityLabel={tr("Filter branches and tags")}
             value={branchQuery()}
             placeholder="Filter branches & tags…"
             autoFocus
@@ -249,7 +250,7 @@ export function HistoryFilterBar(props: {
             class="h-full min-w-0 flex-1 bg-transparent text-(length:--text-body) text-foreground"
             style={{ fontFamily: interfaceFont() }} />
           <If when={!!branchQuery()}>
-            <Button accessibilityLabel="Clear branch filter search"
+            <Button accessibilityLabel={tr("Clear branch filter search")}
               onPress={() => branchQuery.set("")}
               class="h-5 w-5 shrink-0 items-center justify-center rounded-(--radius-control) hover:bg-control-hover">
               <Icon name="close" size={10} color={token("search-icon")} />
@@ -260,7 +261,7 @@ export function HistoryFilterBar(props: {
 
       <If when={showAllBranchesOption()}>
         <View class="px-1.5 pt-1.5" classList={{ "pb-1.5": branchOptions().length === 0 }}>
-          <PopoverRow testID="history-scope-all" label="All branches" icon="gitCommit"
+          <PopoverRow testID="history-scope-all" label={tr("All branches")} icon="gitCommit"
             active={!scope()} onPress={() => pickBranchScope("")} />
         </View>
       </If>
@@ -307,7 +308,7 @@ export function HistoryFilterBar(props: {
       setOpen={(open) => { authorOpen.set(open); if (!open) authorQuery.set(""); }}
       widthClass="w-[244px]"
       trigger={<FilterChip testID="history-filter-author"
-        accessibilityLabel="Filter history by author"
+        accessibilityLabel={tr("Filter history by author")}
         label={authorFilter() ? authorFilter() : "Author"}
         active={!!authorFilter()}
         open={authorOpen()}
@@ -316,9 +317,9 @@ export function HistoryFilterBar(props: {
         <View class="h-7 flex-row items-center gap-1.5 rounded-(--radius-control) border border-border bg-search-field px-2">
           <Icon name="search" size={12} color={token("search-icon")} />
           <Input testID="history-filter-author-search"
-            accessibilityLabel="Filter authors"
+            accessibilityLabel={tr("Filter authors")}
             value={authorQuery()}
-            placeholder="Filter authors…"
+            placeholder={tr("Filter authors…")}
             autoFocus
             submitBehavior="submit"
             onChange={({ value }) => authorQuery.set(value)}
@@ -326,7 +327,7 @@ export function HistoryFilterBar(props: {
             class="h-full min-w-0 flex-1 bg-transparent text-(length:--text-body) text-foreground"
             style={{ fontFamily: interfaceFont() }} />
           <If when={!!authorQuery()}>
-            <Button accessibilityLabel="Clear author filter search"
+            <Button accessibilityLabel={tr("Clear author filter search")}
               onPress={() => authorQuery.set("")}
               class="h-5 w-5 shrink-0 items-center justify-center rounded-(--radius-control) hover:bg-control-hover">
               <Icon name="close" size={10} color={token("search-icon")} />
@@ -337,7 +338,7 @@ export function HistoryFilterBar(props: {
 
       <If when={showAllAuthorsOption()}>
         <View class="px-1.5 pt-1.5" classList={{ "pb-1.5": filteredAuthorOptions().length === 0 }}>
-          <PopoverRow testID="history-author-all" label="All authors"
+          <PopoverRow testID="history-author-all" label={tr("All authors")}
             active={!authorFilter()} onPress={() => pickAuthor("")} />
         </View>
       </If>
@@ -375,7 +376,7 @@ export function HistoryFilterBar(props: {
       setOpen={(open) => dateOpen.set(open)}
       widthClass="w-[176px]"
       trigger={<FilterChip testID="history-filter-date"
-        accessibilityLabel="Filter history by date"
+        accessibilityLabel={tr("Filter history by date")}
         label={dateShort()}
         active={dateFilter() !== "all"}
         open={dateOpen()} />}>
@@ -391,8 +392,8 @@ export function HistoryFilterBar(props: {
     </FilterPopover>
 
     <FilterChip testID="history-filter-no-merges"
-      accessibilityLabel="Hide merge commits"
-      label="No merges"
+      accessibilityLabel={tr("Hide merge commits")}
+      label={tr("No merges")}
       active={noMerges()}
       chevron={false}
       onPress={() => noMerges.update((value) => !value)} />
@@ -405,7 +406,7 @@ export function HistoryFilterBar(props: {
       </Type>
     </If>
     <If when={hasAnyFilter()}>
-      <Button testID="history-filter-clear" accessibilityLabel="Clear all history filters"
+      <Button testID="history-filter-clear" accessibilityLabel={tr("Clear all history filters")}
         onPress={clearHistoryFilters}
         class="h-[22px] shrink-0 flex-row items-center gap-1 rounded-(--radius-control) px-1.5 hover:bg-control-hover active:bg-control-pressed">
         <Icon name="close" size={10} color={token("subtle-foreground")} />

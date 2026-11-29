@@ -25,6 +25,7 @@ import { EditorSidebar } from "./EditorSidebar";
 import { createFileOpController, FileOpDialogs } from "./FileOpDialogs";
 import { createEditorTabOrder } from "./tab-order";
 import { createTreeRevealController } from "./tree-reveal";
+import { tr } from "../../shared/i18n";
 
 export function FilesPanel(props: {
   workspace?: Workspace;
