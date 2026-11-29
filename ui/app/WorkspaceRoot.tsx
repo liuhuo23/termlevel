@@ -1,7 +1,7 @@
 import { setColorScheme, signal, View } from "nsh";
 import { Runtime } from "termlevel/native";
 import { WorkspaceApp } from "./WorkspaceApp";
-import { applyFonts, interfaceFont, interfaceFonts, monoFont, monoFonts } from "../shared/fonts";
+import { applyFonts, interfaceFont, interfaceFontChoices, monoFont, monoFontChoices } from "../shared/fonts";
 import { loadPersistedState, type PersistedAppState } from "../state";
 
 /**
@@ -17,10 +17,10 @@ export function WorkspaceRoot() {
   void loadPersistedState().then((state) => {
     if (loaded()) return;
     if (state.settings) {
-      if (state.settings.interfaceFont && interfaceFonts.some((font) => font.id === state.settings!.interfaceFont)) {
+      if (state.settings.interfaceFont && interfaceFontChoices().some((font) => font.id === state.settings!.interfaceFont)) {
         interfaceFont.set(state.settings.interfaceFont);
       }
-      if (state.settings.monoFont && monoFonts.some((font) => font.id === state.settings!.monoFont)) {
+      if (state.settings.monoFont && monoFontChoices().some((font) => font.id === state.settings!.monoFont)) {
         monoFont.set(state.settings.monoFont);
       }
       setColorScheme(state.settings.appearance);

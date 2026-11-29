@@ -1,7 +1,7 @@
 import { keymap, Scroll, setColorScheme, signal, Text, token, View, type ScrollRef, type Signal } from "nsh";
-import { Button, Radio, RadioGroup, Tab, Tabs } from "nsh/base";
-import { AppDialog, createScrollTooltipHandler, dismissTooltipsOnScroll, SegmentedControl, SwitchRow } from "../shared/controls";
-import { applyFonts, interfaceFont, interfaceFonts, monoFont, monoFonts } from "../shared/fonts";
+import { Button, Input, Radio, RadioGroup, Tab, Tabs } from "nsh/base";
+import { AppDialog, createScrollTooltipHandler, dismissTooltipsOnScroll, fieldClass, SegmentedControl, SwitchRow } from "../shared/controls";
+import { applyFonts, interfaceFont, interfaceFontChoices, monoFont, monoFontChoices } from "../shared/fonts";
 import { Type } from "../shared/type";
 import { WorkingIndicator, type WorkingIndicatorKind } from "../shared/WorkingIndicator";
 import { EditorSettings } from "./EditorSettings";
@@ -159,7 +159,7 @@ export function SettingsDialog(props: {
               <View class="gap-1">
                 <Type role="body">Interface font</Type>
                 <Type role="caption">System is the platform font. The toolbar path uses the terminal family at body size, {token("text-body")} pt.</Type>
-                <FontChoices fonts={interfaceFonts} selected={interfaceFont} testID="ui-font" onSelect={(id) => { interfaceFont.set(id); applyFonts(); }} />
+                <FontChoices fonts={interfaceFontChoices()} selected={interfaceFont} testID="ui-font" onSelect={(id) => { interfaceFont.set(id); applyFonts(); }} />
               </View>
               <View class="gap-1 rounded-(--radius-tab) bg-chrome px-3 py-2">
                 <Type role="title">Title {token("text-title")}</Type>
@@ -221,7 +221,7 @@ export function SettingsDialog(props: {
                 accessibilityLabel="Allow terminal clipboard reads"
                 checked={props.clipboardRead()}
                 onChange={(checked) => props.clipboardRead.set(checked)} />
-              <FontChoices fonts={monoFonts} selected={monoFont} testID="mono-font" onSelect={(id) => { monoFont.set(id); applyFonts(); }} />
+              <FontChoices fonts={monoFontChoices()} selected={monoFont} testID="mono-font" onSelect={(id) => { monoFont.set(id); applyFonts(); }} />
               <View class="rounded-(--radius-tab) bg-chrome px-3 py-2">
                 <Text style={{ fontFamily: monoFont(), fontSize: s.fontSize(), lineHeight: lineHeight(), color: token("terminal-prompt") }}>~/Projects/termlevel</Text>
                 <Text style={{ fontFamily: monoFont(), fontSize: s.fontSize(), lineHeight: lineHeight(), color: token("terminal-foreground") }}>echo typography · 中文 ①②③</Text>
@@ -284,22 +284,43 @@ function FontChoices(props: {
   testID: string;
   onSelect: (id: string) => void;
 }) {
-  return <RadioGroup class="gap-0.5" accessibilityLabel={props.testID === "ui-font" ? "Interface font" : "Terminal font"}>
-    <Each of={props.fonts}>{(font) =>
-      <Radio
-        testID={`${props.testID}-${font().id}`}
-        accessibilityLabel={`${font().label} font`}
-        checked={props.selected() === font().id}
-        onChange={({ checked }) => { if (checked) props.onSelect(font().id); }}
-        class="h-(--height-tab) items-start justify-center rounded-(--radius-tab) px-2 checked:bg-tab-selected hover:bg-tab-hover focus-visible:ring-2 ring-sidebar-ring"
-      >
-        <Text style={{
-          fontFamily: font().id,
-          fontSize: token("text-body"),
-          lineHeight: token("leading-body"),
-          color: token(props.selected() === font().id ? "tab-selected-foreground" : "sidebar-foreground"),
-        }}>{font().label}</Text>
-      </Radio>
-    }</Each>
-  </RadioGroup>;
+  const label = props.testID === "ui-font" ? "Interface font" : "Terminal font";
+  const filter = signal("");
+  const matches = () => {
+    const query = filter().trim().toLowerCase();
+    return query ? props.fonts.filter((font) => font.label.toLowerCase().includes(query)) : props.fonts;
+  };
+  return <View class="gap-1">
+    <If when={props.fonts.length > 12}>
+      <View class="flex-row items-center gap-2">
+        <Input testID={`${props.testID}-filter`} accessibilityLabel={`Filter ${label.toLowerCase()}s`}
+          placeholder="Filter families" value={filter()} onChange={({ value }) => filter.set(value)}
+          class={`${fieldClass} min-w-0 flex-1`} style={{ fontFamily: interfaceFont() }} />
+        <Type role="caption" tone="muted-foreground" class="shrink-0 tabular-nums">
+          {`${matches().length} / ${props.fonts.length}`}
+        </Type>
+      </View>
+    </If>
+    <If when={filter().trim() !== "" && matches().length === 0}>
+      <Type role="caption" tone="muted-foreground">No installed family matches.</Type>
+    </If>
+    <RadioGroup class="gap-0.5" accessibilityLabel={label}>
+      <Each of={matches()}>{(font) =>
+        <Radio
+          testID={`${props.testID}-${font().id}`}
+          accessibilityLabel={`${font().label} font`}
+          checked={props.selected() === font().id}
+          onChange={({ checked }) => { if (checked) props.onSelect(font().id); }}
+          class="h-(--height-tab) items-start justify-center rounded-(--radius-tab) px-2 checked:bg-tab-selected hover:bg-tab-hover focus-visible:ring-2 ring-sidebar-ring"
+        >
+          <Text style={{
+            fontFamily: font().id,
+            fontSize: token("text-body"),
+            lineHeight: token("leading-body"),
+            color: token(props.selected() === font().id ? "tab-selected-foreground" : "sidebar-foreground"),
+          }}>{font().label}</Text>
+        </Radio>
+      }</Each>
+    </RadioGroup>
+  </View>;
 }

@@ -5,6 +5,7 @@ mod clipboard;
 mod core_client;
 mod dialog_keys;
 mod files;
+mod fonts;
 mod gestures;
 mod git;
 mod git_discovery;
@@ -30,6 +31,7 @@ fn native(registry: &mut Registry) {
         // Fonts, Material icons, and their licenses are shipped and registered before layout.
         .assets(assets!())
         .module::<runtime::Runtime>()
+        .module::<fonts::Fonts>()
         .module::<notifications::Notifications>()
         .module::<files::Files>()
         .module::<mermaid::Mermaid>()

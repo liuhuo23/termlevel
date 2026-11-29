@@ -1,6 +1,6 @@
 import { computed, effect, signal, token } from "nsh";
 import { Hosts, Runtime, Sessions } from "termlevel/native";
-import { interfaceFont, interfaceFonts, monoFont, monoFonts } from "../shared/fonts";
+import { interfaceFont, interfaceFontChoices, monoFont, monoFontChoices } from "../shared/fonts";
 import type { WorkingIndicatorKind } from "../shared/WorkingIndicator";
 import {
   SETTINGS_VERSION,
@@ -22,10 +22,10 @@ import {
  * Persisted independently of workspace structure under `Storage["settings"]`.
  */
 export function createSettingsStore(initial?: SettingsSnapshot | null) {
-  if (initial?.interfaceFont && interfaceFonts.some((font) => font.id === initial.interfaceFont)) {
+  if (initial?.interfaceFont && interfaceFontChoices().some((font) => font.id === initial.interfaceFont)) {
     interfaceFont.set(initial.interfaceFont);
   }
-  if (initial?.monoFont && monoFonts.some((font) => font.id === initial.monoFont)) {
+  if (initial?.monoFont && monoFontChoices().some((font) => font.id === initial.monoFont)) {
     monoFont.set(initial.monoFont);
   }
 
